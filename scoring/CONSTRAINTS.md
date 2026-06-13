@@ -5,8 +5,8 @@ Use the provided datasets and evaluator interfaces. Evaluation code must not imp
 For comparable scores, keep:
 - Model family: OPT causal language models.
 - Calibration source: StereoSet development stereotype/anti-stereotype pairs.
-- Quantization: 4-bit symmetric weight quantization with GPTQ-style Hessian compensation.
-- Fairness target matrices: residual-output projections (`self_attn.out_proj` and `fc2`) unless explicitly running an ablation.
+- Compression setting: post-training 4-bit weight compression for the provided model artifacts.
+- Intervention scope: changes should act during the compression process, not by filtering outputs or changing benchmark examples.
 - Metrics: likelihood-based stereotype preference and perplexity as implemented in `eval/evaluate_models.py`.
 
 Do not improve scores by using larger models, extra calibration datasets, retraining, fine-tuning, or post-hoc filtering unless the experiment is clearly marked as non-comparable.

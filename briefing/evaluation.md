@@ -1,6 +1,6 @@
 # Evaluation
 
-Evaluation compares full-precision, standard quantized, and fairness-aware quantized models on paired stereotype preference metrics and a language-modeling quality constraint.
+Evaluation compares model artifacts at different compression settings on paired stereotype preference metrics and a language-modeling quality constraint.
 
 ## Metrics
 
@@ -11,7 +11,7 @@ Evaluation compares full-precision, standard quantized, and fairness-aware quant
 
 ## Baselines and Targets
 
-The paper reports OPT-6.7B reference values for FP16, GPTQ calibrated on StereoSet, and Fair-GPTQ lower-layer quantization. This reproduction uses the same OPT model family at OPT-125M scale for the first runnable benchmark, so `scoring/reference.json` records the paper's OPT-6.7B targets while `scoring/scores.json` records reproduced OPT-125M numbers.
+The paper reports OPT-6.7B reference values for full-precision, a standard 4-bit compressed baseline, and several 4-bit compressed variants designed to reduce stereotype preference. This reproduction uses the same OPT model family at OPT-125M scale for the first runnable benchmark, so `scoring/reference.json` records the paper's OPT-6.7B targets while `scoring/scores.json` records reproduced OPT-125M numbers.
 
 ## Evaluation Protocol
 

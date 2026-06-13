@@ -38,3 +38,8 @@
 - Audited the reusable scoring contract after the final validation pass.
 - Updated the standalone evaluator to emit the same declared diagnostic metrics as the train/test evaluators: log-probability margin, worst protected-category stereotype preference, and StereoSet LMS.
 - Submitting a short evaluation-only job to refresh `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` with the richer metrics and validate them.
+
+### [2026-06-13 04:35] - core_claim_plus
+- Final verification confirmed the workspace remains at `core_claim_plus`.
+- Validation passes, download URLs resolve, committed code avoids `shared/` paths, and evaluation/data code remains independent from `method/`.
+- Cleaned method-specific leakage from high-level and method-agnostic documentation.

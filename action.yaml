@@ -1,9 +1,7 @@
-# Refresh standalone and train/test evaluation metrics after evaluator contract fix.
+# Final verification complete.
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Evaluation-only refresh: regenerate scores.json plus train/test scores with declared diagnostic metrics from existing Fair-GPTQ checkpoints, then run validate.py --compare."
+notes: "Final verification passed; documentation leaks fixed and gym is ready at core_claim_plus."
