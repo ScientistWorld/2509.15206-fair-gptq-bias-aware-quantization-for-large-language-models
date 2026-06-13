@@ -1,9 +1,9 @@
-# Run train/test split evaluators on the compute node.
-# Once you set action to 'submit', STOP immediately.
+# Train/test split evaluation completed.
+# Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run scripts/evaluate_train.sh and scripts/evaluate_test.sh over the explicit final-method checkpoint set; populate split scores."
+notes: "Hash split over full CrowS-Pairs/StereoSet slices; 66 train and 66 test metric values; primary train-test gaps: CrowS 0.13-2.65 pct for fair variants, StereoSet 0.06-0.97 pct, PPL ratio 0.003-0.007 except FP16 ratio-to-self; no missing/null scores."
