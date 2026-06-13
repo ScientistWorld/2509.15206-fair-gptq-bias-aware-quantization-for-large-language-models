@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry GPU smoke job after fixing PYTHONPATH for data imports: run OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization, then evaluate bias and perplexity constraints."
+milestone: core_claim
+notes: "Evaluation-only validation after schema fix: regenerate scores from existing OPT-125M GPTQ and Fair-GPTQ checkpoints, then run validate.py --compare."
