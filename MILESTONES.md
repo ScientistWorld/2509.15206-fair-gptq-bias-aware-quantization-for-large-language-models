@@ -32,5 +32,9 @@
 - Fair-GPTQ reduced StereoSet stereotype preference from GPTQ's 67.0% to 62.0% at 4-bit weights, while the language-modeling constraint remained finite and comparable for the compact held-out-pair perplexity check.
 - Fixed the score schema so `scores.json` contains only metrics declared in `reference.json`; local `python validate.py --compare` passes.
 
+### [2026-06-13 02:53] - core_claim
+- Evaluation-only job `700d1f28-826` regenerated the cleaned `scores.json` from the existing OPT-125M GPTQ and Fair-GPTQ checkpoints.
+- The job exited successfully with `python validate.py --compare` passing inside the compute container.
+
 ## Stop Justification
-- Not stopped. A short evaluation-only job is being submitted to regenerate the fixed `scores.json` inside the container.
+- Stopping at `core_claim`: the actual Fair-GPTQ algorithm runs end-to-end at reduced OPT scale, produces reusable scored artifacts, and demonstrates reduced stereotype preference relative to GPTQ at the same 4-bit weight constraint. Higher milestones would require broader model/dataset scaling beyond the compact smoke reproduction.

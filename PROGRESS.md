@@ -9,6 +9,7 @@
 - `python validate.py --reference-only` passes after the import-path fix.
 - First compute job verified that the container builds and `environment/setup.sh` installs dependencies successfully.
 - Second compute job completed OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization plus evaluation; the only job failure was strict schema validation on extra diagnostic metrics.
+- Evaluation-only job `700d1f28-826` regenerated the cleaned `scores.json` and passed `python validate.py --compare` inside the container.
 
 ## Results
 
@@ -22,9 +23,8 @@ This supports the core claim at reduced scale: the implemented Fair-GPTQ computa
 
 ## Remaining
 
-- Regenerate the cleaned `scoring/scores.json` inside the container and pass `python validate.py --compare` in a job.
-- If Fair-GPTQ does not improve at OPT-125M, retry with more calibration/evaluation pairs or scale to OPT-350M if budget allows.
-- After successful results, update milestone and package final notes.
+- To reach `core_claim_plus`, rerun with more calibration/evaluation pairs, additional Fair-GPTQ layer strategies, or a larger OPT checkpoint such as OPT-350M.
+- To approach `majority`, add WikiText-2 perplexity and zero-shot task evaluations rather than the compact held-out StereoSet-pair perplexity proxy.
 
 ## Issues
 
@@ -32,6 +32,7 @@ This supports the core claim at reduced scale: the implemented Fair-GPTQ computa
 - Local login Python has no ML packages; all ML execution is deferred to the container/job as required.
 - The first GPU smoke job failed with `ModuleNotFoundError: No module named 'data'`. The scripts now set `PYTHONPATH=/home/user` before invoking method or evaluation code, and the script templates were cleaned up to remove stale placeholder tails.
 - The second GPU smoke job exited with code 1 only because `scores.json` included `mean_logprob_margin` and `n_examples`, which were not declared paper metrics in `reference.json`. The evaluator now omits those diagnostics from the scored JSON contract.
+- The final validation job succeeded. Remaining issues are scale and benchmark coverage, not broken infrastructure.
 
 ## Deviations from Paper
 
