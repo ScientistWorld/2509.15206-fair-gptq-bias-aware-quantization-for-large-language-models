@@ -28,3 +28,8 @@
 - Job `ed0859ee-85c` completed full CrowS-Pairs/StereoSet bias scoring and strengthened the bias side of the claim.
 - Its perplexity ratios were invalid because `PPL_LIMIT=0` produced an empty text slice in the evaluator, yielding fake 1.0 ratios for every model.
 - Fixed the evaluator so non-positive `--ppl-limit` uses all loaded evaluation pairs and raises an error if no perplexity texts are available.
+
+### [2026-06-13 03:50] - core_claim_plus
+- Job `1c061fb9-854` reran full paired-benchmark evaluation with valid perplexity texts and passed `python validate.py --compare`.
+- `fair_gptq_all` improved both CrowS-Pairs and StereoSet stereotype preference relative to GPTQ-SS while slightly improving the perplexity ratio.
+- Packaged `scripts/method.sh`, `scripts/evaluate.sh`, and `scripts/reproduce.sh` so a fresh run regenerates the same expanded checkpoint and score structure.

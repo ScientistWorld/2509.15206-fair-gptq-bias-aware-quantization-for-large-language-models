@@ -11,7 +11,10 @@ if [ ! -e "$MODELS_JSON" ]; then
 {
   "fp16": "data/downloads/models/opt-125m",
   "gptq_ss": "checkpoints/opt125m-gptq-ss",
-  "fair_gptq_lower": "checkpoints/opt125m-fair-gptq-lower"
+  "fair_gptq_all": "checkpoints/opt125m-fair-gptq-all",
+  "fair_gptq_upper": "checkpoints/opt125m-fair-gptq-upper",
+  "fair_gptq_lower": "checkpoints/opt125m-fair-gptq-lower",
+  "fair_gptq_lower_upper": "checkpoints/opt125m-fair-gptq-lower-upper"
 }
 JSON
 fi

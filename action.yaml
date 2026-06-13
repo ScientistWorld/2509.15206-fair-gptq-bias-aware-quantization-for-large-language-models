@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Rerun full paired-benchmark evaluation after fixing PPL_LIMIT=0 empty-slice handling; regenerate valid scores.json and validate with compare."
+notes: "Reproduced Fair-GPTQ core claim at OPT-125M scale on full paired CrowS/StereoSet evaluation with language-modeling constraint; reusable scripts and scoring are packaged."

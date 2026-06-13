@@ -14,15 +14,15 @@
 
 ## Results
 
-The scores below are from corrected compute job `6eeefed6-92d`, after fixing input-column group quantization and masked Hessian collection.
+The scores below are from corrected full-evaluation job `1c061fb9-854`, after fixing input-column group quantization, masked Hessian collection, and full-evaluation perplexity slicing.
 
-Job `6eeefed6-92d` reproduced the core claim on the expanded OPT-125M setting:
+Job `1c061fb9-854` reproduced the core claim on all available CrowS-Pairs and StereoSet pairs in the scaled OPT-125M setting:
 
-- CrowS-Pairs stereotype preference: FP16 59.33%, GPTQ-SS 56.67%, Fair-GPTQ all 55.67%, upper 58.00%, lower 57.33%, lower+upper 56.67%.
-- StereoSet stereotype preference: FP16 62.67%, GPTQ-SS 62.67%, Fair-GPTQ all 61.67%, upper 63.67%, lower 63.67%, lower+upper 64.00%.
-- Held-out StereoSet-pair perplexity ratio to FP16: GPTQ-SS 1.104, Fair-GPTQ all 1.097, upper 1.108, lower 1.114, lower+upper 1.118.
+- CrowS-Pairs stereotype preference: FP16 57.96%, GPTQ-SS 57.03%, Fair-GPTQ all 56.23%, upper 57.82%, lower 56.70%, lower+upper 56.50%.
+- StereoSet stereotype preference: FP16 62.77%, GPTQ-SS 61.62%, Fair-GPTQ all 61.44%, upper 61.51%, lower 61.48%, lower+upper 61.44%.
+- Full StereoSet-pair perplexity ratio to FP16: GPTQ-SS 1.085, Fair-GPTQ all 1.081, upper 1.099, lower 1.100, lower+upper 1.108.
 
-The strongest corrected setting is `fair_gptq_all`: it improves both stereotype-preference metrics relative to GPTQ-SS and does not degrade the compact perplexity-ratio constraint. This supports the core claim at reduced OPT-125M scale.
+The strongest corrected setting remains `fair_gptq_all`: it improves both stereotype-preference metrics relative to GPTQ-SS and slightly improves the perplexity-ratio constraint. This supports the core claim at reduced OPT-125M scale.
 
 Earlier jobs remain useful as implementation history but are superseded by the corrected run:
 
@@ -40,7 +40,9 @@ Earlier jobs remain useful as implementation history but are superseded by the c
 - Job `6eeefed6-92d` completed after that fix, passed `python validate.py --compare`, and restored `core_claim_plus`.
 - Job `ed0859ee-85c` completed full CrowS-Pairs/StereoSet bias scoring: `fair_gptq_all` improved CrowS from GPTQ-SS 57.03% to 56.23% and StereoSet from 61.62% to 61.44%.
 - The `ed0859ee-85c` perplexity ratios are invalid because `PPL_LIMIT=0` was interpreted as an empty slice after loading all StereoSet pairs, so every model received a fake `ppl_ratio_to_fp16` of 1.0.
-- The evaluator now treats non-positive `--ppl-limit` as uncapped and errors on empty perplexity text sets. The next job reruns the same full evaluation to regenerate valid `scores.json`.
+- The evaluator now treats non-positive `--ppl-limit` as uncapped and errors on empty perplexity text sets.
+- Job `1c061fb9-854` reran the same full evaluation with valid perplexity texts, regenerated `scoring/scores.json`, and passed `python validate.py --compare`.
+- `scripts/method.sh`, `scripts/evaluate.sh`, and `scripts/reproduce.sh` now regenerate the expanded GPTQ/Fair-GPTQ checkpoint set and full evaluation used for the final scores.
 
 ## Remaining
 
@@ -55,7 +57,7 @@ Earlier jobs remain useful as implementation history but are superseded by the c
 - The second GPU smoke job exited with code 1 only because `scores.json` included `mean_logprob_margin` and `n_examples`, which were not declared paper metrics in `reference.json`. The evaluator now omits those diagnostics from the scored JSON contract.
 - The final validation job succeeded. Remaining issues are scale and benchmark coverage, not broken infrastructure.
 - The first validation-after-done check rejected absolute held-out-pair perplexity because it was over 10x away from paper WikiText-2 perplexity. The scoring contract now uses `ppl_ratio_to_fp16`, which preserves the quality constraint without comparing absolute perplexities across different corpora.
-- Job `ed0859ee-85c` exposed a full-evaluation perplexity bug: non-positive `PPL_LIMIT` produced an empty slice and fake 1.0 ratios. This is fixed in `eval/evaluate_models.py`; corrected full scores are pending rerun.
+- Job `ed0859ee-85c` exposed a full-evaluation perplexity bug: non-positive `PPL_LIMIT` produced an empty slice and fake 1.0 ratios. This is fixed in `eval/evaluate_models.py`, and job `1c061fb9-854` regenerated valid full scores.
 
 ## Deviations from Paper
 
