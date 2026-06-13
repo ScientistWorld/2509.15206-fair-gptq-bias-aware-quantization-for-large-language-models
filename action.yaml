@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hash split over full CrowS-Pairs/StereoSet slices; 66 train and 66 test metric values; primary train-test gaps: CrowS 0.13-2.65 pct for fair variants, StereoSet 0.06-0.97 pct, PPL ratio 0.003-0.007 except FP16 ratio-to-self; no missing/null scores."
+notes: "Packaging audit passed: download.sh has executable public fetches for StereoSet, CrowS-Pairs, and OPT-125M; URLs resolve; no shared paths in committed code."
