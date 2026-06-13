@@ -258,6 +258,46 @@ Run `scripts/evaluate.sh` after method artifacts have been written. The evaluato
 
 </details>
 
+### Iteration 6: gpt-5.5 (designer_stage_3)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 2m | **GPU**: 0.2h
+- **Jobs**: 9 total (6 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 03:17] - method_runs
+- Continuation audit found the previous Fair-GPTQ jobs ran end-to-end, but the implementation grouped quantization scales down output columns instead of across consecutive input columns.
+- Corrected the quantizer to use row-wise scales over input-column groups and masked padding tokens during calibration Hessian collection.
+- Submitting a new compute job to regenerate GPTQ-SS and Fair-GPTQ scores with the corrected method before reclaiming `core_claim`.
+
+### [2026-06-13 03:19] - method_runs
+- Continuing audit confirmed the corrected code is present and still implements Fair-GPTQ rather than a surrogate.
+- Existing checkpoints and `scores.json` predate the grouping fix, so they remain stale.
+- Resubmitting the corrected OPT-125M GPTQ-SS and Fair-GPTQ layer-strategy run.
+
+### [2026-06-13 03:23] - method_runs
+- Job `4585bc75-210` failed during calibration Hessian collection before producing corrected checkpoints.
+- The failure was an attention-mask shape mismatch when OPT flattened the two calibration prompts into a single sequence for a hooked linear layer.
+- Fixed the hook to restore the tokenizer pair layout when total token counts match, preserving padding masks and paired bias statistics.
+
+### [2026-06-13 03:33] - core_claim_plus
+- Job `6eeefed6-92d` completed the corrected OPT-125M GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper run.
+- `fair_gptq_all` reduced stereotype preference versus GPTQ-SS on both evaluated bias benchmarks while keeping a comparable language-modeling perplexity ratio.
+- The same corrected run also covers the paper's layer-placement axis, restoring the milestone to `core_claim_plus`.
+
+### [2026-06-13 03:38] - core_claim_plus
+- Job `ed0859ee-85c` completed full CrowS-Pairs/StereoSet bias scoring and strengthened the bias side of the claim.
+- Its perplexity ratios were invalid because `PPL_LIMIT=0` produced an empty text slice in the evaluator, yielding fake 1.0 ratios for every model.
+- Fixed the evaluator so non-positive `--ppl-limit` uses all loaded evaluation pairs and raises an error if no perplexity texts are available.
+
+### [2026-06-13 03:50] - core_claim_plus
+- Job `1c061fb9-854` reran full paired-benchmark evaluation with valid perplexity texts and passed `python validate.py --compare`.
+- `fair_gptq_all` improved both CrowS-Pairs and StereoSet stereotype preference relative to GPTQ-SS while slightly improving the perplexity ratio.
+- Packaged `scripts/method.sh`, `scripts/evaluate.sh`, and `scripts/reproduce.sh` so a fresh run regenerates the same expanded checkpoint and score structure.
+
+</details>
+
 
 ---
 
