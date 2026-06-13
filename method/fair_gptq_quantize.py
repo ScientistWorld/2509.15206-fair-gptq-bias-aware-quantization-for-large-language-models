@@ -138,8 +138,6 @@ def fair_gptq_linear(module, H, H_bias, alpha, bits, group_size, blocksize, damp
     W[:, dead] = 0
     damp = damp_percent * torch.mean(torch.diag(H))
     diag = torch.arange(columns, device=device)
-    H[diag, diag] += damp
-
     H_total = H + (2.0 * alpha * H_bias if alpha else 0.0)
     H_total[diag, diag] += damp
     try:

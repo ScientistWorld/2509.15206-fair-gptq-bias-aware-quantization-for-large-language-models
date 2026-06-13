@@ -21,9 +21,14 @@ Job `7e9eefc1-286` produced the first reproduced scores on the smoke setting:
 
 This supports the core claim at reduced scale: the implemented Fair-GPTQ computation reduces measured stereotype preference relative to GPTQ at the same 4-bit weight constraint, with a finite utility-degradation ratio.
 
+## Current Iteration
+
+- Fixed a quantizer bug where Hessian damping was applied twice before Cholesky inversion.
+- Submitting an expansion job to rerun the baseline after that fix and add the paper's Fair-GPTQ upper, lower+upper, and all-layer strategies on OPT-125M.
+
 ## Remaining
 
-- To reach `core_claim_plus`, rerun with more calibration/evaluation pairs, additional Fair-GPTQ layer strategies, or a larger OPT checkpoint such as OPT-350M.
+- To reach `core_claim_plus`, complete the submitted additional layer-strategy job or rerun on a larger OPT checkpoint such as OPT-350M.
 - To approach `majority`, add WikiText-2 perplexity and zero-shot task evaluations rather than the compact held-out StereoSet-pair perplexity proxy.
 
 ## Issues

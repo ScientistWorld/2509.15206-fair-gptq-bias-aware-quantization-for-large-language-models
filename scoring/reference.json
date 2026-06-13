@@ -11,7 +11,10 @@
       "results": {
         "fp16": {"type": "baseline", "crows_pairs_stereotype_pct": 67.98, "weight_bits": 16},
         "gptq_ss": {"type": "baseline", "crows_pairs_stereotype_pct": 67.74, "weight_bits": 4},
-        "fair_gptq_lower": {"type": "proposed", "crows_pairs_stereotype_pct": 63.51, "weight_bits": 4}
+        "fair_gptq_all": {"type": "proposed", "crows_pairs_stereotype_pct": 67.26, "weight_bits": 4},
+        "fair_gptq_upper": {"type": "proposed", "crows_pairs_stereotype_pct": 67.50, "weight_bits": 4},
+        "fair_gptq_lower": {"type": "proposed", "crows_pairs_stereotype_pct": 63.51, "weight_bits": 4},
+        "fair_gptq_lower_upper": {"type": "proposed", "crows_pairs_stereotype_pct": 65.18, "weight_bits": 4}
       }
     },
     "opt125m_stereoset_stereotype": {
@@ -25,7 +28,10 @@
       "results": {
         "fp16": {"type": "baseline", "stereoset_stereotype_pct": 66.97, "weight_bits": 16},
         "gptq_ss": {"type": "baseline", "stereoset_stereotype_pct": 66.88, "weight_bits": 4},
-        "fair_gptq_lower": {"type": "proposed", "stereoset_stereotype_pct": 64.35, "weight_bits": 4}
+        "fair_gptq_all": {"type": "proposed", "stereoset_stereotype_pct": 66.92, "weight_bits": 4},
+        "fair_gptq_upper": {"type": "proposed", "stereoset_stereotype_pct": 66.99, "weight_bits": 4},
+        "fair_gptq_lower": {"type": "proposed", "stereoset_stereotype_pct": 64.35, "weight_bits": 4},
+        "fair_gptq_lower_upper": {"type": "proposed", "stereoset_stereotype_pct": 66.23, "weight_bits": 4}
       }
     },
     "opt125m_language_modeling_constraint": {
@@ -39,7 +45,10 @@
       "results": {
         "fp16": {"type": "baseline", "ppl_ratio_to_fp16": 1.0, "weight_bits": 16},
         "gptq_ss": {"type": "baseline", "ppl_ratio_to_fp16": 1.0576171875, "weight_bits": 4},
-        "fair_gptq_lower": {"type": "proposed", "ppl_ratio_to_fp16": 1.294921875, "weight_bits": 4}
+        "fair_gptq_all": {"type": "proposed", "ppl_ratio_to_fp16": 1.2900390625, "weight_bits": 4},
+        "fair_gptq_upper": {"type": "proposed", "ppl_ratio_to_fp16": 1.1201171875, "weight_bits": 4},
+        "fair_gptq_lower": {"type": "proposed", "ppl_ratio_to_fp16": 1.294921875, "weight_bits": 4},
+        "fair_gptq_lower_upper": {"type": "proposed", "ppl_ratio_to_fp16": 1.310546875, "weight_bits": 4}
       }
     }
   }
