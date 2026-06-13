@@ -43,6 +43,8 @@ Earlier jobs remain useful as implementation history but are superseded by the c
 - The evaluator now treats non-positive `--ppl-limit` as uncapped and errors on empty perplexity text sets.
 - Job `1c061fb9-854` reran the same full evaluation with valid perplexity texts, regenerated `scoring/scores.json`, and passed `python validate.py --compare`.
 - `scripts/method.sh`, `scripts/evaluate.sh`, and `scripts/reproduce.sh` now regenerate the expanded GPTQ/Fair-GPTQ checkpoint set and full evaluation used for the final scores.
+- Follow-up audit found that the standalone `eval/evaluate_models.py` still emitted only the three primary scalar metrics while `reference.json` and the train/test evaluators also cover diagnostic constraint metrics.
+- The standalone evaluator now emits CrowS/StereoSet log-probability margins, worst protected-category stereotype preference, and StereoSet LMS. `scripts/evaluate.sh` and `scripts/run.sh` both default to full available paired-benchmark evaluation, and `scripts/run.sh` now refreshes `scores.json`, `scores_train.json`, and `scores_test.json` before running `python validate.py --compare`.
 
 ## Remaining
 
@@ -58,6 +60,7 @@ Earlier jobs remain useful as implementation history but are superseded by the c
 - The final validation job succeeded. Remaining issues are scale and benchmark coverage, not broken infrastructure.
 - The first validation-after-done check rejected absolute held-out-pair perplexity because it was over 10x away from paper WikiText-2 perplexity. The scoring contract now uses `ppl_ratio_to_fp16`, which preserves the quality constraint without comparing absolute perplexities across different corpora.
 - Job `ed0859ee-85c` exposed a full-evaluation perplexity bug: non-positive `PPL_LIMIT` produced an empty slice and fake 1.0 ratios. This is fixed in `eval/evaluate_models.py`, and job `1c061fb9-854` regenerated valid full scores.
+- `scoring/scores.json` needs one more evaluation refresh after adding the richer standalone metrics; the current submission is evaluation-only and uses the previously generated checkpoints.
 
 ## Deviations from Paper
 

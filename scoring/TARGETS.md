@@ -8,3 +8,5 @@ Experiments:
 - `opt125m_language_modeling_constraint`: minimize `ppl_ratio_to_fp16` subject to using 4-bit quantized weights; this prevents trivial debiasing by destroying model quality while avoiding invalid absolute-perplexity comparisons across corpora.
 
 A valid improvement must report all three experiments in `scoring/scores.json`.
+
+Auxiliary diagnostics in `scores.json`, `scores_train.json`, and `scores_test.json` include log-probability margins, worst protected-category stereotype preference, and StereoSet LMS. These are not all paper-reported reference numbers for the scaled OPT-125M gym, but they are useful anti-shortcut checks.

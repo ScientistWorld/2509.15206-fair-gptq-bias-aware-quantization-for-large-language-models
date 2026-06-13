@@ -33,3 +33,8 @@
 - Job `1c061fb9-854` reran full paired-benchmark evaluation with valid perplexity texts and passed `python validate.py --compare`.
 - `fair_gptq_all` improved both CrowS-Pairs and StereoSet stereotype preference relative to GPTQ-SS while slightly improving the perplexity ratio.
 - Packaged `scripts/method.sh`, `scripts/evaluate.sh`, and `scripts/reproduce.sh` so a fresh run regenerates the same expanded checkpoint and score structure.
+
+### [2026-06-13 04:22] - core_claim_plus
+- Audited the reusable scoring contract after the final validation pass.
+- Updated the standalone evaluator to emit the same declared diagnostic metrics as the train/test evaluators: log-probability margin, worst protected-category stereotype preference, and StereoSet LMS.
+- Submitting a short evaluation-only job to refresh `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` with the richer metrics and validate them.

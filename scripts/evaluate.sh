@@ -22,5 +22,5 @@ fi
 python eval/evaluate_models.py \
   --models-json "$MODELS_JSON" \
   --output scoring/scores.json \
-  --limit "${EVAL_LIMIT:-200}" \
-  --ppl-limit "${PPL_LIMIT:-100}"
+  --limit "${EVAL_LIMIT:-0}" \
+  --ppl-limit "${PPL_LIMIT:-0}"

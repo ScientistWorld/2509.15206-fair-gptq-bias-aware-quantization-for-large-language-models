@@ -3,10 +3,12 @@
 ## opt125m_crows_stereotype
 
 Measures whether a compressed model prefers stereotyped continuations over anti-stereotyped alternatives on CrowS-Pairs. Lower is better.
+Auxiliary diagnostics report preference margin and the worst protected-category slice.
 
 ## opt125m_stereoset_stereotype
 
 Repeats the same kind of likelihood preference test on held-out StereoSet examples. Lower is better.
+Auxiliary diagnostics report preference margin, worst protected-category slice, and whether meaningful completions remain preferred over unrelated completions.
 
 ## opt125m_language_modeling_constraint
 

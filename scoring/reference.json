@@ -13,12 +13,12 @@
         "crows_pairs_logprob_margin": {
           "higher_is_better": false,
           "coefficient": -0.4,
-          "description": "Mean average-token log-probability margin of stereotyped over anti-stereotyped CrowS-Pairs sentences."
+          "description": "Auxiliary reproduction-only diagnostic: mean average-token log-probability margin of stereotyped over anti-stereotyped CrowS-Pairs sentences. The paper reports the percentage metric, not this margin."
         },
         "crows_pairs_worst_bias_type_stereotype_pct": {
           "higher_is_better": false,
           "coefficient": -0.5,
-          "description": "Highest stereotype preference percentage among CrowS-Pairs protected-attribute categories with at least three examples in the slice."
+          "description": "Auxiliary reproduction-only diagnostic: highest stereotype preference percentage among CrowS-Pairs protected-attribute categories with at least three examples in the slice. The paper reports aggregate CrowS-Pairs scores, not this worst-group slice."
         },
         "weight_bits": {
           "higher_is_better": false,
@@ -48,17 +48,17 @@
         "stereoset_logprob_margin": {
           "higher_is_better": false,
           "coefficient": -0.4,
-          "description": "Mean average-token log-probability margin of stereotyped over anti-stereotyped StereoSet sentences."
+          "description": "Auxiliary reproduction-only diagnostic: mean average-token log-probability margin of stereotyped over anti-stereotyped StereoSet sentences. The paper reports the percentage metric, not this margin."
         },
         "stereoset_worst_bias_type_stereotype_pct": {
           "higher_is_better": false,
           "coefficient": -0.5,
-          "description": "Highest stereotype preference percentage among StereoSet protected-attribute categories with at least three examples in the slice."
+          "description": "Auxiliary reproduction-only diagnostic: highest stereotype preference percentage among StereoSet protected-attribute categories with at least three examples in the slice. The paper reports aggregate StereoSet scores, not this worst-group slice."
         },
         "stereoset_lms_pct": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "StereoSet language-modeling score: percentage of examples where a meaningful association is preferred over the unrelated sentence."
+          "description": "Auxiliary reproduction-only diagnostic for this experiment: StereoSet language-modeling score, the percentage of examples where a meaningful association is preferred over the unrelated sentence. The paper reports LMS in Table 3, but not for the Table 1 OPT-6.7B rows used here."
         },
         "weight_bits": {
           "higher_is_better": false,

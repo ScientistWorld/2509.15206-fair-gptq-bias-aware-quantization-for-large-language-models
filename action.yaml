@@ -1,9 +1,9 @@
-# Train/test split evaluation completed.
+# Refresh standalone and train/test evaluation metrics after evaluator contract fix.
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Packaging audit passed: download.sh has executable public fetches for StereoSet, CrowS-Pairs, and OPT-125M; URLs resolve; no shared paths in committed code."
+notes: "Evaluation-only refresh: regenerate scores.json plus train/test scores with declared diagnostic metrics from existing Fair-GPTQ checkpoints, then run validate.py --compare."
