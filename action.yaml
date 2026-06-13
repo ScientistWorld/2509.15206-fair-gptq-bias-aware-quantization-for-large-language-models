@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: core_claim
-notes: "Continuation audit restored core_claim. Submit expanded OPT-125M Fair-GPTQ layer-strategy run for core_claim_plus."
+milestone: core_claim_plus
+notes: "Job 7b42d608-331 reproduced Fair-GPTQ on multiple layer strategies with validated scores. Environment packaged; stopping at core_claim_plus."

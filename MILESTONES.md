@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -14,5 +14,10 @@
 - Evaluation remains method-independent and reads saved model artifacts.
 - Submitting the prepared expanded layer-strategy run to try for `core_claim_plus`.
 
+### [2026-06-13 03:35] - core_claim_plus
+- Job `7b42d608-331` completed successfully and passed `python validate.py --compare`.
+- Reproduced the paper's Fair-GPTQ layer-strategy axis on OPT-125M: all, upper, lower, and lower+upper strategies were quantized and evaluated.
+- Fair-GPTQ lower and lower+upper reduced CrowS-Pairs and StereoSet stereotype preference relative to GPTQ-SS while preserving 4-bit weights and bounded perplexity ratios.
+
 ## Stop Justification
-- Not stopping. Submitting an expansion job for additional Fair-GPTQ layer strategies.
+- Stopping at `core_claim_plus`: the core claim is reproduced on multiple layer-selection settings. Remaining work requires larger 6.7B/7B models and full zero-shot/WikiText evaluation, which is beyond the compact validated gym delivered here.

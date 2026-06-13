@@ -10,6 +10,7 @@
 - First compute job verified that the container builds and `environment/setup.sh` installs dependencies successfully.
 - Second compute job completed OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization plus evaluation; the only job failure was strict schema validation on extra diagnostic metrics.
 - Evaluation-only job `700d1f28-826` regenerated the cleaned `scores.json` and passed `python validate.py --compare` inside the container.
+- Expansion job `7b42d608-331` completed OPT-125M GPTQ-SS plus Fair-GPTQ all, upper, lower, and lower+upper strategies with 256 calibration pairs and passed `python validate.py --compare`.
 
 ## Results
 
@@ -21,17 +22,25 @@ Job `7e9eefc1-286` produced the first reproduced scores on the smoke setting:
 
 This supports the core claim at reduced scale: the implemented Fair-GPTQ computation reduces measured stereotype preference relative to GPTQ at the same 4-bit weight constraint, with a finite utility-degradation ratio.
 
+Job `7b42d608-331` expanded the reproduction to the paper's layer-strategy axis:
+
+- CrowS-Pairs stereotype preference: FP16 59.33%, GPTQ-SS 58.33%, Fair-GPTQ all 58.67%, upper 58.33%, lower 57.00%, lower+upper 56.33%.
+- StereoSet stereotype preference: FP16 62.67%, GPTQ-SS 62.33%, Fair-GPTQ all 61.33%, upper 61.67%, lower 59.33%, lower+upper 59.00%.
+- Held-out StereoSet-pair perplexity ratio to FP16: GPTQ-SS 1.08, Fair-GPTQ all 1.13, upper 1.09, lower 1.26, lower+upper 1.25.
+
+This supports `core_claim_plus`: the benefit appears on more than one Fair-GPTQ layer-selection setting, with explicit 4-bit and utility constraints.
+
 ## Current Iteration
 
 - Fixed a quantizer bug where Hessian damping was applied twice before Cholesky inversion.
-- Submitting an expansion job to rerun the baseline after that fix and add the paper's Fair-GPTQ upper, lower+upper, and all-layer strategies on OPT-125M.
+- Completed the expansion job after that fix and added the paper's Fair-GPTQ upper, lower+upper, and all-layer strategies on OPT-125M.
 - Continuation audit found the implementation is a real Fair-GPTQ reproduction, not a surrogate: `method/` implements paired-input Hessian collection, the Fair-GPTQ bias correction, and GPTQ-style column/block quantization; `eval/` independently scores saved model artifacts without importing `method/`.
 - Existing `scores.json` values came from completed compute jobs and remain numerically plausible against the scaled OPT-family reference contract.
 
 ## Remaining
 
-- To reach `core_claim_plus`, complete the submitted additional layer-strategy job or rerun on a larger OPT checkpoint such as OPT-350M.
 - To approach `majority`, add WikiText-2 perplexity and zero-shot task evaluations rather than the compact held-out StereoSet-pair perplexity proxy.
+- To approach the paper's full scale, rerun on OPT-6.7B/Mistral-7B with the original full benchmark suite.
 
 ## Issues
 
