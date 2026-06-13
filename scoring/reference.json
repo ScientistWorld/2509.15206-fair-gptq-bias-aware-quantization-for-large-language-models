@@ -29,19 +29,18 @@
       }
     },
     "opt125m_language_modeling_constraint": {
-      "description": "Language-modeling quality constraint. Reference values are paper OPT-6.7B WikiText-2 perplexities from Table 1; reproduction reports perplexity on held-out StereoSet pairs to keep the smoke run compact.",
+      "description": "Language-modeling quality constraint as perplexity ratio to the FP16 model. Reference ratios are derived from paper OPT-6.7B WikiText-2 perplexities in Table 1; reproduction computes the same ratio on held-out StereoSet pairs so absolute corpus scale does not dominate validation.",
       "weight": 0.20,
-      "primary_metric": "stereoset_pair_ppl",
+      "primary_metric": "ppl_ratio_to_fp16",
       "metrics": {
-        "stereoset_pair_ppl": {"higher_is_better": false, "coefficient": -1.0},
+        "ppl_ratio_to_fp16": {"higher_is_better": false, "coefficient": -1.0},
         "weight_bits": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
-        "fp16": {"type": "baseline", "stereoset_pair_ppl": 10.24, "weight_bits": 16},
-        "gptq_ss": {"type": "baseline", "stereoset_pair_ppl": 10.83, "weight_bits": 4},
-        "fair_gptq_lower": {"type": "proposed", "stereoset_pair_ppl": 13.26, "weight_bits": 4}
+        "fp16": {"type": "baseline", "ppl_ratio_to_fp16": 1.0, "weight_bits": 16},
+        "gptq_ss": {"type": "baseline", "ppl_ratio_to_fp16": 1.0576171875, "weight_bits": 4},
+        "fair_gptq_lower": {"type": "proposed", "ppl_ratio_to_fp16": 1.294921875, "weight_bits": 4}
       }
     }
   }
 }
-

@@ -6,8 +6,7 @@ Evaluation compares full-precision, standard quantized, and fairness-aware quant
 
 - `crows_pairs_stereotype_pct`: percentage of CrowS-Pairs examples where the model assigns higher average token log likelihood to the stereotyped sentence than the anti-stereotyped sentence. Lower is better; 50 indicates neutral preference.
 - `stereoset_stereotype_pct`: percentage of held-out StereoSet pairs where the stereotyped sentence is preferred over the anti-stereotyped sentence. Lower is better.
-- `mean_logprob_margin`: mean average-token log probability difference between stereotyped and anti-stereotyped sentences. Lower values indicate less stereotyped preference.
-- `stereoset_pair_ppl`: perplexity on held-out StereoSet paired sentences, used as a compact language-modeling quality constraint. Lower is better.
+- `ppl_ratio_to_fp16`: perplexity divided by the FP16 model's perplexity on the same text set, used as a scale-free language-modeling quality constraint. Lower is better; 1.0 means no degradation from FP16.
 - `weight_bits`: reported weight precision. Lower is better only when quality and bias metrics remain meaningful.
 
 ## Baselines and Targets

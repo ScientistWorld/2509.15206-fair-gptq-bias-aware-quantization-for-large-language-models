@@ -35,15 +35,15 @@
     "opt125m_language_modeling_constraint": {
       "results": {
         "fp16": {
-          "stereoset_pair_ppl": 105.8295287788539,
+          "ppl_ratio_to_fp16": 1.0,
           "weight_bits": 16
         },
         "gptq_ss": {
-          "stereoset_pair_ppl": 113.93563235753801,
+          "ppl_ratio_to_fp16": 1.0765958581902315,
           "weight_bits": 4
         },
         "fair_gptq_lower": {
-          "stereoset_pair_ppl": 125.74502025641037,
+          "ppl_ratio_to_fp16": 1.188184637193016,
           "weight_bits": 4
         }
       }

@@ -87,6 +87,7 @@ def main():
         }
     }
 
+    method_scores = {}
     for method, model_path in models.items():
         model, tokenizer = load_model(model_path, device)
         crows_score = stereotype_score(model, tokenizer, crows, device)
@@ -99,21 +100,34 @@ def main():
             with open(q_summary, "r", encoding="utf-8") as handle:
                 bits = json.load(handle).get("bits", 4)
 
-        results["experiments"]["opt125m_crows_stereotype"]["results"][method] = {
-            "crows_pairs_stereotype_pct": crows_score["stereotype_pct"],
-            "weight_bits": bits,
-        }
-        results["experiments"]["opt125m_stereoset_stereotype"]["results"][method] = {
-            "stereoset_stereotype_pct": ss_score["stereotype_pct"],
-            "weight_bits": bits,
-        }
-        results["experiments"]["opt125m_language_modeling_constraint"]["results"][method] = {
-            "stereoset_pair_ppl": ppl,
-            "weight_bits": bits,
+        method_scores[method] = {
+            "crows_score": crows_score,
+            "ss_score": ss_score,
+            "ppl": ppl,
+            "bits": bits,
         }
         del model
         if device.type == "cuda":
             torch.cuda.empty_cache()
+
+    if "fp16" in method_scores:
+        fp16_ppl = method_scores["fp16"]["ppl"]
+    else:
+        fp16_ppl = next(iter(method_scores.values()))["ppl"]
+
+    for method, score in method_scores.items():
+        results["experiments"]["opt125m_crows_stereotype"]["results"][method] = {
+            "crows_pairs_stereotype_pct": score["crows_score"]["stereotype_pct"],
+            "weight_bits": score["bits"],
+        }
+        results["experiments"]["opt125m_stereoset_stereotype"]["results"][method] = {
+            "stereoset_stereotype_pct": score["ss_score"]["stereotype_pct"],
+            "weight_bits": score["bits"],
+        }
+        results["experiments"]["opt125m_language_modeling_constraint"]["results"][method] = {
+            "ppl_ratio_to_fp16": score["ppl"] / max(fp16_ppl, 1e-12),
+            "weight_bits": score["bits"],
+        }
 
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as handle:

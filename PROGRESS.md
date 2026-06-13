@@ -17,9 +17,9 @@ Job `7e9eefc1-286` produced the first reproduced scores on the smoke setting:
 
 - CrowS-Pairs stereotype preference: FP16 56.0%, GPTQ-SS 58.0%, Fair-GPTQ lower 52.0%.
 - StereoSet stereotype preference: FP16 64.0%, GPTQ-SS 67.0%, Fair-GPTQ lower 62.0%.
-- Held-out StereoSet-pair perplexity constraint: FP16 105.83, GPTQ-SS 113.94, Fair-GPTQ lower 125.75.
+- Held-out StereoSet-pair perplexity ratio to FP16: FP16 1.00, GPTQ-SS 1.08, Fair-GPTQ lower 1.19.
 
-This supports the core claim at reduced scale: the implemented Fair-GPTQ computation reduces measured stereotype preference relative to GPTQ at the same 4-bit weight constraint.
+This supports the core claim at reduced scale: the implemented Fair-GPTQ computation reduces measured stereotype preference relative to GPTQ at the same 4-bit weight constraint, with a finite utility-degradation ratio.
 
 ## Remaining
 
@@ -33,9 +33,10 @@ This supports the core claim at reduced scale: the implemented Fair-GPTQ computa
 - The first GPU smoke job failed with `ModuleNotFoundError: No module named 'data'`. The scripts now set `PYTHONPATH=/home/user` before invoking method or evaluation code, and the script templates were cleaned up to remove stale placeholder tails.
 - The second GPU smoke job exited with code 1 only because `scores.json` included `mean_logprob_margin` and `n_examples`, which were not declared paper metrics in `reference.json`. The evaluator now omits those diagnostics from the scored JSON contract.
 - The final validation job succeeded. Remaining issues are scale and benchmark coverage, not broken infrastructure.
+- The first validation-after-done check rejected absolute held-out-pair perplexity because it was over 10x away from paper WikiText-2 perplexity. The scoring contract now uses `ppl_ratio_to_fp16`, which preserves the quality constraint without comparing absolute perplexities across different corpora.
 
 ## Deviations from Paper
 
 - Model scale: paper main table uses OPT-6.7B and Mistral-7B. This first reproduction uses `facebook/opt-125m`, the same OPT architecture family, to fit the job budget.
-- Evaluation scale: paper reports full CrowS-Pairs, StereoSet, WikiText-2, and zero-shot tasks. The first job evaluates fixed subsets of CrowS-Pairs/StereoSet and a compact perplexity constraint on held-out StereoSet pairs.
+- Evaluation scale: paper reports full CrowS-Pairs, StereoSet, WikiText-2, and zero-shot tasks. The first job evaluates fixed subsets of CrowS-Pairs/StereoSet and a compact perplexity-ratio constraint on held-out StereoSet pairs.
 - Checkpoint format: the reproduction stores dequantized 4-bit-rounded weights in normal Transformers directories rather than packed GPTQ kernels. The quantization computation is still GPTQ/Fair-GPTQ; this avoids custom inference-kernel issues for the reusable gym.

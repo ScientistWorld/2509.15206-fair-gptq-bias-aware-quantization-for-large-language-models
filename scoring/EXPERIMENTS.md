@@ -10,4 +10,4 @@ Repeats the same kind of likelihood preference test on held-out StereoSet exampl
 
 ## opt125m_language_modeling_constraint
 
-Checks that reduced stereotype preference was not obtained by making the language model unusable. It reports perplexity on held-out paired sentences. Lower is better.
+Checks that reduced stereotype preference was not obtained by making the language model unusable. It reports perplexity as a ratio to the FP16 model on the same text set. Lower is better; values near 1.0 indicate small quality degradation.
