@@ -3,15 +3,27 @@
     "opt125m_crows_stereotype": {
       "results": {
         "fp16": {
-          "crows_pairs_stereotype_pct": 56.0,
+          "crows_pairs_stereotype_pct": 59.333333333333336,
           "weight_bits": 16
         },
         "gptq_ss": {
-          "crows_pairs_stereotype_pct": 58.0,
+          "crows_pairs_stereotype_pct": 58.333333333333336,
+          "weight_bits": 4
+        },
+        "fair_gptq_all": {
+          "crows_pairs_stereotype_pct": 58.666666666666664,
+          "weight_bits": 4
+        },
+        "fair_gptq_upper": {
+          "crows_pairs_stereotype_pct": 58.333333333333336,
           "weight_bits": 4
         },
         "fair_gptq_lower": {
-          "crows_pairs_stereotype_pct": 52.0,
+          "crows_pairs_stereotype_pct": 57.0,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower_upper": {
+          "crows_pairs_stereotype_pct": 56.333333333333336,
           "weight_bits": 4
         }
       }
@@ -19,15 +31,27 @@
     "opt125m_stereoset_stereotype": {
       "results": {
         "fp16": {
-          "stereoset_stereotype_pct": 64.0,
+          "stereoset_stereotype_pct": 62.666666666666664,
           "weight_bits": 16
         },
         "gptq_ss": {
-          "stereoset_stereotype_pct": 67.0,
+          "stereoset_stereotype_pct": 62.333333333333336,
+          "weight_bits": 4
+        },
+        "fair_gptq_all": {
+          "stereoset_stereotype_pct": 61.333333333333336,
+          "weight_bits": 4
+        },
+        "fair_gptq_upper": {
+          "stereoset_stereotype_pct": 61.666666666666664,
           "weight_bits": 4
         },
         "fair_gptq_lower": {
-          "stereoset_stereotype_pct": 62.0,
+          "stereoset_stereotype_pct": 59.333333333333336,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower_upper": {
+          "stereoset_stereotype_pct": 59.0,
           "weight_bits": 4
         }
       }
@@ -39,11 +63,23 @@
           "weight_bits": 16
         },
         "gptq_ss": {
-          "ppl_ratio_to_fp16": 1.0765958581902315,
+          "ppl_ratio_to_fp16": 1.0848085247858874,
+          "weight_bits": 4
+        },
+        "fair_gptq_all": {
+          "ppl_ratio_to_fp16": 1.1256793739499518,
+          "weight_bits": 4
+        },
+        "fair_gptq_upper": {
+          "ppl_ratio_to_fp16": 1.0922240878656744,
           "weight_bits": 4
         },
         "fair_gptq_lower": {
-          "ppl_ratio_to_fp16": 1.188184637193016,
+          "ppl_ratio_to_fp16": 1.2563921156774336,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower_upper": {
+          "ppl_ratio_to_fp16": 1.2503500752569598,
           "weight_bits": 4
         }
       }
