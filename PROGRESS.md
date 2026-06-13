@@ -42,6 +42,7 @@ This originally supported `core_claim_plus`, but the corrected quantizer must be
 - The evaluator now requires explicit weight-bit metadata for non-FP16 methods instead of silently assigning 16-bit precision when `quantization_summary.json` is missing.
 - The current `scores.json` is now treated as stale because it predates the quantizer-grouping fix. A new compute job is being submitted to regenerate all GPTQ-SS and Fair-GPTQ strategy scores.
 - Continuation audit at 2026-06-13 03:19 checked checkpoint and score timestamps and confirmed the corrected grouping-fix job has not regenerated artifacts yet. `scripts/run.sh` is ready to rerun GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper, then call `scripts/evaluate.sh` and `python validate.py --compare`.
+- Job `4585bc75-210` failed before quantization because OPT presented one hooked MLP input as shape `[1, 16, hidden]` while the calibration attention mask retained the tokenizer pair shape `[2, 8]`. The Hessian hook now reshapes such flattened inputs back to the pair layout when token counts match, so both padding exclusion and Fair-GPTQ pairwise bias Hessians use the intended positions.
 
 ## Remaining
 

@@ -13,3 +13,8 @@
 - Continuing audit confirmed the corrected code is present and still implements Fair-GPTQ rather than a surrogate.
 - Existing checkpoints and `scores.json` predate the grouping fix, so they remain stale.
 - Resubmitting the corrected OPT-125M GPTQ-SS and Fair-GPTQ layer-strategy run.
+
+### [2026-06-13 03:23] - method_runs
+- Job `4585bc75-210` failed during calibration Hessian collection before producing corrected checkpoints.
+- The failure was an attention-mask shape mismatch when OPT flattened the two calibration prompts into a single sequence for a hooked linear layer.
+- Fixed the hook to restore the tokenizer pair layout when total token counts match, preserving padding masks and paired bias statistics.

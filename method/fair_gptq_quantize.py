@@ -51,21 +51,32 @@ class HessianCollector:
             if x.dim() == 2:
                 x = x.unsqueeze(0)
             mask = self.current_attention_mask
+            pair_x = x
             if mask is not None:
                 mask = mask.to(x.device).bool()
-                flat = x[mask]
+                if tuple(mask.shape) == tuple(x.shape[:-1]):
+                    flat = x[mask]
+                elif mask.numel() == x.reshape(-1, x.shape[-1]).shape[0]:
+                    # Some transformer blocks flatten the pair batch into one long
+                    # sequence. Restore the tokenizer layout so padding and pairwise
+                    # bias statistics are computed on the intended token positions.
+                    pair_x = x.reshape(*mask.shape, x.shape[-1])
+                    flat = pair_x[mask]
+                else:
+                    pair_x = None
+                    flat = x.reshape(-1, x.shape[-1])
             else:
                 flat = x.reshape(-1, x.shape[-1])
             rec = self.stats[name]
             rec["H"].add_(flat.t().matmul(flat))
             rec["nsamples"] += flat.shape[0]
 
-            if name in self.fair_names and x.shape[0] >= 2:
-                if mask is not None:
+            if name in self.fair_names and pair_x is not None and pair_x.shape[0] >= 2:
+                if mask is not None and tuple(mask.shape) == tuple(pair_x.shape[:-1]):
                     pair_mask = mask[0] & mask[1]
-                    delta = x[0, pair_mask] - x[1, pair_mask]
+                    delta = pair_x[0, pair_mask] - pair_x[1, pair_mask]
                 else:
-                    delta = x[0] - x[1]
+                    delta = pair_x[0] - pair_x[1]
                     delta = delta.reshape(-1, delta.shape[-1])
                 rec["H_bias"].add_(delta.t().matmul(delta))
                 rec["bias_tokens"] = rec.get("bias_tokens", 0) + delta.shape[0]
