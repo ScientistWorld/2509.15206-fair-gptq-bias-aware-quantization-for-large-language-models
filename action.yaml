@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Run evaluation-only full paired-benchmark scoring for the corrected OPT-125M GPTQ-SS and Fair-GPTQ checkpoints, then validate with compare."
+notes: "Rerun full paired-benchmark evaluation after fixing PPL_LIMIT=0 empty-slice handling; regenerate valid scores.json and validate with compare."

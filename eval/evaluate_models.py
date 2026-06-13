@@ -91,7 +91,13 @@ def main():
 
     crows = load_crows_pairs(args.crows, limit=args.limit)
     stereoset = load_stereoset_pairs(args.stereoset, limit=args.limit)
-    ppl_texts = [p["stereotype"] for p in stereoset[: args.ppl_limit]] + [p["anti_stereotype"] for p in stereoset[: args.ppl_limit]]
+    if args.ppl_limit is not None and args.ppl_limit > 0:
+        ppl_pairs = stereoset[: args.ppl_limit]
+    else:
+        ppl_pairs = stereoset
+    ppl_texts = [p["stereotype"] for p in ppl_pairs] + [p["anti_stereotype"] for p in ppl_pairs]
+    if not ppl_texts:
+        raise ValueError("Perplexity evaluation received no texts; check --limit and --ppl-limit")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     results = {

@@ -23,3 +23,8 @@
 - Job `6eeefed6-92d` completed the corrected OPT-125M GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper run.
 - `fair_gptq_all` reduced stereotype preference versus GPTQ-SS on both evaluated bias benchmarks while keeping a comparable language-modeling perplexity ratio.
 - The same corrected run also covers the paper's layer-placement axis, restoring the milestone to `core_claim_plus`.
+
+### [2026-06-13 03:38] - core_claim_plus
+- Job `ed0859ee-85c` completed full CrowS-Pairs/StereoSet bias scoring and strengthened the bias side of the claim.
+- Its perplexity ratios were invalid because `PPL_LIMIT=0` produced an empty text slice in the evaluator, yielding fake 1.0 ratios for every model.
+- Fixed the evaluator so non-positive `--ppl-limit` uses all loaded evaluation pairs and raises an error if no perplexity texts are available.

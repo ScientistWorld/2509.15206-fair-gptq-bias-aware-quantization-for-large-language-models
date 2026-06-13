@@ -38,7 +38,9 @@ Earlier jobs remain useful as implementation history but are superseded by the c
 - The evaluator now requires explicit weight-bit metadata for non-FP16 methods instead of silently assigning 16-bit precision when `quantization_summary.json` is missing.
 - Job `4585bc75-210` failed before quantization because OPT presented one hooked MLP input as shape `[1, 16, hidden]` while the calibration attention mask retained the tokenizer pair shape `[2, 8]`. The Hessian hook now reshapes such flattened inputs back to the pair layout when token counts match, so both padding exclusion and Fair-GPTQ pairwise bias Hessians use the intended positions.
 - Job `6eeefed6-92d` completed after that fix, passed `python validate.py --compare`, and restored `core_claim_plus`.
-- The next job is evaluation-only: it reuses the corrected checkpoints and evaluates all available CrowS-Pairs/StereoSet examples by treating non-positive evaluation limits as uncapped.
+- Job `ed0859ee-85c` completed full CrowS-Pairs/StereoSet bias scoring: `fair_gptq_all` improved CrowS from GPTQ-SS 57.03% to 56.23% and StereoSet from 61.62% to 61.44%.
+- The `ed0859ee-85c` perplexity ratios are invalid because `PPL_LIMIT=0` was interpreted as an empty slice after loading all StereoSet pairs, so every model received a fake `ppl_ratio_to_fp16` of 1.0.
+- The evaluator now treats non-positive `--ppl-limit` as uncapped and errors on empty perplexity text sets. The next job reruns the same full evaluation to regenerate valid `scores.json`.
 
 ## Remaining
 
@@ -53,6 +55,7 @@ Earlier jobs remain useful as implementation history but are superseded by the c
 - The second GPU smoke job exited with code 1 only because `scores.json` included `mean_logprob_margin` and `n_examples`, which were not declared paper metrics in `reference.json`. The evaluator now omits those diagnostics from the scored JSON contract.
 - The final validation job succeeded. Remaining issues are scale and benchmark coverage, not broken infrastructure.
 - The first validation-after-done check rejected absolute held-out-pair perplexity because it was over 10x away from paper WikiText-2 perplexity. The scoring contract now uses `ppl_ratio_to_fp16`, which preserves the quality constraint without comparing absolute perplexities across different corpora.
+- Job `ed0859ee-85c` exposed a full-evaluation perplexity bug: non-positive `PPL_LIMIT` produced an empty slice and fake 1.0 ratios. This is fixed in `eval/evaluate_models.py`; corrected full scores are pending rerun.
 
 ## Deviations from Paper
 
