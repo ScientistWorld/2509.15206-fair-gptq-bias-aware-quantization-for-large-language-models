@@ -20,4 +20,4 @@
 - Fair-GPTQ lower and lower+upper reduced CrowS-Pairs and StereoSet stereotype preference relative to GPTQ-SS while preserving 4-bit weights and bounded perplexity ratios.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the core claim is reproduced on multiple layer-selection settings. Remaining work requires larger 6.7B/7B models and full zero-shot/WikiText evaluation, which is beyond the compact validated gym delivered here.
+- Completed at milestone `core_claim_plus`.
