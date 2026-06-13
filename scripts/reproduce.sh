@@ -1,4 +1,10 @@
 #!/bin/bash
+set -euo pipefail
+
+cd /home/user
+bash scripts/download.sh
+bash scripts/method.sh
+bash scripts/evaluate.sh
 # Reproduce the paper's results end-to-end.
 #
 # This script runs inside the compute container and should call

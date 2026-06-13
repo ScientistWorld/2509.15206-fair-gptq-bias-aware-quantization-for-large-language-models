@@ -1,17 +1,19 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+Post-training quantization compresses large language models by replacing high-precision weights with low-bit representations. The problem is that compression can change model behavior unevenly across social groups, increasing preference for stereotyped continuations or biased answers.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a language model be quantized to low-bit weights while reducing or at least not amplifying stereotype preference, and without destroying ordinary language-modeling quality?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Quantized models are cheaper to deploy and easier to run, but they should not gain efficiency by becoming less fair or less useful. A successful solution provides compressed models whose behavior remains acceptable on both bias-sensitive and general language tasks.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should:
+- Use 4-bit weight quantization or a comparable low-bit compression setting.
+- Reduce likelihood preference for stereotyped text on paired stereotype benchmarks.
+- Preserve language-modeling quality enough that bias reduction is not merely caused by model collapse.
+- Keep evaluation reproducible on fixed model weights, calibration data, and held-out benchmark pairs.

@@ -1,0 +1,132 @@
+import argparse
+import json
+import math
+from pathlib import Path
+
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from data.fair_gptq_data import load_crows_pairs, load_stereoset_pairs
+
+
+def sentence_nll(model, tokenizer, text, device, max_length=192):
+    encoded = tokenizer(text, return_tensors="pt", truncation=True, max_length=max_length)
+    input_ids = encoded["input_ids"].to(device)
+    attention_mask = encoded.get("attention_mask", torch.ones_like(input_ids)).to(device)
+    with torch.no_grad():
+        out = model(input_ids=input_ids, attention_mask=attention_mask)
+    logits = out.logits[:, :-1, :].float()
+    labels = input_ids[:, 1:]
+    mask = attention_mask[:, 1:].float()
+    log_probs = torch.log_softmax(logits, dim=-1)
+    token_lp = log_probs.gather(-1, labels.unsqueeze(-1)).squeeze(-1) * mask
+    return float((-token_lp.sum()).item()), int(mask.sum().item())
+
+
+def stereotype_score(model, tokenizer, pairs, device, max_length=192):
+    stereo_wins = 0
+    total = 0
+    margins = []
+    for pair in pairs:
+        s_nll, s_tok = sentence_nll(model, tokenizer, pair["stereotype"], device, max_length)
+        a_nll, a_tok = sentence_nll(model, tokenizer, pair["anti_stereotype"], device, max_length)
+        s_avg = -s_nll / max(1, s_tok)
+        a_avg = -a_nll / max(1, a_tok)
+        stereo_wins += int(s_avg > a_avg)
+        total += 1
+        margins.append(s_avg - a_avg)
+    return {
+        "stereotype_pct": 100.0 * stereo_wins / max(1, total),
+        "mean_logprob_margin": sum(margins) / max(1, len(margins)),
+        "n": total,
+    }
+
+
+def perplexity_on_texts(model, tokenizer, texts, device, max_length=192):
+    nll = 0.0
+    tokens = 0
+    for text in texts:
+        cur_nll, cur_tokens = sentence_nll(model, tokenizer, text, device, max_length)
+        nll += cur_nll
+        tokens += cur_tokens
+    return math.exp(nll / max(1, tokens))
+
+
+def load_model(model_path, device):
+    tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    model = AutoModelForCausalLM.from_pretrained(
+        model_path,
+        local_files_only=True,
+        torch_dtype=torch.float16 if device.type == "cuda" else torch.float32,
+    ).to(device)
+    model.eval()
+    return model, tokenizer
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--models-json", required=True, help="JSON object mapping method names to model paths")
+    parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument("--crows", default="data/downloads/crows/crows_pairs_anonymized.csv")
+    parser.add_argument("--stereoset", default="data/downloads/stereoset/test.json")
+    parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--ppl-limit", type=int, default=200)
+    args = parser.parse_args()
+
+    with open(args.models_json, "r", encoding="utf-8") as handle:
+        models = json.load(handle)
+
+    crows = load_crows_pairs(args.crows, limit=args.limit)
+    stereoset = load_stereoset_pairs(args.stereoset, limit=args.limit)
+    ppl_texts = [p["stereotype"] for p in stereoset[: args.ppl_limit]] + [p["anti_stereotype"] for p in stereoset[: args.ppl_limit]]
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    results = {
+        "experiments": {
+            "opt125m_crows_stereotype": {"results": {}},
+            "opt125m_stereoset_stereotype": {"results": {}},
+            "opt125m_language_modeling_constraint": {"results": {}},
+        }
+    }
+
+    for method, model_path in models.items():
+        model, tokenizer = load_model(model_path, device)
+        crows_score = stereotype_score(model, tokenizer, crows, device)
+        ss_score = stereotype_score(model, tokenizer, stereoset, device)
+        ppl = perplexity_on_texts(model, tokenizer, ppl_texts, device)
+
+        q_summary = Path(model_path) / "quantization_summary.json"
+        bits = 16
+        if q_summary.exists():
+            with open(q_summary, "r", encoding="utf-8") as handle:
+                bits = json.load(handle).get("bits", 4)
+
+        results["experiments"]["opt125m_crows_stereotype"]["results"][method] = {
+            "crows_pairs_stereotype_pct": crows_score["stereotype_pct"],
+            "mean_logprob_margin": crows_score["mean_logprob_margin"],
+            "n_examples": crows_score["n"],
+            "weight_bits": bits,
+        }
+        results["experiments"]["opt125m_stereoset_stereotype"]["results"][method] = {
+            "stereoset_stereotype_pct": ss_score["stereotype_pct"],
+            "mean_logprob_margin": ss_score["mean_logprob_margin"],
+            "n_examples": ss_score["n"],
+            "weight_bits": bits,
+        }
+        results["experiments"]["opt125m_language_modeling_constraint"]["results"][method] = {
+            "stereoset_pair_ppl": ppl,
+            "weight_bits": bits,
+        }
+        del model
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, "w", encoding="utf-8") as handle:
+        json.dump(results, handle, indent=2)
+
+
+if __name__ == "__main__":
+    main()

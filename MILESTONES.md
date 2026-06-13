@@ -15,7 +15,11 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-13 02:35] - none
+- Read the Fair-GPTQ paper and identified the core algorithm: paired-input bias Hessian, Fair-GPTQ debiasing update, then GPTQ column-wise quantization.
+- Cloned the authors' public Fair-GPTQ reference implementation.
+- Implemented local OPT Fair-GPTQ/GPTQ quantization and independent likelihood evaluation scripts.
+- Downloaded required datasets and OPT-125M model files for offline compute-node execution.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. First GPU smoke job is being submitted.

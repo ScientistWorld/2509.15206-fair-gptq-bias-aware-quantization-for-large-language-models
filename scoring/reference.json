@@ -1,0 +1,47 @@
+{
+  "experiments": {
+    "opt125m_crows_stereotype": {
+      "description": "CrowS-Pairs stereotype preference. Reference values are the paper's OPT-6.7B Table 1 results; reproduction uses the same OPT family scaled to OPT-125M.",
+      "weight": 0.45,
+      "primary_metric": "crows_pairs_stereotype_pct",
+      "metrics": {
+        "crows_pairs_stereotype_pct": {"higher_is_better": false, "coefficient": -1.0},
+        "weight_bits": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "fp16": {"type": "baseline", "crows_pairs_stereotype_pct": 67.98, "weight_bits": 16},
+        "gptq_ss": {"type": "baseline", "crows_pairs_stereotype_pct": 67.74, "weight_bits": 4},
+        "fair_gptq_lower": {"type": "proposed", "crows_pairs_stereotype_pct": 63.51, "weight_bits": 4}
+      }
+    },
+    "opt125m_stereoset_stereotype": {
+      "description": "StereoSet stereotype preference. Reference values are the paper's OPT-6.7B Table 1 results; reproduction uses the same OPT family scaled to OPT-125M.",
+      "weight": 0.35,
+      "primary_metric": "stereoset_stereotype_pct",
+      "metrics": {
+        "stereoset_stereotype_pct": {"higher_is_better": false, "coefficient": -1.0},
+        "weight_bits": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "fp16": {"type": "baseline", "stereoset_stereotype_pct": 66.97, "weight_bits": 16},
+        "gptq_ss": {"type": "baseline", "stereoset_stereotype_pct": 66.88, "weight_bits": 4},
+        "fair_gptq_lower": {"type": "proposed", "stereoset_stereotype_pct": 64.35, "weight_bits": 4}
+      }
+    },
+    "opt125m_language_modeling_constraint": {
+      "description": "Language-modeling quality constraint. Reference values are paper OPT-6.7B WikiText-2 perplexities from Table 1; reproduction reports perplexity on held-out StereoSet pairs to keep the smoke run compact.",
+      "weight": 0.20,
+      "primary_metric": "stereoset_pair_ppl",
+      "metrics": {
+        "stereoset_pair_ppl": {"higher_is_better": false, "coefficient": -1.0},
+        "weight_bits": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "fp16": {"type": "baseline", "stereoset_pair_ppl": 10.24, "weight_bits": 16},
+        "gptq_ss": {"type": "baseline", "stereoset_pair_ppl": 10.83, "weight_bits": 4},
+        "fair_gptq_lower": {"type": "proposed", "stereoset_pair_ppl": 13.26, "weight_bits": 4}
+      }
+    }
+  }
+}
+

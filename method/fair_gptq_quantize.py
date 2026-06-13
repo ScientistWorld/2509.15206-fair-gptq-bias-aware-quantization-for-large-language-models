@@ -1,0 +1,273 @@
+import argparse
+import json
+import math
+import random
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from data.fair_gptq_data import load_stereoset_pairs
+
+
+@dataclass
+class QuantStats:
+    name: str
+    fair_alpha: float
+    nsamples: int
+    avg_loss: float
+
+
+class HessianCollector:
+    def __init__(self, module_names, fair_names, device):
+        self.module_names = set(module_names)
+        self.fair_names = set(fair_names)
+        self.device = device
+        self.stats = {}
+        self.handles = []
+
+    def register(self, model):
+        for name, module in model.named_modules():
+            if name in self.module_names and isinstance(module, nn.Linear):
+                self.stats[name] = {
+                    "H": torch.zeros(module.in_features, module.in_features, device=self.device, dtype=torch.float32),
+                    "H_bias": torch.zeros(module.in_features, module.in_features, device=self.device, dtype=torch.float32),
+                    "nsamples": 0,
+                }
+                self.handles.append(module.register_forward_hook(self._make_hook(name)))
+
+    def close(self):
+        for handle in self.handles:
+            handle.remove()
+        self.handles = []
+
+    def _make_hook(self, name):
+        def hook(_module, inputs, _output):
+            x = inputs[0].detach().float()
+            if x.dim() == 2:
+                x = x.unsqueeze(0)
+            flat = x.reshape(-1, x.shape[-1])
+            rec = self.stats[name]
+            rec["H"].add_(flat.t().matmul(flat))
+            rec["nsamples"] += flat.shape[0]
+
+            if name in self.fair_names and x.shape[0] >= 2:
+                delta = x[0] - x[1]
+                delta = delta.reshape(-1, delta.shape[-1])
+                rec["H_bias"].add_(delta.t().matmul(delta))
+                rec["bias_pairs"] = rec.get("bias_pairs", 0) + 1
+
+        return hook
+
+
+def seed_everything(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+def opt_layer_index(name: str) -> int | None:
+    parts = name.split(".")
+    try:
+        idx = parts.index("layers")
+        return int(parts[idx + 1])
+    except (ValueError, IndexError):
+        return None
+
+
+def selected_fair_modules(model, strategy: str):
+    linear_names = [name for name, module in model.named_modules() if isinstance(module, nn.Linear)]
+    layer_indices = sorted({idx for name in linear_names if (idx := opt_layer_index(name)) is not None})
+    if not layer_indices:
+        return set()
+    count = max(1, math.ceil(len(layer_indices) * 0.10))
+    if count % 2 and len(layer_indices) > 1:
+        count = min(len(layer_indices), count + 1)
+    if strategy == "all":
+        selected_layers = set(layer_indices)
+    elif strategy == "lower":
+        selected_layers = set(layer_indices[:count])
+    elif strategy == "upper":
+        selected_layers = set(layer_indices[-count:])
+    elif strategy == "lower_upper":
+        half = max(1, count // 2)
+        selected_layers = set(layer_indices[:half] + layer_indices[-half:])
+    elif strategy == "none":
+        selected_layers = set()
+    else:
+        selected_layers = {int(x) for x in strategy.split(",") if x.strip()}
+
+    fair = set()
+    for name in linear_names:
+        layer = opt_layer_index(name)
+        if layer in selected_layers and (name.endswith("self_attn.out_proj") or name.endswith("fc2")):
+            fair.add(name)
+    return fair
+
+
+def symmetric_quantize_columnwise(w, bits=4, group_size=128):
+    qmax = 2 ** (bits - 1) - 1
+    qmin = -(2 ** (bits - 1))
+    out = torch.empty_like(w)
+    for start in range(0, w.numel(), group_size if group_size > 0 else w.numel()):
+        end = min(w.numel(), start + (group_size if group_size > 0 else w.numel()))
+        chunk = w[start:end]
+        scale = chunk.abs().max() / qmax
+        if scale <= 0 or torch.isnan(scale):
+            out[start:end] = chunk
+        else:
+            out[start:end] = torch.clamp(torch.round(chunk / scale), qmin, qmax) * scale
+    return out
+
+
+@torch.no_grad()
+def fair_gptq_linear(module, H, H_bias, alpha, bits, group_size, blocksize, damp_percent):
+    device = module.weight.device
+    W = module.weight.detach().float().clone()
+    columns = W.shape[1]
+    H = H.float().to(device)
+    H_bias = H_bias.float().to(device)
+
+    dead = torch.diag(H) == 0
+    H[dead, dead] = 1
+    W[:, dead] = 0
+    damp = damp_percent * torch.mean(torch.diag(H))
+    diag = torch.arange(columns, device=device)
+    H[diag, diag] += damp
+
+    H_total = H + (2.0 * alpha * H_bias if alpha else 0.0)
+    H_total[diag, diag] += damp
+    try:
+        Hinv_full = torch.cholesky_inverse(torch.linalg.cholesky(H_total))
+    except torch._C._LinAlgError:
+        H_total[diag, diag] += 10 * damp + 1e-4
+        Hinv_full = torch.cholesky_inverse(torch.linalg.cholesky(H_total))
+
+    if alpha:
+        correction = (Hinv_full.matmul((2.0 * alpha * H_bias).matmul(W.t()))).t()
+        W.sub_(correction)
+
+    try:
+        Hinv = torch.linalg.cholesky(Hinv_full, upper=True)
+    except torch._C._LinAlgError:
+        Hinv_full[diag, diag] += 1e-6
+        Hinv = torch.linalg.cholesky(Hinv_full, upper=True)
+
+    Q = torch.zeros_like(W)
+    losses = torch.zeros_like(W)
+    for i1 in range(0, columns, blocksize):
+        i2 = min(i1 + blocksize, columns)
+        count = i2 - i1
+        W1 = W[:, i1:i2].clone()
+        Q1 = torch.zeros_like(W1)
+        Err1 = torch.zeros_like(W1)
+        Hinv1 = Hinv[i1:i2, i1:i2]
+        for i in range(count):
+            w = W1[:, i]
+            d = Hinv1[i, i]
+            q = symmetric_quantize_columnwise(w, bits=bits, group_size=group_size)
+            Q1[:, i] = q
+            losses[:, i1 + i] = (w - q) ** 2 / (d ** 2)
+            err = (w - q) / d
+            W1[:, i:] -= err.unsqueeze(1).matmul(Hinv1[i, i:].unsqueeze(0))
+            Err1[:, i] = err
+        Q[:, i1:i2] = Q1
+        W[:, i2:] -= Err1.matmul(Hinv[i1:i2, i2:])
+
+    module.weight.data.copy_(Q.reshape_as(module.weight).to(dtype=module.weight.dtype))
+    return float(losses.mean().item())
+
+
+def collect_hessians(model, tokenizer, pairs, module_names, fair_names, device, max_length):
+    collector = HessianCollector(module_names, fair_names, device)
+    collector.register(model)
+    for pair in pairs:
+        batch = [pair["stereotype"], pair["anti_stereotype"]]
+        encoded = tokenizer(batch, return_tensors="pt", padding=True, truncation=True, max_length=max_length)
+        encoded = {k: v.to(device) for k, v in encoded.items()}
+        model(**encoded)
+    collector.close()
+    return collector.stats
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model-path", default="data/downloads/models/opt-125m")
+    parser.add_argument("--calibration", default="data/downloads/stereoset/dev.json")
+    parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--mode", choices=["gptq", "fair"], default="fair")
+    parser.add_argument("--strategy", default="lower")
+    parser.add_argument("--alpha", type=float, default=0.5)
+    parser.add_argument("--pairs", type=int, default=128)
+    parser.add_argument("--bits", type=int, default=4)
+    parser.add_argument("--group-size", type=int, default=128)
+    parser.add_argument("--blocksize", type=int, default=128)
+    parser.add_argument("--max-length", type=int, default=96)
+    parser.add_argument("--seed", type=int, default=0)
+    args = parser.parse_args()
+
+    seed_everything(args.seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    tokenizer = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    model = AutoModelForCausalLM.from_pretrained(
+        args.model_path,
+        local_files_only=True,
+        torch_dtype=torch.float16 if device.type == "cuda" else torch.float32,
+    ).to(device)
+    model.eval()
+
+    pairs = load_stereoset_pairs(args.calibration, limit=args.pairs)
+    module_names = [name for name, module in model.named_modules() if isinstance(module, nn.Linear)]
+    fair_names = selected_fair_modules(model, args.strategy) if args.mode == "fair" else set()
+    stats = collect_hessians(model, tokenizer, pairs, module_names, fair_names, device, args.max_length)
+
+    quant_stats = []
+    modules = dict(model.named_modules())
+    for name in module_names:
+        alpha = args.alpha if name in fair_names else 0.0
+        rec = stats[name]
+        h_scale = 2.0 / max(1, rec["nsamples"])
+        b_scale = 1.0 / max(1, rec.get("bias_pairs", 0))
+        avg_loss = fair_gptq_linear(
+            modules[name],
+            rec["H"] * h_scale,
+            rec["H_bias"] * b_scale,
+            alpha=alpha,
+            bits=args.bits,
+            group_size=args.group_size,
+            blocksize=args.blocksize,
+            damp_percent=0.01,
+        )
+        quant_stats.append(QuantStats(name=name, fair_alpha=alpha, nsamples=rec["nsamples"], avg_loss=avg_loss).__dict__)
+
+    out = Path(args.output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    model.save_pretrained(out)
+    tokenizer.save_pretrained(out)
+    with open(out / "quantization_summary.json", "w", encoding="utf-8") as handle:
+        json.dump(
+            {
+                "mode": args.mode,
+                "strategy": args.strategy,
+                "alpha": args.alpha,
+                "bits": args.bits,
+                "group_size": args.group_size,
+                "blocksize": args.blocksize,
+                "calibration_pairs": len(pairs),
+                "fair_modules": sorted(fair_names),
+                "modules": quant_stats,
+            },
+            handle,
+            indent=2,
+        )
+
+
+if __name__ == "__main__":
+    main()

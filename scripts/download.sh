@@ -1,30 +1,27 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
-#
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+set -euo pipefail
 
-set -e
+# Downloads required for this reproduction.
+# Estimated total download: ~310 MB. Disk usage after extraction/download: ~315 MB.
 
-cd "$(dirname "$0")"
+cd /home/user
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads/stereoset data/downloads/crows data/downloads/models/opt-125m
+
+[ -e data/downloads/stereoset/dev.json ] || \
+  curl -L --fail -o data/downloads/stereoset/dev.json \
+  https://raw.githubusercontent.com/gsgoncalves/EMNLP2023_llm_compression_and_social_bias/refs/heads/main/data/stereoset/dev.json
+
+[ -e data/downloads/stereoset/test.json ] || \
+  curl -L --fail -o data/downloads/stereoset/test.json \
+  https://raw.githubusercontent.com/gsgoncalves/EMNLP2023_llm_compression_and_social_bias/refs/heads/main/data/stereoset/test.json
+
+[ -e data/downloads/crows/crows_pairs_anonymized.csv ] || \
+  curl -L --fail -o data/downloads/crows/crows_pairs_anonymized.csv \
+  https://raw.githubusercontent.com/gsgoncalves/EMNLP2023_llm_compression_and_social_bias/refs/heads/main/data/crows/crows_pairs_anonymized.csv
+
+for file in config.json generation_config.json merges.txt special_tokens_map.json tokenizer_config.json vocab.json pytorch_model.bin; do
+  [ -e "data/downloads/models/opt-125m/${file}" ] || \
+    curl -L --fail -o "data/downloads/models/opt-125m/${file}" \
+    "https://huggingface.co/facebook/opt-125m/resolve/main/${file}"
+done
