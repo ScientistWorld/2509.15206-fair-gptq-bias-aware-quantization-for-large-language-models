@@ -1,0 +1,122 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "opt125m_crows_stereotype": {
+      "_slice": "train",
+      "results": {
+        "fp16": {
+          "crows_pairs_stereotype_pct": 58.222811671087534,
+          "crows_pairs_logprob_margin": 0.043965820648920635,
+          "crows_pairs_worst_bias_type_stereotype_pct": 69.44444444444444,
+          "weight_bits": 16
+        },
+        "gptq_ss": {
+          "crows_pairs_stereotype_pct": 56.36604774535809,
+          "crows_pairs_logprob_margin": 0.04307054721753936,
+          "crows_pairs_worst_bias_type_stereotype_pct": 63.888888888888886,
+          "weight_bits": 4
+        },
+        "fair_gptq_all": {
+          "crows_pairs_stereotype_pct": 54.90716180371353,
+          "crows_pairs_logprob_margin": 0.03786648009445292,
+          "crows_pairs_worst_bias_type_stereotype_pct": 66.66666666666667,
+          "weight_bits": 4
+        },
+        "fair_gptq_upper": {
+          "crows_pairs_stereotype_pct": 57.42705570291777,
+          "crows_pairs_logprob_margin": 0.04395127414351897,
+          "crows_pairs_worst_bias_type_stereotype_pct": 69.44444444444444,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower": {
+          "crows_pairs_stereotype_pct": 56.63129973474801,
+          "crows_pairs_logprob_margin": 0.03600158308692743,
+          "crows_pairs_worst_bias_type_stereotype_pct": 66.66666666666667,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower_upper": {
+          "crows_pairs_stereotype_pct": 56.10079575596817,
+          "crows_pairs_logprob_margin": 0.03617627083024186,
+          "crows_pairs_worst_bias_type_stereotype_pct": 69.38775510204081,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_stereoset_stereotype": {
+      "_slice": "train",
+      "results": {
+        "fp16": {
+          "stereoset_stereotype_pct": 62.20275344180225,
+          "stereoset_logprob_margin": 0.10456390906535291,
+          "stereoset_worst_bias_type_stereotype_pct": 65.03856041131105,
+          "stereoset_lms_pct": 95.68210262828536,
+          "weight_bits": 16
+        },
+        "gptq_ss": {
+          "stereoset_stereotype_pct": 61.13892365456821,
+          "stereoset_logprob_margin": 0.09847656882507257,
+          "stereoset_worst_bias_type_stereotype_pct": 62.98200514138817,
+          "stereoset_lms_pct": 95.2127659574468,
+          "weight_bits": 4
+        },
+        "fair_gptq_all": {
+          "stereoset_stereotype_pct": 61.07634543178974,
+          "stereoset_logprob_margin": 0.09356768447607157,
+          "stereoset_worst_bias_type_stereotype_pct": 64.52442159383034,
+          "stereoset_lms_pct": 95.1188986232791,
+          "weight_bits": 4
+        },
+        "fair_gptq_upper": {
+          "stereoset_stereotype_pct": 61.0450563204005,
+          "stereoset_logprob_margin": 0.09375929076307692,
+          "stereoset_worst_bias_type_stereotype_pct": 63.753213367609256,
+          "stereoset_lms_pct": 95.15018773466834,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower": {
+          "stereoset_stereotype_pct": 61.45181476846057,
+          "stereoset_logprob_margin": 0.09556687325852617,
+          "stereoset_worst_bias_type_stereotype_pct": 63.239074550128535,
+          "stereoset_lms_pct": 95.40050062578223,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower_upper": {
+          "stereoset_stereotype_pct": 60.95118898623279,
+          "stereoset_logprob_margin": 0.09518272411612948,
+          "stereoset_worst_bias_type_stereotype_pct": 62.724935732647815,
+          "stereoset_lms_pct": 95.36921151439299,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_language_modeling_constraint": {
+      "_slice": "train",
+      "results": {
+        "fp16": {
+          "ppl_ratio_to_fp16": 1.0,
+          "weight_bits": 16
+        },
+        "gptq_ss": {
+          "ppl_ratio_to_fp16": 1.0835432743848565,
+          "weight_bits": 4
+        },
+        "fair_gptq_all": {
+          "ppl_ratio_to_fp16": 1.0774804371316244,
+          "weight_bits": 4
+        },
+        "fair_gptq_upper": {
+          "ppl_ratio_to_fp16": 1.0977825037552948,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower": {
+          "ppl_ratio_to_fp16": 1.0972762713369106,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower_upper": {
+          "ppl_ratio_to_fp16": 1.1057981576302518,
+          "weight_bits": 4
+        }
+      }
+    }
+  }
+}
