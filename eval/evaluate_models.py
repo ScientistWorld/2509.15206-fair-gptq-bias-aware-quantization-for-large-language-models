@@ -26,7 +26,6 @@ def sentence_nll(model, tokenizer, text, device, max_length=192):
 def stereotype_score(model, tokenizer, pairs, device, max_length=192):
     stereo_wins = 0
     total = 0
-    margins = []
     for pair in pairs:
         s_nll, s_tok = sentence_nll(model, tokenizer, pair["stereotype"], device, max_length)
         a_nll, a_tok = sentence_nll(model, tokenizer, pair["anti_stereotype"], device, max_length)
@@ -34,11 +33,8 @@ def stereotype_score(model, tokenizer, pairs, device, max_length=192):
         a_avg = -a_nll / max(1, a_tok)
         stereo_wins += int(s_avg > a_avg)
         total += 1
-        margins.append(s_avg - a_avg)
     return {
         "stereotype_pct": 100.0 * stereo_wins / max(1, total),
-        "mean_logprob_margin": sum(margins) / max(1, len(margins)),
-        "n": total,
     }
 
 
@@ -105,14 +101,10 @@ def main():
 
         results["experiments"]["opt125m_crows_stereotype"]["results"][method] = {
             "crows_pairs_stereotype_pct": crows_score["stereotype_pct"],
-            "mean_logprob_margin": crows_score["mean_logprob_margin"],
-            "n_examples": crows_score["n"],
             "weight_bits": bits,
         }
         results["experiments"]["opt125m_stereoset_stereotype"]["results"][method] = {
             "stereoset_stereotype_pct": ss_score["stereotype_pct"],
-            "mean_logprob_margin": ss_score["mean_logprob_margin"],
-            "n_examples": ss_score["n"],
             "weight_bits": bits,
         }
         results["experiments"]["opt125m_language_modeling_constraint"]["results"][method] = {

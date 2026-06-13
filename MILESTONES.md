@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -26,5 +26,11 @@
 - Job failed before quantization because direct script execution did not put `/home/user` on Python's import path.
 - Cleaned method/evaluation/reproduction scripts and added `PYTHONPATH=/home/user` so tracked `data/` utilities import inside the container.
 
+### [2026-06-13 02:50] - core_claim
+- Second GPU smoke job executed OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization end-to-end.
+- Fair-GPTQ reduced CrowS stereotype preference from GPTQ's 58.0% to 52.0% at 4-bit weights on the 100-example smoke evaluation.
+- Fair-GPTQ reduced StereoSet stereotype preference from GPTQ's 67.0% to 62.0% at 4-bit weights, while the language-modeling constraint remained finite and comparable for the compact held-out-pair perplexity check.
+- Fixed the score schema so `scores.json` contains only metrics declared in `reference.json`; local `python validate.py --compare` passes.
+
 ## Stop Justification
-- Not stopped. Import-path fix is being submitted in a second GPU smoke job.
+- Not stopped. A short evaluation-only job is being submitted to regenerate the fixed `scores.json` inside the container.

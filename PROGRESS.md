@@ -8,14 +8,21 @@
 - Wrote independent evaluation code in `eval/evaluate_models.py` and scripts for download, method, evaluation, and reproduction.
 - `python validate.py --reference-only` passes after the import-path fix.
 - First compute job verified that the container builds and `environment/setup.sh` installs dependencies successfully.
+- Second compute job completed OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization plus evaluation; the only job failure was strict schema validation on extra diagnostic metrics.
 
 ## Results
 
-No reproduced scores yet. Job `4b770f65-c0b` failed before quantization started because `method/fair_gptq_quantize.py` could not import the tracked `data` package inside the container.
+Job `7e9eefc1-286` produced the first reproduced scores on the smoke setting:
+
+- CrowS-Pairs stereotype preference: FP16 56.0%, GPTQ-SS 58.0%, Fair-GPTQ lower 52.0%.
+- StereoSet stereotype preference: FP16 64.0%, GPTQ-SS 67.0%, Fair-GPTQ lower 62.0%.
+- Held-out StereoSet-pair perplexity constraint: FP16 105.83, GPTQ-SS 113.94, Fair-GPTQ lower 125.75.
+
+This supports the core claim at reduced scale: the implemented Fair-GPTQ computation reduces measured stereotype preference relative to GPTQ at the same 4-bit weight constraint.
 
 ## Remaining
 
-- Run the pipeline on a GPU node and inspect `scoring/scores.json`.
+- Regenerate the cleaned `scoring/scores.json` inside the container and pass `python validate.py --compare` in a job.
 - If Fair-GPTQ does not improve at OPT-125M, retry with more calibration/evaluation pairs or scale to OPT-350M if budget allows.
 - After successful results, update milestone and package final notes.
 
@@ -24,6 +31,7 @@ No reproduced scores yet. Job `4b770f65-c0b` failed before quantization started 
 - The original paper evaluates 6.7B/7B models on full benchmark suites. The first reproduction is scaled down for budget and smoke-test reliability.
 - Local login Python has no ML packages; all ML execution is deferred to the container/job as required.
 - The first GPU smoke job failed with `ModuleNotFoundError: No module named 'data'`. The scripts now set `PYTHONPATH=/home/user` before invoking method or evaluation code, and the script templates were cleaned up to remove stale placeholder tails.
+- The second GPU smoke job exited with code 1 only because `scores.json` included `mean_logprob_margin` and `n_examples`, which were not declared paper metrics in `reference.json`. The evaluator now omits those diagnostics from the scored JSON contract.
 
 ## Deviations from Paper
 
