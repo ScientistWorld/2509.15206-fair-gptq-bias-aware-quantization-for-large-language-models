@@ -41,6 +41,7 @@ This originally supported `core_claim_plus`, but the corrected quantizer must be
 - New continuation audit found one fidelity issue in the quantizer: group size was applied down output columns, not over consecutive input columns as in GPTQ/Fair-GPTQ. The method now computes per-row scales for each input-column group and masks padding tokens during calibration Hessian collection.
 - The evaluator now requires explicit weight-bit metadata for non-FP16 methods instead of silently assigning 16-bit precision when `quantization_summary.json` is missing.
 - The current `scores.json` is now treated as stale because it predates the quantizer-grouping fix. A new compute job is being submitted to regenerate all GPTQ-SS and Fair-GPTQ strategy scores.
+- Continuation audit at 2026-06-13 03:19 checked checkpoint and score timestamps and confirmed the corrected grouping-fix job has not regenerated artifacts yet. `scripts/run.sh` is ready to rerun GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper, then call `scripts/evaluate.sh` and `python validate.py --compare`.
 
 ## Remaining
 
