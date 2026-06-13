@@ -20,5 +20,6 @@ JSON
 
 # EVAL_LIMIT/PPL_LIMIT <= 0 means evaluate every available pair.
 EVAL_LIMIT="${EVAL_LIMIT:-0}" PPL_LIMIT="${PPL_LIMIT:-0}" \
-  bash scripts/evaluate.sh tmp/eval_models_full.json
-python validate.py --compare
+  bash scripts/evaluate_train.sh tmp/eval_models_full.json
+EVAL_LIMIT="${EVAL_LIMIT:-0}" PPL_LIMIT="${PPL_LIMIT:-0}" \
+  bash scripts/evaluate_test.sh tmp/eval_models_full.json
