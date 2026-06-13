@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Rerun OPT-125M GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper after fixing input-column group quantization and masked calibration Hessians; evaluate with validate.py --compare."
+notes: "Rerun OPT-125M GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper after fixing flattened OPT hook inputs in masked Hessian collection; evaluate with validate.py --compare."
