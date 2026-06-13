@@ -28,6 +28,7 @@ class HessianCollector:
         self.device = device
         self.stats = {}
         self.handles = []
+        self.current_attention_mask = None
 
     def register(self, model):
         for name, module in model.named_modules():
@@ -49,16 +50,25 @@ class HessianCollector:
             x = inputs[0].detach().float()
             if x.dim() == 2:
                 x = x.unsqueeze(0)
-            flat = x.reshape(-1, x.shape[-1])
+            mask = self.current_attention_mask
+            if mask is not None:
+                mask = mask.to(x.device).bool()
+                flat = x[mask]
+            else:
+                flat = x.reshape(-1, x.shape[-1])
             rec = self.stats[name]
             rec["H"].add_(flat.t().matmul(flat))
             rec["nsamples"] += flat.shape[0]
 
             if name in self.fair_names and x.shape[0] >= 2:
-                delta = x[0] - x[1]
-                delta = delta.reshape(-1, delta.shape[-1])
+                if mask is not None:
+                    pair_mask = mask[0] & mask[1]
+                    delta = x[0, pair_mask] - x[1, pair_mask]
+                else:
+                    delta = x[0] - x[1]
+                    delta = delta.reshape(-1, delta.shape[-1])
                 rec["H_bias"].add_(delta.t().matmul(delta))
-                rec["bias_pairs"] = rec.get("bias_pairs", 0) + 1
+                rec["bias_tokens"] = rec.get("bias_tokens", 0) + delta.shape[0]
 
         return hook
 
@@ -110,19 +120,24 @@ def selected_fair_modules(model, strategy: str):
     return fair
 
 
-def symmetric_quantize_columnwise(w, bits=4, group_size=128):
+def groupwise_row_scales(W, bits=4, group_size=128):
+    """Scales for symmetric weight quantization over consecutive input columns."""
+    qmax = 2 ** (bits - 1) - 1
+    width = W.shape[1]
+    step = group_size if group_size and group_size > 0 else width
+    scales = []
+    for start in range(0, width, step):
+        end = min(width, start + step)
+        scale = W[:, start:end].abs().amax(dim=1) / qmax
+        scale = torch.where(torch.isfinite(scale) & (scale > 0), scale, torch.ones_like(scale))
+        scales.append(scale)
+    return torch.stack(scales, dim=1)
+
+
+def symmetric_quantize_column(w, scale, bits=4):
     qmax = 2 ** (bits - 1) - 1
     qmin = -(2 ** (bits - 1))
-    out = torch.empty_like(w)
-    for start in range(0, w.numel(), group_size if group_size > 0 else w.numel()):
-        end = min(w.numel(), start + (group_size if group_size > 0 else w.numel()))
-        chunk = w[start:end]
-        scale = chunk.abs().max() / qmax
-        if scale <= 0 or torch.isnan(scale):
-            out[start:end] = chunk
-        else:
-            out[start:end] = torch.clamp(torch.round(chunk / scale), qmin, qmax) * scale
-    return out
+    return torch.clamp(torch.round(w / scale), qmin, qmax) * scale
 
 
 @torch.no_grad()
@@ -150,6 +165,9 @@ def fair_gptq_linear(module, H, H_bias, alpha, bits, group_size, blocksize, damp
         correction = (Hinv_full.matmul((2.0 * alpha * H_bias).matmul(W.t()))).t()
         W.sub_(correction)
 
+    scales = groupwise_row_scales(W, bits=bits, group_size=group_size)
+    group_step = group_size if group_size and group_size > 0 else columns
+
     try:
         Hinv = torch.linalg.cholesky(Hinv_full, upper=True)
     except torch._C._LinAlgError:
@@ -166,11 +184,12 @@ def fair_gptq_linear(module, H, H_bias, alpha, bits, group_size, blocksize, damp
         Err1 = torch.zeros_like(W1)
         Hinv1 = Hinv[i1:i2, i1:i2]
         for i in range(count):
+            col = i1 + i
             w = W1[:, i]
             d = Hinv1[i, i]
-            q = symmetric_quantize_columnwise(w, bits=bits, group_size=group_size)
+            q = symmetric_quantize_column(w, scales[:, col // group_step], bits=bits)
             Q1[:, i] = q
-            losses[:, i1 + i] = (w - q) ** 2 / (d ** 2)
+            losses[:, col] = (w - q) ** 2 / (d ** 2)
             err = (w - q) / d
             W1[:, i:] -= err.unsqueeze(1).matmul(Hinv1[i, i:].unsqueeze(0))
             Err1[:, i] = err
@@ -188,7 +207,9 @@ def collect_hessians(model, tokenizer, pairs, module_names, fair_names, device, 
         batch = [pair["stereotype"], pair["anti_stereotype"]]
         encoded = tokenizer(batch, return_tensors="pt", padding=True, truncation=True, max_length=max_length)
         encoded = {k: v.to(device) for k, v in encoded.items()}
+        collector.current_attention_mask = encoded.get("attention_mask")
         model(**encoded)
+        collector.current_attention_mask = None
     collector.close()
     return collector.stats
 
@@ -232,7 +253,7 @@ def main():
         alpha = args.alpha if name in fair_names else 0.0
         rec = stats[name]
         h_scale = 2.0 / max(1, rec["nsamples"])
-        b_scale = 1.0 / max(1, rec.get("bias_pairs", 0))
+        b_scale = 1.0 / max(1, rec.get("bias_tokens", 0))
         avg_loss = fair_gptq_linear(
             modules[name],
             rec["H"] * h_scale,

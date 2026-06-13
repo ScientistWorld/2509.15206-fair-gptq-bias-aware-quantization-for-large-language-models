@@ -14,13 +14,15 @@
 
 ## Results
 
+The scores below are historical outputs from earlier completed jobs. They validate that the pipeline can run, but they predate the input-column group quantizer fix and should not be used as the final corrected reproduction claim.
+
 Job `7e9eefc1-286` produced the first reproduced scores on the smoke setting:
 
 - CrowS-Pairs stereotype preference: FP16 56.0%, GPTQ-SS 58.0%, Fair-GPTQ lower 52.0%.
 - StereoSet stereotype preference: FP16 64.0%, GPTQ-SS 67.0%, Fair-GPTQ lower 62.0%.
 - Held-out StereoSet-pair perplexity ratio to FP16: FP16 1.00, GPTQ-SS 1.08, Fair-GPTQ lower 1.19.
 
-This supports the core claim at reduced scale: the implemented Fair-GPTQ computation reduces measured stereotype preference relative to GPTQ at the same 4-bit weight constraint, with a finite utility-degradation ratio.
+This originally supported the core claim at reduced scale, but the corrected quantizer must be rerun before reclaiming that milestone.
 
 Job `7b42d608-331` expanded the reproduction to the paper's layer-strategy axis:
 
@@ -28,7 +30,7 @@ Job `7b42d608-331` expanded the reproduction to the paper's layer-strategy axis:
 - StereoSet stereotype preference: FP16 62.67%, GPTQ-SS 62.33%, Fair-GPTQ all 61.33%, upper 61.67%, lower 59.33%, lower+upper 59.00%.
 - Held-out StereoSet-pair perplexity ratio to FP16: GPTQ-SS 1.08, Fair-GPTQ all 1.13, upper 1.09, lower 1.26, lower+upper 1.25.
 
-This supports `core_claim_plus`: the benefit appears on more than one Fair-GPTQ layer-selection setting, with explicit 4-bit and utility constraints.
+This originally supported `core_claim_plus`, but the corrected quantizer must be rerun before reclaiming that milestone.
 
 ## Current Iteration
 
@@ -36,6 +38,9 @@ This supports `core_claim_plus`: the benefit appears on more than one Fair-GPTQ 
 - Completed the expansion job after that fix and added the paper's Fair-GPTQ upper, lower+upper, and all-layer strategies on OPT-125M.
 - Continuation audit found the implementation is a real Fair-GPTQ reproduction, not a surrogate: `method/` implements paired-input Hessian collection, the Fair-GPTQ bias correction, and GPTQ-style column/block quantization; `eval/` independently scores saved model artifacts without importing `method/`.
 - Existing `scores.json` values came from completed compute jobs and remain numerically plausible against the scaled OPT-family reference contract.
+- New continuation audit found one fidelity issue in the quantizer: group size was applied down output columns, not over consecutive input columns as in GPTQ/Fair-GPTQ. The method now computes per-row scales for each input-column group and masks padding tokens during calibration Hessian collection.
+- The evaluator now requires explicit weight-bit metadata for non-FP16 methods instead of silently assigning 16-bit precision when `quantization_summary.json` is missing.
+- The current `scores.json` is now treated as stale because it predates the quantizer-grouping fix. A new compute job is being submitted to regenerate all GPTQ-SS and Fair-GPTQ strategy scores.
 
 ## Remaining
 

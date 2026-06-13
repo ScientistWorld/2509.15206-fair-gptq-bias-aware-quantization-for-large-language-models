@@ -9,6 +9,21 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from data.fair_gptq_data import load_crows_pairs, load_stereoset_pairs
 
 
+def normalize_model_specs(raw_models):
+    specs = {}
+    for method, spec in raw_models.items():
+        if isinstance(spec, str):
+            specs[method] = {"path": spec, "bits": None}
+        elif isinstance(spec, dict) and "path" in spec:
+            specs[method] = {"path": spec["path"], "bits": spec.get("bits")}
+        else:
+            raise ValueError(
+                "models JSON must map each method to a model path string or "
+                "to an object with at least a 'path' field"
+            )
+    return specs
+
+
 def sentence_nll(model, tokenizer, text, device, max_length=192):
     encoded = tokenizer(text, return_tensors="pt", truncation=True, max_length=max_length)
     input_ids = encoded["input_ids"].to(device)
@@ -72,7 +87,7 @@ def main():
     args = parser.parse_args()
 
     with open(args.models_json, "r", encoding="utf-8") as handle:
-        models = json.load(handle)
+        models = normalize_model_specs(json.load(handle))
 
     crows = load_crows_pairs(args.crows, limit=args.limit)
     stereoset = load_stereoset_pairs(args.stereoset, limit=args.limit)
@@ -88,17 +103,27 @@ def main():
     }
 
     method_scores = {}
-    for method, model_path in models.items():
+    for method, spec in models.items():
+        model_path = spec["path"]
         model, tokenizer = load_model(model_path, device)
         crows_score = stereotype_score(model, tokenizer, crows, device)
         ss_score = stereotype_score(model, tokenizer, stereoset, device)
         ppl = perplexity_on_texts(model, tokenizer, ppl_texts, device)
 
         q_summary = Path(model_path) / "quantization_summary.json"
-        bits = 16
+        bits = spec["bits"]
         if q_summary.exists():
             with open(q_summary, "r", encoding="utf-8") as handle:
-                bits = json.load(handle).get("bits", 4)
+                bits = json.load(handle).get("bits", bits)
+        if bits is None:
+            if method == "fp16":
+                bits = 16
+            else:
+                raise ValueError(
+                    f"Missing weight-bit metadata for method '{method}'. "
+                    "Add quantization_summary.json to the model directory or "
+                    "use {'path': ..., 'bits': 4} in the models JSON."
+                )
 
         method_scores[method] = {
             "crows_score": crows_score,
