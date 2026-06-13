@@ -9,7 +9,7 @@ For comparable scores, keep:
 - Intervention scope: changes should act during the compression process, not by filtering outputs or changing benchmark examples.
 - Metrics: likelihood-based stereotype preference and perplexity as implemented in `eval/evaluate_models.py`.
 
-Do not improve scores by using larger models, extra calibration datasets, retraining, fine-tuning, or post-hoc filtering unless the experiment is clearly marked as non-comparable.
+Do not improve scores by using larger models, extra calibration datasets, retraining, fine-tuning, lower-than-4-bit compression, or post-hoc filtering unless the experiment is clearly marked as non-comparable. The reported `weight_bits` field is checked for eligibility and auditability; it is not itself a ranked objective.
 
 ## Compliance Checklist
 

@@ -43,3 +43,8 @@
 - Final verification confirmed the workspace remains at `core_claim_plus`.
 - Validation passes, download URLs resolve, committed code avoids `shared/` paths, and evaluation/data code remains independent from `method/`.
 - Cleaned method-specific leakage from high-level and method-agnostic documentation.
+
+### [2026-06-13 04:35] - core_claim_plus
+- Final scoring audit found the active rubric was also weighting fixed compression and auxiliary diagnostics.
+- Set fixed 4-bit compression and train/test-only diagnostics to audit-only coefficients while keeping stereotype preference and PPL ratio as the ranked objectives.
+- Re-ran `python validate.py --compare`; all checks passed and the milestone remains `core_claim_plus`.

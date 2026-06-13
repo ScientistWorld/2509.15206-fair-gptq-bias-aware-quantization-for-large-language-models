@@ -4,4 +4,4 @@
 # only after your turn ends.
 action: done
 milestone: core_claim_plus
-notes: "Post-audit validation still passes; Fair-GPTQ gym is ready at core_claim_plus."
+notes: "Final verification passed after scoring-rubric cleanup; Fair-GPTQ gym is ready at core_claim_plus."
