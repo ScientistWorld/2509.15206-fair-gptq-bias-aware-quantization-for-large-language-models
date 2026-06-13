@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd /home/user
+export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 export TRANSFORMERS_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 

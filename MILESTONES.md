@@ -21,5 +21,10 @@
 - Implemented local OPT Fair-GPTQ/GPTQ quantization and independent likelihood evaluation scripts.
 - Downloaded required datasets and OPT-125M model files for offline compute-node execution.
 
+### [2026-06-13 02:43] - none
+- First GPU smoke job built the container and installed dependencies successfully.
+- Job failed before quantization because direct script execution did not put `/home/user` on Python's import path.
+- Cleaned method/evaluation/reproduction scripts and added `PYTHONPATH=/home/user` so tracked `data/` utilities import inside the container.
+
 ## Stop Justification
-- Not stopped. First GPU smoke job is being submitted.
+- Not stopped. Import-path fix is being submitted in a second GPU smoke job.

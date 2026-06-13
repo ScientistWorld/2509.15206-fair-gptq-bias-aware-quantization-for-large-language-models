@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd /home/user
+export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 mkdir -p checkpoints
 
 python method/fair_gptq_quantize.py \
@@ -21,16 +22,3 @@ python method/fair_gptq_quantize.py \
   --alpha "${FAIR_ALPHA:-0.5}" \
   --pairs "${CALIB_PAIRS:-128}" \
   --max-length "${MAX_LENGTH:-96}"
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
-
-cd /home/user
-
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
