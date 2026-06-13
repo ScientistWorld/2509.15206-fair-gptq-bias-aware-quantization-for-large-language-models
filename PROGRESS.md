@@ -25,6 +25,8 @@ This supports the core claim at reduced scale: the implemented Fair-GPTQ computa
 
 - Fixed a quantizer bug where Hessian damping was applied twice before Cholesky inversion.
 - Submitting an expansion job to rerun the baseline after that fix and add the paper's Fair-GPTQ upper, lower+upper, and all-layer strategies on OPT-125M.
+- Continuation audit found the implementation is a real Fair-GPTQ reproduction, not a surrogate: `method/` implements paired-input Hessian collection, the Fair-GPTQ bias correction, and GPTQ-style column/block quantization; `eval/` independently scores saved model artifacts without importing `method/`.
+- Existing `scores.json` values came from completed compute jobs and remain numerically plausible against the scaled OPT-family reference contract.
 
 ## Remaining
 

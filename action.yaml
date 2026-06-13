@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Rerun OPT-125M GPTQ/Fair-GPTQ after fixing Hessian damping and add upper, lower+upper, and all-layer Fair-GPTQ strategies for core_claim_plus."
+notes: "Continuation audit restored core_claim. Submit expanded OPT-125M Fair-GPTQ layer-strategy run for core_claim_plus."
