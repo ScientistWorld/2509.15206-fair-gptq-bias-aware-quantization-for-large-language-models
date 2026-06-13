@@ -63,23 +63,23 @@
           "weight_bits": 16
         },
         "gptq_ss": {
-          "ppl_ratio_to_fp16": 1.0,
+          "ppl_ratio_to_fp16": 1.085263756674021,
           "weight_bits": 4
         },
         "fair_gptq_all": {
-          "ppl_ratio_to_fp16": 1.0,
+          "ppl_ratio_to_fp16": 1.080831960259914,
           "weight_bits": 4
         },
         "fair_gptq_upper": {
-          "ppl_ratio_to_fp16": 1.0,
+          "ppl_ratio_to_fp16": 1.0992856641596365,
           "weight_bits": 4
         },
         "fair_gptq_lower": {
-          "ppl_ratio_to_fp16": 1.0,
+          "ppl_ratio_to_fp16": 1.1003524727651575,
           "weight_bits": 4
         },
         "fair_gptq_lower_upper": {
-          "ppl_ratio_to_fp16": 1.0,
+          "ppl_ratio_to_fp16": 1.1079871432861685,
           "weight_bits": 4
         }
       }
