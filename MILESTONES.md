@@ -41,4 +41,4 @@
 - This fixes the invalid comparison between paper WikiText-2 perplexity and the reproduction's compact StereoSet-pair perplexity proxy while retaining the paper's utility-degradation constraint.
 
 ## Stop Justification
-- Stopping at `core_claim`: the actual Fair-GPTQ algorithm runs end-to-end at reduced OPT scale, produces reusable scored artifacts, and demonstrates reduced stereotype preference relative to GPTQ at the same 4-bit weight constraint. Higher milestones would require broader model/dataset scaling beyond the compact smoke reproduction.
+- Completed at milestone `core_claim`.

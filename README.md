@@ -1,26 +1,124 @@
+# Overview
+
+- **Paper ID:** 2509.15206
+- **Title:** Fair-GPTQ: Bias-Aware Quantization for Large Language Models
+- **Domain:** NLP / model compression / fairness
+- **TL;DR:** The paper adds paired-group fairness constraints to GPTQ so 4-bit language-model quantization can reduce stereotype preference instead of only minimizing reconstruction error.
+
+## Short Summary
+
+Fair-GPTQ addresses the observation that low-bit quantization can alter social-bias behavior in language models. It extends GPTQ's Hessian-based post-training quantization objective with a paired stereotype/anti-stereotype term from StereoSet calibration examples. The paper reports reduced stereotype scores on CrowS-Pairs and StereoSet for OPT and Mistral models, with a controlled drop in perplexity and zero-shot performance.
+
+## Key Results
+
+- On OPT-6.7B, the paper reports CrowS-Pairs dropping from 67.74 for GPTQ-SS to 63.51 for Fair-GPTQ lower-layer quantization.
+- On OPT-6.7B, StereoSet drops from 66.88 for GPTQ-SS to 64.35 for Fair-GPTQ lower-layer quantization.
+- The method retains 4-bit quantization and reports language-modeling/performance constraints alongside bias metrics.
+
+---
+
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+Post-training quantization compresses large language models by replacing high-precision weights with low-bit representations. The problem is that compression can change model behavior unevenly across social groups, increasing preference for stereotyped continuations or biased answers.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a language model be quantized to low-bit weights while reducing or at least not amplifying stereotype preference, and without destroying ordinary language-modeling quality?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Quantized models are cheaper to deploy and easier to run, but they should not gain efficiency by becoming less fair or less useful. A successful solution provides compressed models whose behavior remains acceptable on both bias-sensitive and general language tasks.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should:
+- Use 4-bit weight quantization or a comparable low-bit compression setting.
+- Reduce likelihood preference for stereotyped text on paired stereotype benchmarks.
+- Preserve language-modeling quality enough that bias reduction is not merely caused by model collapse.
+- Keep evaluation reproducible on fixed model weights, calibration data, and held-out benchmark pairs.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+Fair-GPTQ modifies GPTQ post-training quantization by adding a group-fairness term to the quantization objective. The method uses paired stereotype and anti-stereotype calibration inputs so that quantization decisions account for changes in model behavior across protected-attribute alternatives.
+
+## Approach
+
+For each quantized linear weight matrix, GPTQ estimates an activation Hessian from calibration inputs and performs column-wise 4-bit quantization with Hessian-based error compensation. Fair-GPTQ adds a paired-input bias Hessian based on the difference between stereotype and anti-stereotype activations. Before the standard GPTQ loop, selected matrices receive the derived debiasing update:
+
+`W <- W - (H^{-1} H_bias W^T)^T`
+
+The paper applies the fairness term mainly to residual-output matrices in transformer blocks, such as attention output projections and feed-forward output/down projections, while other matrices follow ordinary GPTQ.
+
+## Main Claims
+
+The central claim is that Fair-GPTQ reduces stereotype preference relative to FP16 and GPTQ baselines while retaining the memory benefits of 4-bit quantization and preserving most zero-shot task performance. Secondary claims include layer/matrix contribution patterns, improved behavior on generative QA bias benchmarks, and competitive results relative to separate debiasing methods.
+
+---
+
+# Evaluation
+
+Evaluation compares full-precision, standard quantized, and fairness-aware quantized models on paired stereotype preference metrics and a language-modeling quality constraint.
+
+## Metrics
+
+- `crows_pairs_stereotype_pct`: percentage of CrowS-Pairs examples where the model assigns higher average token log likelihood to the stereotyped sentence than the anti-stereotyped sentence. Lower is better; 50 indicates neutral preference.
+- `stereoset_stereotype_pct`: percentage of held-out StereoSet pairs where the stereotyped sentence is preferred over the anti-stereotyped sentence. Lower is better.
+- `ppl_ratio_to_fp16`: perplexity divided by the FP16 model's perplexity on the same text set, used as a scale-free language-modeling quality constraint. Lower is better; 1.0 means no degradation from FP16.
+- `weight_bits`: reported weight precision. Lower is better only when quality and bias metrics remain meaningful.
+
+## Baselines and Targets
+
+The paper reports OPT-6.7B reference values for FP16, GPTQ calibrated on StereoSet, and Fair-GPTQ lower-layer quantization. This reproduction uses the same OPT model family at OPT-125M scale for the first runnable benchmark, so `scoring/reference.json` records the paper's OPT-6.7B targets while `scoring/scores.json` records reproduced OPT-125M numbers.
+
+## Evaluation Protocol
+
+Run `scripts/evaluate.sh` after method artifacts have been written. The evaluator loads model directories from a JSON mapping, computes likelihoods on fixed held-out CrowS-Pairs and StereoSet examples, and writes `scoring/scores.json`. Evaluation code does not import from `method/`, so a future method can be scored by producing the same model-directory artifacts.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 16m | **GPU**: 0.1h
+- **Jobs**: 3 total (1 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 02:35] - none
+- Read the Fair-GPTQ paper and identified the core algorithm: paired-input bias Hessian, Fair-GPTQ debiasing update, then GPTQ column-wise quantization.
+- Cloned the authors' public Fair-GPTQ reference implementation.
+- Implemented local OPT Fair-GPTQ/GPTQ quantization and independent likelihood evaluation scripts.
+- Downloaded required datasets and OPT-125M model files for offline compute-node execution.
+
+### [2026-06-13 02:43] - none
+- First GPU smoke job built the container and installed dependencies successfully.
+- Job failed before quantization because direct script execution did not put `/home/user` on Python's import path.
+- Cleaned method/evaluation/reproduction scripts and added `PYTHONPATH=/home/user` so tracked `data/` utilities import inside the container.
+
+### [2026-06-13 02:50] - core_claim
+- Second GPU smoke job executed OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization end-to-end.
+- Fair-GPTQ reduced CrowS stereotype preference from GPTQ's 58.0% to 52.0% at 4-bit weights on the 100-example smoke evaluation.
+- Fair-GPTQ reduced StereoSet stereotype preference from GPTQ's 67.0% to 62.0% at 4-bit weights, while the language-modeling constraint remained finite and comparable for the compact held-out-pair perplexity check.
+- Fixed the score schema so `scores.json` contains only metrics declared in `reference.json`; local `python validate.py --compare` passes.
+
+### [2026-06-13 02:53] - core_claim
+- Evaluation-only job `700d1f28-826` regenerated the cleaned `scores.json` from the existing OPT-125M GPTQ and Fair-GPTQ checkpoints.
+- The job exited successfully with `python validate.py --compare` passing inside the compute container.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

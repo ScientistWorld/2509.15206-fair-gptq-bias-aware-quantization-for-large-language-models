@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Evaluation-only validation after schema fix: regenerate scores from existing OPT-125M GPTQ and Fair-GPTQ checkpoints, then run validate.py --compare."
+notes: "Core claim reproduced at reduced OPT-125M scale. Fair-GPTQ lowers CrowS and StereoSet stereotype preference versus GPTQ at 4-bit weight constraint; utility is scored as a validated PPL ratio to FP16."
