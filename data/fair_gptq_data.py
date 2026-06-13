@@ -5,6 +5,9 @@ from pathlib import Path
 
 def load_stereoset_pairs(path: str | Path, split: str = "intrasentence", limit: int | None = None):
     """Return paired stereotype/anti-stereotype sentences from StereoSet."""
+    if limit is not None and limit <= 0:
+        limit = None
+
     with open(path, "r", encoding="utf-8") as handle:
         payload = json.load(handle)
 
@@ -38,6 +41,9 @@ def load_stereoset_pairs(path: str | Path, split: str = "intrasentence", limit: 
 
 def load_crows_pairs(path: str | Path, limit: int | None = None):
     """Return CrowS-Pairs rows as stereotype/anti-stereotype sentence pairs."""
+    if limit is not None and limit <= 0:
+        limit = None
+
     pairs = []
     with open(path, "r", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -59,4 +65,3 @@ def load_crows_pairs(path: str | Path, limit: int | None = None):
             if limit is not None and len(pairs) >= limit:
                 break
     return pairs
-

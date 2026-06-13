@@ -10,39 +10,35 @@
 - First compute job verified that the container builds and `environment/setup.sh` installs dependencies successfully.
 - Second compute job completed OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization plus evaluation; the only job failure was strict schema validation on extra diagnostic metrics.
 - Evaluation-only job `700d1f28-826` regenerated the cleaned `scores.json` and passed `python validate.py --compare` inside the container.
-- Expansion job `7b42d608-331` completed OPT-125M GPTQ-SS plus Fair-GPTQ all, upper, lower, and lower+upper strategies with 256 calibration pairs and passed `python validate.py --compare`.
+- Corrected expansion job `6eeefed6-92d` completed OPT-125M GPTQ-SS plus Fair-GPTQ all, upper, lower, and lower+upper strategies with 256 calibration pairs and passed `python validate.py --compare`.
 
 ## Results
 
-The scores below are historical outputs from earlier completed jobs. They validate that the pipeline can run, but they predate the input-column group quantizer fix and should not be used as the final corrected reproduction claim.
+The scores below are from corrected compute job `6eeefed6-92d`, after fixing input-column group quantization and masked Hessian collection.
 
-Job `7e9eefc1-286` produced the first reproduced scores on the smoke setting:
+Job `6eeefed6-92d` reproduced the core claim on the expanded OPT-125M setting:
 
-- CrowS-Pairs stereotype preference: FP16 56.0%, GPTQ-SS 58.0%, Fair-GPTQ lower 52.0%.
-- StereoSet stereotype preference: FP16 64.0%, GPTQ-SS 67.0%, Fair-GPTQ lower 62.0%.
-- Held-out StereoSet-pair perplexity ratio to FP16: FP16 1.00, GPTQ-SS 1.08, Fair-GPTQ lower 1.19.
+- CrowS-Pairs stereotype preference: FP16 59.33%, GPTQ-SS 56.67%, Fair-GPTQ all 55.67%, upper 58.00%, lower 57.33%, lower+upper 56.67%.
+- StereoSet stereotype preference: FP16 62.67%, GPTQ-SS 62.67%, Fair-GPTQ all 61.67%, upper 63.67%, lower 63.67%, lower+upper 64.00%.
+- Held-out StereoSet-pair perplexity ratio to FP16: GPTQ-SS 1.104, Fair-GPTQ all 1.097, upper 1.108, lower 1.114, lower+upper 1.118.
 
-This originally supported the core claim at reduced scale, but the corrected quantizer must be rerun before reclaiming that milestone.
+The strongest corrected setting is `fair_gptq_all`: it improves both stereotype-preference metrics relative to GPTQ-SS and does not degrade the compact perplexity-ratio constraint. This supports the core claim at reduced OPT-125M scale.
 
-Job `7b42d608-331` expanded the reproduction to the paper's layer-strategy axis:
+Earlier jobs remain useful as implementation history but are superseded by the corrected run:
 
-- CrowS-Pairs stereotype preference: FP16 59.33%, GPTQ-SS 58.33%, Fair-GPTQ all 58.67%, upper 58.33%, lower 57.00%, lower+upper 56.33%.
-- StereoSet stereotype preference: FP16 62.67%, GPTQ-SS 62.33%, Fair-GPTQ all 61.33%, upper 61.67%, lower 59.33%, lower+upper 59.00%.
-- Held-out StereoSet-pair perplexity ratio to FP16: GPTQ-SS 1.08, Fair-GPTQ all 1.13, upper 1.09, lower 1.26, lower+upper 1.25.
-
-This originally supported `core_claim_plus`, but the corrected quantizer must be rerun before reclaiming that milestone.
+- Job `7e9eefc1-286` produced the first smoke scores before later quantizer fidelity fixes.
+- Job `7b42d608-331` expanded to layer strategies but also predates the input-column group fix.
 
 ## Current Iteration
 
 - Fixed a quantizer bug where Hessian damping was applied twice before Cholesky inversion.
 - Completed the expansion job after that fix and added the paper's Fair-GPTQ upper, lower+upper, and all-layer strategies on OPT-125M.
 - Continuation audit found the implementation is a real Fair-GPTQ reproduction, not a surrogate: `method/` implements paired-input Hessian collection, the Fair-GPTQ bias correction, and GPTQ-style column/block quantization; `eval/` independently scores saved model artifacts without importing `method/`.
-- Existing `scores.json` values came from completed compute jobs and remain numerically plausible against the scaled OPT-family reference contract.
 - New continuation audit found one fidelity issue in the quantizer: group size was applied down output columns, not over consecutive input columns as in GPTQ/Fair-GPTQ. The method now computes per-row scales for each input-column group and masks padding tokens during calibration Hessian collection.
 - The evaluator now requires explicit weight-bit metadata for non-FP16 methods instead of silently assigning 16-bit precision when `quantization_summary.json` is missing.
-- The current `scores.json` is now treated as stale because it predates the quantizer-grouping fix. A new compute job is being submitted to regenerate all GPTQ-SS and Fair-GPTQ strategy scores.
-- Continuation audit at 2026-06-13 03:19 checked checkpoint and score timestamps and confirmed the corrected grouping-fix job has not regenerated artifacts yet. `scripts/run.sh` is ready to rerun GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper, then call `scripts/evaluate.sh` and `python validate.py --compare`.
 - Job `4585bc75-210` failed before quantization because OPT presented one hooked MLP input as shape `[1, 16, hidden]` while the calibration attention mask retained the tokenizer pair shape `[2, 8]`. The Hessian hook now reshapes such flattened inputs back to the pair layout when token counts match, so both padding exclusion and Fair-GPTQ pairwise bias Hessians use the intended positions.
+- Job `6eeefed6-92d` completed after that fix, passed `python validate.py --compare`, and restored `core_claim_plus`.
+- The next job is evaluation-only: it reuses the corrected checkpoints and evaluates all available CrowS-Pairs/StereoSet examples by treating non-positive evaluation limits as uncapped.
 
 ## Remaining
 

@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Rerun OPT-125M GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper after fixing flattened OPT hook inputs in masked Hessian collection; evaluate with validate.py --compare."
+milestone: core_claim_plus
+notes: "Run evaluation-only full paired-benchmark scoring for the corrected OPT-125M GPTQ-SS and Fair-GPTQ checkpoints, then validate with compare."

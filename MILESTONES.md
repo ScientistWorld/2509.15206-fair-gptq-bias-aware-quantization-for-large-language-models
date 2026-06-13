@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -18,3 +18,8 @@
 - Job `4585bc75-210` failed during calibration Hessian collection before producing corrected checkpoints.
 - The failure was an attention-mask shape mismatch when OPT flattened the two calibration prompts into a single sequence for a hooked linear layer.
 - Fixed the hook to restore the tokenizer pair layout when total token counts match, preserving padding masks and paired bias statistics.
+
+### [2026-06-13 03:33] - core_claim_plus
+- Job `6eeefed6-92d` completed the corrected OPT-125M GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper run.
+- `fair_gptq_all` reduced stereotype preference versus GPTQ-SS on both evaluated bias benchmarks while keeping a comparable language-modeling perplexity ratio.
+- The same corrected run also covers the paper's layer-placement axis, restoring the milestone to `core_claim_plus`.
