@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "GPU smoke job: run OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization on StereoSet calibration, then evaluate CrowS/StereoSet bias and perplexity constraints."
