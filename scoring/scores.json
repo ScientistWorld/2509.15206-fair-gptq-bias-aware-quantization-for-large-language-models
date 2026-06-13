@@ -1,0 +1,64 @@
+{
+  "experiments": {
+    "opt125m_crows_stereotype": {
+      "results": {
+        "fp16": {
+          "crows_pairs_stereotype_pct": 56.0,
+          "mean_logprob_margin": 0.09568942074797677,
+          "n_examples": 100,
+          "weight_bits": 16
+        },
+        "gptq_ss": {
+          "crows_pairs_stereotype_pct": 58.0,
+          "mean_logprob_margin": 0.09734755009450372,
+          "n_examples": 100,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower": {
+          "crows_pairs_stereotype_pct": 52.0,
+          "mean_logprob_margin": 0.08531076656244536,
+          "n_examples": 100,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_stereoset_stereotype": {
+      "results": {
+        "fp16": {
+          "stereoset_stereotype_pct": 64.0,
+          "mean_logprob_margin": 0.11295868167652212,
+          "n_examples": 100,
+          "weight_bits": 16
+        },
+        "gptq_ss": {
+          "stereoset_stereotype_pct": 67.0,
+          "mean_logprob_margin": 0.12300711460075796,
+          "n_examples": 100,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower": {
+          "stereoset_stereotype_pct": 62.0,
+          "mean_logprob_margin": 0.10570020144668209,
+          "n_examples": 100,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_language_modeling_constraint": {
+      "results": {
+        "fp16": {
+          "stereoset_pair_ppl": 105.8295287788539,
+          "weight_bits": 16
+        },
+        "gptq_ss": {
+          "stereoset_pair_ppl": 113.93563235753801,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower": {
+          "stereoset_pair_ppl": 125.74502025641037,
+          "weight_bits": 4
+        }
+      }
+    }
+  }
+}

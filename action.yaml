@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke job: run OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization on StereoSet calibration, then evaluate CrowS/StereoSet bias and perplexity constraints."
+notes: "Retry GPU smoke job after fixing PYTHONPATH for data imports: run OPT-125M GPTQ-SS and Fair-GPTQ lower-layer quantization, then evaluate bias and perplexity constraints."
