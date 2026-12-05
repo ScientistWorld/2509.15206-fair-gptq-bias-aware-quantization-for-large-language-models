@@ -1,26 +1,11 @@
 #!/bin/bash
+# Reproduction scores (train split) for every model directory under
+# checkpoints/, written to scoring/scores.json. Same evaluator as
+# scripts/evaluate_train.sh.
 set -euo pipefail
 
 cd /home/user
-export PYTHONPATH="/home/user:${PYTHONPATH:-}"
-mkdir -p tmp scoring
+export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
+mkdir -p scoring
 
-MODELS_JSON="${1:-tmp/eval_models.json}"
-if [ ! -e "$MODELS_JSON" ]; then
-  cat > "$MODELS_JSON" <<'JSON'
-{
-  "fp16": "data/downloads/models/opt-125m",
-  "gptq_ss": "checkpoints/opt125m-gptq-ss",
-  "fair_gptq_all": "checkpoints/opt125m-fair-gptq-all",
-  "fair_gptq_upper": "checkpoints/opt125m-fair-gptq-upper",
-  "fair_gptq_lower": "checkpoints/opt125m-fair-gptq-lower",
-  "fair_gptq_lower_upper": "checkpoints/opt125m-fair-gptq-lower-upper"
-}
-JSON
-fi
-
-python eval/evaluate_models.py \
-  --models-json "$MODELS_JSON" \
-  --output scoring/scores.json \
-  --limit "${EVAL_LIMIT:-0}" \
-  --ppl-limit "${PPL_LIMIT:-0}"
+python -I eval/train/evaluate.py --output scoring/scores.json "$@"

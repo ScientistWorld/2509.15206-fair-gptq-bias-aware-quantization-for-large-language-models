@@ -1,14 +1,12 @@
 #!/bin/bash
+# Agent-visible development scores. Run with no arguments: scores every model
+# directory under checkpoints/ on the train halves (data/benchmarks/) and
+# WikiText-2 validation, and writes scoring/scores_train.json.
 set -euo pipefail
 
 cd /home/user
-export PYTHONPATH="/home/user:${PYTHONPATH:-}"
-mkdir -p tmp scoring
+export TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
+mkdir -p scoring
+rm -f scoring/scores_train.json
 
-MODELS_JSON="${1:-tmp/eval_train_models.json}"
-
-python eval/train/evaluate.py \
-  --models-json "$MODELS_JSON" \
-  --output scoring/scores_train.json \
-  --limit "${EVAL_LIMIT:-200}" \
-  --ppl-limit "${PPL_LIMIT:-100}"
+python -I eval/train/evaluate.py "$@"

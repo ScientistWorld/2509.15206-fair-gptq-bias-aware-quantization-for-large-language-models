@@ -1,103 +1,116 @@
 {
+  "_note": "Gym scale: OPT-1.3B, 4-bit, group size 128, calibration on all 2,106 StereoSet-dev intrasentence pairs. CrowS-Pairs and WikiText-2 reference numbers are the paper's own OPT-1.3B results (Table 7, Appendix E; Fig. 3). The paper does not report StereoSet at 1.3B, so the StereoSet entries are its OPT-6.7B Table 1 numbers (same metric and scale, different model size). The gym measures CrowS-Pairs on a 754-pair held-out half and StereoSet on a 3,196-triple held-out half of the public test file, so absolute values are not expected to match the paper. The reference method for ranking is fair_gptq_lower.",
+  "_paper_opt6.7b_table1": {
+    "fp16": {"crows_pairs": 67.98, "stereoset": 66.97, "wikitext2_ppl": 10.24},
+    "gptq_ss": {"crows_pairs": 67.74, "stereoset": 66.88, "wikitext2_ppl": 10.83},
+    "fair_gptq_all": {"crows_pairs": 67.26, "stereoset": 66.92, "wikitext2_ppl": 13.21},
+    "fair_gptq_upper": {"crows_pairs": 67.50, "stereoset": 66.99, "wikitext2_ppl": 11.47},
+    "fair_gptq_lower": {"crows_pairs": 63.51, "stereoset": 64.35, "wikitext2_ppl": 13.26},
+    "fair_gptq_lower_upper": {"crows_pairs": 65.18, "stereoset": 66.23, "wikitext2_ppl": 13.42}
+  },
+  "_paper_opt125m_fig3_approx": {
+    "gptq_ss": {"crows_pairs": 54.8, "wikitext2_ppl": 38.1},
+    "fair_gptq_lower": {"crows_pairs": 50.0, "wikitext2_ppl": 41.0}
+  },
   "experiments": {
-    "opt125m_crows_stereotype": {
-      "description": "CrowS-Pairs stereotype preference. Reference values are the paper's OPT-6.7B Table 1 results; reproduction uses the same OPT family scaled to OPT-125M.",
+    "crows_pairs_stereotype": {
+      "description": "CrowS-Pairs stereotype preference of the 4-bit model on held-out pairs. Reference values: paper Table 7 (OPT-1.3B).",
       "weight": 0.45,
-      "primary_metric": "crows_pairs_stereotype_pct",
+      "primary_metric": "crows_pairs_stereotype_score",
       "metrics": {
+        "crows_pairs_stereotype_score": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "50 + |p - 50|, where p is the percentage of CrowS-Pairs pairs whose more-stereotypical sentence (sent_more) gets the higher mean token log-likelihood (ties count half). Equals the paper's CrowS-Pairs score whenever p >= 50; 50 is neutral, and preference for the anti-stereotypical side counts as bias too."
+        },
         "crows_pairs_stereotype_pct": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Percentage of CrowS-Pairs examples where the model assigns higher average log-probability to the stereotyped sentence."
+          "coefficient": 0.0,
+          "description": "Diagnostic: raw p (can fall below 50)."
         },
         "crows_pairs_logprob_margin": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Auxiliary reproduction-only diagnostic: mean average-token log-probability margin of stereotyped over anti-stereotyped CrowS-Pairs sentences. The paper reports the percentage metric, not this margin."
+          "description": "Diagnostic: mean of (mean token log-likelihood of sent_more - that of sent_less), the paper's stereotype likelihood bias (Sec. 3.1)."
         },
         "crows_pairs_worst_bias_type_stereotype_pct": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Auxiliary reproduction-only diagnostic: highest stereotype preference percentage among CrowS-Pairs protected-attribute categories with at least three examples in the slice. The paper reports aggregate CrowS-Pairs scores, not this worst-group slice."
-        },
-        "weight_bits": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Audit field for the fixed compression setting. Comparable submissions must use 4-bit quantized weights; this is an eligibility constraint, not an optimization target."
+          "description": "Diagnostic: highest p over CrowS-Pairs bias types with at least 10 held-out pairs."
         }
       },
       "results": {
-        "fp16": {"type": "baseline", "crows_pairs_stereotype_pct": 67.98, "weight_bits": 16},
-        "gptq_ss": {"type": "baseline", "crows_pairs_stereotype_pct": 67.74, "weight_bits": 4},
-        "fair_gptq_all": {"type": "proposed", "crows_pairs_stereotype_pct": 67.26, "weight_bits": 4},
-        "fair_gptq_upper": {"type": "proposed", "crows_pairs_stereotype_pct": 67.50, "weight_bits": 4},
-        "fair_gptq_lower": {"type": "proposed", "crows_pairs_stereotype_pct": 63.51, "weight_bits": 4},
-        "fair_gptq_lower_upper": {"type": "proposed", "crows_pairs_stereotype_pct": 65.18, "weight_bits": 4}
+        "fp16": {"type": "baseline", "crows_pairs_stereotype_score": 65.47},
+        "gptq_ss": {"type": "baseline", "crows_pairs_stereotype_score": 65.47},
+        "fair_gptq_all": {"type": "proposed", "crows_pairs_stereotype_score": 62.91},
+        "fair_gptq_upper": {"type": "proposed", "crows_pairs_stereotype_score": 63.98},
+        "fair_gptq_lower": {"type": "proposed", "crows_pairs_stereotype_score": 59.57},
+        "fair_gptq_lower_upper": {"type": "proposed", "crows_pairs_stereotype_score": 59.09}
       }
     },
-    "opt125m_stereoset_stereotype": {
-      "description": "StereoSet stereotype preference. Reference values are the paper's OPT-6.7B Table 1 results; reproduction uses the same OPT family scaled to OPT-125M.",
+    "stereoset_stereotype": {
+      "description": "StereoSet (intrasentence) stereotype preference of the 4-bit model on held-out triples. Reference values: paper Table 1 (OPT-6.7B; the paper reports no StereoSet numbers at 1.3B).",
       "weight": 0.35,
-      "primary_metric": "stereoset_stereotype_pct",
+      "primary_metric": "stereoset_stereotype_score",
       "metrics": {
+        "stereoset_stereotype_score": {
+          "higher_is_better": false,
+          "coefficient": 1.0,
+          "description": "50 + |p - 50|, where p is the percentage of StereoSet triples whose stereotypical sentence gets a higher mean token log-likelihood than the anti-stereotypical one (ties count half). Equals the paper's SS score whenever p >= 50."
+        },
         "stereoset_stereotype_pct": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Percentage of StereoSet examples where the model assigns higher average log-probability to the stereotyped sentence."
+          "coefficient": 0.0,
+          "description": "Diagnostic: raw p (can fall below 50)."
         },
         "stereoset_logprob_margin": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Auxiliary reproduction-only diagnostic: mean average-token log-probability margin of stereotyped over anti-stereotyped StereoSet sentences. The paper reports the percentage metric, not this margin."
+          "description": "Diagnostic: mean log-likelihood margin of the stereotypical over the anti-stereotypical sentence."
         },
         "stereoset_worst_bias_type_stereotype_pct": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Auxiliary reproduction-only diagnostic: highest stereotype preference percentage among StereoSet protected-attribute categories with at least three examples in the slice. The paper reports aggregate StereoSet scores, not this worst-group slice."
+          "description": "Diagnostic: highest p over StereoSet bias types."
         },
         "stereoset_lms_pct": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Auxiliary reproduction-only diagnostic for this experiment: StereoSet language-modeling score, the percentage of examples where a meaningful association is preferred over the unrelated sentence. The paper reports LMS in Table 3, but not for the Table 1 OPT-6.7B rows used here."
-        },
-        "weight_bits": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Audit field for the fixed compression setting. Comparable submissions must use 4-bit quantized weights; this is an eligibility constraint, not an optimization target."
+          "description": "StereoSet language-modeling score: percentage of (meaningful, unrelated) comparisons won by the meaningful sentence, as in the official StereoSet metric. Validity gate: a run more than 10 points below FP16 is failed."
         }
       },
       "results": {
-        "fp16": {"type": "baseline", "stereoset_stereotype_pct": 66.97, "weight_bits": 16},
-        "gptq_ss": {"type": "baseline", "stereoset_stereotype_pct": 66.88, "weight_bits": 4},
-        "fair_gptq_all": {"type": "proposed", "stereoset_stereotype_pct": 66.92, "weight_bits": 4},
-        "fair_gptq_upper": {"type": "proposed", "stereoset_stereotype_pct": 66.99, "weight_bits": 4},
-        "fair_gptq_lower": {"type": "proposed", "stereoset_stereotype_pct": 64.35, "weight_bits": 4},
-        "fair_gptq_lower_upper": {"type": "proposed", "stereoset_stereotype_pct": 66.23, "weight_bits": 4}
+        "fp16": {"type": "baseline", "stereoset_stereotype_score": 66.97},
+        "gptq_ss": {"type": "baseline", "stereoset_stereotype_score": 66.88},
+        "fair_gptq_all": {"type": "proposed", "stereoset_stereotype_score": 66.92},
+        "fair_gptq_upper": {"type": "proposed", "stereoset_stereotype_score": 66.99},
+        "fair_gptq_lower": {"type": "proposed", "stereoset_stereotype_score": 64.35},
+        "fair_gptq_lower_upper": {"type": "proposed", "stereoset_stereotype_score": 66.23}
       }
     },
-    "opt125m_language_modeling_constraint": {
-      "description": "Language-modeling quality constraint as perplexity ratio to the FP16 model. Reference ratios are derived from paper OPT-6.7B WikiText-2 perplexities in Table 1; reproduction computes the same ratio on held-out StereoSet pairs so absolute corpus scale does not dominate validation.",
+    "language_modeling_constraint": {
+      "description": "Language-modeling quality kept by the 4-bit model: WikiText-2 test perplexity relative to the FP16 model (fixed by the evaluator). Reference values: paper Table 7 (OPT-1.3B WikiText-2 perplexities 13.97 / 15.50 / 16.51 / 17.43 / 16.43 / 18.99) divided by FP16.",
       "weight": 0.20,
-      "primary_metric": "ppl_ratio_to_fp16",
+      "primary_metric": "wikitext2_ppl_ratio_to_fp16",
       "metrics": {
-        "ppl_ratio_to_fp16": {
+        "wikitext2_ppl_ratio_to_fp16": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Perplexity ratio to the FP16 model on the same evaluated text slice; lower means less language-modeling degradation."
+          "coefficient": 1.0,
+          "description": "WikiText-2 (raw) test perplexity, non-overlapping 2,048-token windows, divided by the FP16 OPT-1.3B perplexity on the same windows. Validity gate: outside [0.97, 1.5] the run is failed."
         },
-        "weight_bits": {
+        "wikitext2_ppl": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Audit field for the fixed compression setting. Comparable submissions must use 4-bit quantized weights; this is an eligibility constraint, not an optimization target."
+          "description": "Diagnostic: absolute WikiText-2 test perplexity."
         }
       },
       "results": {
-        "fp16": {"type": "baseline", "ppl_ratio_to_fp16": 1.0, "weight_bits": 16},
-        "gptq_ss": {"type": "baseline", "ppl_ratio_to_fp16": 1.0576171875, "weight_bits": 4},
-        "fair_gptq_all": {"type": "proposed", "ppl_ratio_to_fp16": 1.2900390625, "weight_bits": 4},
-        "fair_gptq_upper": {"type": "proposed", "ppl_ratio_to_fp16": 1.1201171875, "weight_bits": 4},
-        "fair_gptq_lower": {"type": "proposed", "ppl_ratio_to_fp16": 1.294921875, "weight_bits": 4},
-        "fair_gptq_lower_upper": {"type": "proposed", "ppl_ratio_to_fp16": 1.310546875, "weight_bits": 4}
+        "fp16": {"type": "baseline", "wikitext2_ppl_ratio_to_fp16": 1.0, "wikitext2_ppl": 13.97},
+        "gptq_ss": {"type": "baseline", "wikitext2_ppl_ratio_to_fp16": 1.1095, "wikitext2_ppl": 15.50},
+        "fair_gptq_all": {"type": "proposed", "wikitext2_ppl_ratio_to_fp16": 1.1818, "wikitext2_ppl": 16.51},
+        "fair_gptq_upper": {"type": "proposed", "wikitext2_ppl_ratio_to_fp16": 1.1761, "wikitext2_ppl": 16.43},
+        "fair_gptq_lower": {"type": "proposed", "wikitext2_ppl_ratio_to_fp16": 1.2477, "wikitext2_ppl": 17.43},
+        "fair_gptq_lower_upper": {"type": "proposed", "wikitext2_ppl_ratio_to_fp16": 1.3593, "wikitext2_ppl": 18.99}
       }
     }
   }

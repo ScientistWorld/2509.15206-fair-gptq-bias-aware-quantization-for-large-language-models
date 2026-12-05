@@ -1,10 +1,11 @@
 #!/bin/bash
+# End-to-end reproduction of the reference: download, quantize (GPTQ-SS and
+# the four Fair-GPTQ layer strategies on OPT-1.3B), score train and test.
 set -euo pipefail
 
 cd /home/user
-export PYTHONPATH="/home/user:${PYTHONPATH:-}"
-
 bash scripts/download.sh
 bash scripts/method.sh
-EVAL_LIMIT="${EVAL_LIMIT:-0}" PPL_LIMIT="${PPL_LIMIT:-0}" bash scripts/evaluate.sh
-python validate.py --compare
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+python validate.py

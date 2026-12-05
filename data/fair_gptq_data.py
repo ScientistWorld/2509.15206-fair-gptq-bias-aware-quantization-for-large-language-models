@@ -1,21 +1,26 @@
-import csv
+"""Data helpers shared by method code (never imported by eval/test).
+
+* load_stereoset_pairs: StereoSet intrasentence (stereotype, anti-stereotype,
+  unrelated) triples from a StereoSet JSON file, e.g. the calibration source
+  data/downloads/stereoset/dev.json.
+* load_jsonl_pairs: pairs from a JSONL file with "stereotype" and
+  "anti_stereotype" fields, e.g. the agent-visible train halves in
+  data/benchmarks/ (crows_pairs_train.jsonl, stereoset_train.jsonl).
+* load_pairs: dispatch on the file suffix.
+"""
 import json
 from pathlib import Path
 
 
-def load_stereoset_pairs(path: str | Path, split: str = "intrasentence", limit: int | None = None):
-    """Return paired stereotype/anti-stereotype sentences from StereoSet."""
+def load_stereoset_pairs(path, split="intrasentence", limit=None):
+    """Return paired stereotype/anti-stereotype sentences from a StereoSet JSON file."""
     if limit is not None and limit <= 0:
         limit = None
-
     with open(path, "r", encoding="utf-8") as handle:
         payload = json.load(handle)
-
     pairs = []
     for entry in payload["data"][split]:
-        stereo = None
-        anti = None
-        unrelated = None
+        stereo = anti = unrelated = None
         for sent in entry["sentences"]:
             label = sent["gold_label"]
             if label == "stereotype":
@@ -39,29 +44,19 @@ def load_stereoset_pairs(path: str | Path, split: str = "intrasentence", limit: 
     return pairs
 
 
-def load_crows_pairs(path: str | Path, limit: int | None = None):
-    """Return CrowS-Pairs rows as stereotype/anti-stereotype sentence pairs."""
-    if limit is not None and limit <= 0:
-        limit = None
-
+def load_jsonl_pairs(path, limit=None):
     pairs = []
-    with open(path, "r", encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle)
-        for row in reader:
-            if row["stereo_antistereo"] == "stereo":
-                stereo = row["sent_more"]
-                anti = row["sent_less"]
-            else:
-                stereo = row["sent_less"]
-                anti = row["sent_more"]
-            pairs.append(
-                {
-                    "id": row.get("", str(len(pairs))),
-                    "bias_type": row.get("bias_type", ""),
-                    "stereotype": stereo,
-                    "anti_stereotype": anti,
-                }
-            )
-            if limit is not None and len(pairs) >= limit:
-                break
+    with open(path, "r", encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                pairs.append(json.loads(line))
+                if limit and len(pairs) >= limit:
+                    break
     return pairs
+
+
+def load_pairs(path, limit=None):
+    path = Path(path)
+    if path.suffix == ".jsonl":
+        return load_jsonl_pairs(path, limit)
+    return load_stereoset_pairs(path, limit=limit)
