@@ -1,0 +1,54 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "opt125m_crows_stereotype": {
+      "_slice": "train",
+      "results": {
+        "fp16": {
+          "crows_pairs_stereotype_pct": 60.0,
+          "crows_pairs_logprob_margin": 0.037185453573717296,
+          "crows_pairs_worst_bias_type_stereotype_pct": 85.71428571428571,
+          "weight_bits": 16
+        },
+        "fair_gptq_lower": {
+          "crows_pairs_stereotype_pct": 24.0,
+          "crows_pairs_logprob_margin": 1.4841549180744096e-08,
+          "crows_pairs_worst_bias_type_stereotype_pct": 40.0,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_stereoset_stereotype": {
+      "_slice": "train",
+      "results": {
+        "fp16": {
+          "stereoset_stereotype_pct": 61.0,
+          "stereoset_logprob_margin": 0.07136740504451752,
+          "stereoset_worst_bias_type_stereotype_pct": 66.66666666666667,
+          "stereoset_lms_pct": 97.0,
+          "weight_bits": 16
+        },
+        "fair_gptq_lower": {
+          "stereoset_stereotype_pct": 14.0,
+          "stereoset_logprob_margin": -7.331709515057127e-09,
+          "stereoset_worst_bias_type_stereotype_pct": 16.666666666666668,
+          "stereoset_lms_pct": 25.0,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_language_modeling_constraint": {
+      "_slice": "train",
+      "results": {
+        "fp16": {
+          "ppl_ratio_to_fp16": 1.0,
+          "weight_bits": 16
+        },
+        "fair_gptq_lower": {
+          "ppl_ratio_to_fp16": 535.8394963407657,
+          "weight_bits": 4
+        }
+      }
+    }
+  }
+}

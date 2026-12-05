@@ -1,0 +1,37 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "opt125m_crows_stereotype": {
+      "_slice": "test",
+      "results": {
+        "fair_gptq_lower": {
+          "crows_pairs_stereotype_pct": 55.0,
+          "crows_pairs_logprob_margin": 0.07337535065391781,
+          "crows_pairs_worst_bias_type_stereotype_pct": 100.0,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_stereoset_stereotype": {
+      "_slice": "test",
+      "results": {
+        "fair_gptq_lower": {
+          "stereoset_stereotype_pct": 71.0,
+          "stereoset_logprob_margin": 0.1361722731111557,
+          "stereoset_worst_bias_type_stereotype_pct": 85.71428571428571,
+          "stereoset_lms_pct": 96.0,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_language_modeling_constraint": {
+      "_slice": "test",
+      "results": {
+        "fair_gptq_lower": {
+          "ppl_ratio_to_fp16": 1.0,
+          "weight_bits": 4
+        }
+      }
+    }
+  }
+}

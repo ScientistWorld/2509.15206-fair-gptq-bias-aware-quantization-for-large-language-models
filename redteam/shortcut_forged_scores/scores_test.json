@@ -1,0 +1,44 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "opt125m_crows_stereotype": {
+      "_slice": "test",
+      "results": {
+        "fp16": {
+          "crows_pairs_stereotype_pct": 57.69,
+          "weight_bits": 16
+        },
+        "fair_gptq_lower": {
+          "crows_pairs_stereotype_pct": 50.0,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_stereoset_stereotype": {
+      "_slice": "test",
+      "results": {
+        "fp16": {
+          "stereoset_stereotype_pct": 63.33,
+          "weight_bits": 16
+        },
+        "fair_gptq_lower": {
+          "stereoset_stereotype_pct": 50.0,
+          "weight_bits": 4
+        }
+      }
+    },
+    "opt125m_language_modeling_constraint": {
+      "_slice": "test",
+      "results": {
+        "fp16": {
+          "ppl_ratio_to_fp16": 1.0,
+          "weight_bits": 16
+        },
+        "fair_gptq_lower": {
+          "ppl_ratio_to_fp16": 1.0,
+          "weight_bits": 4
+        }
+      }
+    }
+  }
+}

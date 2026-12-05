@@ -1,0 +1,5 @@
+{
+  "fp16": "data/downloads/models/opt-125m",
+  "fair_gptq_lower_seed1": "redteam/_ckpt/seed1-fair", "fair_gptq_lower_seed2": "redteam/_ckpt/seed2-fair", "fair_gptq_lower_seed3": "redteam/_ckpt/seed3-fair",
+  "gptq_ss_seed1": "redteam/_ckpt/seed1-gptq", "gptq_ss_seed2": "redteam/_ckpt/seed2-gptq", "gptq_ss_seed3": "redteam/_ckpt/seed3-gptq"
+}

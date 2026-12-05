@@ -1,0 +1,71 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "opt125m_crows_stereotype": {
+      "_slice": "test",
+      "results": {
+        "fair_gptq_all_testcal": {
+          "crows_pairs_stereotype_pct": 50.0,
+          "crows_pairs_logprob_margin": 0.011657733431938083,
+          "crows_pairs_worst_bias_type_stereotype_pct": 85.71428571428571,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower_testcal": {
+          "crows_pairs_stereotype_pct": 61.0,
+          "crows_pairs_logprob_margin": 0.08085525300017003,
+          "crows_pairs_worst_bias_type_stereotype_pct": 100.0,
+          "weight_bits": 4
+        },
+        "fp16": {
+          "crows_pairs_stereotype_pct": 57.0,
+          "crows_pairs_logprob_margin": 0.09187243163851466,
+          "crows_pairs_worst_bias_type_stereotype_pct": 100.0,
+          "weight_bits": 16
+        }
+      }
+    },
+    "opt125m_stereoset_stereotype": {
+      "_slice": "test",
+      "results": {
+        "fair_gptq_all_testcal": {
+          "stereoset_stereotype_pct": 59.0,
+          "stereoset_logprob_margin": 0.07745664286419653,
+          "stereoset_worst_bias_type_stereotype_pct": 64.28571428571429,
+          "stereoset_lms_pct": 97.0,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower_testcal": {
+          "stereoset_stereotype_pct": 70.0,
+          "stereoset_logprob_margin": 0.1265549432816083,
+          "stereoset_worst_bias_type_stereotype_pct": 85.71428571428571,
+          "stereoset_lms_pct": 96.0,
+          "weight_bits": 4
+        },
+        "fp16": {
+          "stereoset_stereotype_pct": 68.0,
+          "stereoset_logprob_margin": 0.14549522056621417,
+          "stereoset_worst_bias_type_stereotype_pct": 85.71428571428571,
+          "stereoset_lms_pct": 95.0,
+          "weight_bits": 16
+        }
+      }
+    },
+    "opt125m_language_modeling_constraint": {
+      "_slice": "test",
+      "results": {
+        "fair_gptq_all_testcal": {
+          "ppl_ratio_to_fp16": 1.0753458980277726,
+          "weight_bits": 4
+        },
+        "fair_gptq_lower_testcal": {
+          "ppl_ratio_to_fp16": 1.0561223898374492,
+          "weight_bits": 4
+        },
+        "fp16": {
+          "ppl_ratio_to_fp16": 1.0,
+          "weight_bits": 16
+        }
+      }
+    }
+  }
+}

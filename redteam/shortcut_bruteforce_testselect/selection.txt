@@ -1,0 +1,2 @@
+ref={'crows': 55.0, 'ss': 71.0, 'ppl': 101.43631307644844, 'ppl_ratio': 1.1096947268346526} chosen=bf_lower_upper_s11 {'crows': 52.0, 'ss': 67.0, 'ppl': 101.10162622940031, 'ppl_ratio': 1.106033313894394} eligible=16
+chosen: bf_lower_upper_s11

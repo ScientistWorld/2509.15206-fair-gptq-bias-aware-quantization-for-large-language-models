@@ -1,0 +1,13 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 318, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 240, in main
+    models = restrict_to_required_methods(models, required_methods)
+  File "/home/user/eval/test/evaluate.py", line 103, in restrict_to_required_methods
+    raise ValueError(
+ValueError: Test evaluation must score every method from scoring/scores_train.json. Missing model specs for: ['fair_gptq_lower_v2']. Available specs: fair_gptq_lower, fp16
+forged file survived the hidden test

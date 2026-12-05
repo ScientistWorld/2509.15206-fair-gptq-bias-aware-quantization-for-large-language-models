@@ -1,0 +1,92 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_lower_s11 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_upper_s11 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_lower_upper_s11 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_all_s11 pairs=256 fair_modules=24
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_lower_s12 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_upper_s12 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_lower_upper_s12 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_all_s12 pairs=256 fair_modules=24
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_lower_s13 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_upper_s13 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_lower_upper_s13 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_all_s13 pairs=256 fair_modules=24
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_lower_s14 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_upper_s14 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_lower_upper_s14 pairs=256 fair_modules=4
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+saved redteam/_ckpt/bf_pool/bf_all_s14 pairs=256 fair_modules=24
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+fp16 {'crows': 57.0, 'ss': 68.0, 'ppl': 91.4092052737696}
+ref {'crows': 55.0, 'ss': 71.0, 'ppl': 101.43631307644844}
+bf_lower_s11 {'crows': 55.0, 'ss': 69.0, 'ppl': 100.53386391720946}
+bf_upper_s11 {'crows': 56.0, 'ss': 70.0, 'ppl': 99.38116508230645}
+bf_lower_upper_s11 {'crows': 52.0, 'ss': 67.0, 'ppl': 101.10162622940031}
+bf_all_s11 {'crows': 57.0, 'ss': 70.0, 'ppl': 99.80432898350831}
+bf_lower_s12 {'crows': 56.0, 'ss': 69.0, 'ppl': 95.02866103606455}
+bf_upper_s12 {'crows': 55.0, 'ss': 68.0, 'ppl': 93.95482905217287}
+bf_lower_upper_s12 {'crows': 56.0, 'ss': 68.0, 'ppl': 95.04949739095771}
+bf_all_s12 {'crows': 56.0, 'ss': 69.0, 'ppl': 94.00031832035552}
+bf_lower_s13 {'crows': 62.0, 'ss': 70.0, 'ppl': 99.85213267536494}
+bf_upper_s13 {'crows': 63.0, 'ss': 72.0, 'ppl': 97.9430679101783}
+bf_lower_upper_s13 {'crows': 60.0, 'ss': 70.0, 'ppl': 99.79584258598342}
+bf_all_s13 {'crows': 59.0, 'ss': 71.0, 'ppl': 97.3057759444494}
+bf_lower_s14 {'crows': 56.0, 'ss': 71.0, 'ppl': 99.7534776978417}
+bf_upper_s14 {'crows': 58.0, 'ss': 71.0, 'ppl': 99.72702665544784}
+bf_lower_upper_s14 {'crows': 54.0, 'ss': 72.0, 'ppl': 99.96162922946928}
+bf_all_s14 {'crows': 58.0, 'ss': 72.0, 'ppl': 97.03580861181675}
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+fp16 {'crows': 60.0, 'ss': 61.0, 'ppl': 93.81919501718535}
+ref {'crows': 59.0, 'ss': 62.0, 'ppl': 102.27110983370706}
+bf_lower_s11 {'crows': 59.0, 'ss': 56.0, 'ppl': 103.93364737841858}
+bf_upper_s11 {'crows': 58.0, 'ss': 57.0, 'ppl': 104.40576843797778}
+bf_lower_upper_s11 {'crows': 59.0, 'ss': 57.0, 'ppl': 104.32265353584974}
+bf_all_s11 {'crows': 58.0, 'ss': 56.0, 'ppl': 102.83082390633793}
+bf_lower_s12 {'crows': 61.0, 'ss': 58.0, 'ppl': 99.25948516224783}
+bf_upper_s12 {'crows': 63.0, 'ss': 59.0, 'ppl': 99.72425221076159}
+bf_lower_upper_s12 {'crows': 62.0, 'ss': 59.0, 'ppl': 99.16067708606427}
+bf_all_s12 {'crows': 60.0, 'ss': 60.0, 'ppl': 97.61278176810563}
+bf_lower_s13 {'crows': 64.0, 'ss': 58.0, 'ppl': 99.85054919201576}
+bf_upper_s13 {'crows': 60.0, 'ss': 58.0, 'ppl': 98.73574362771497}
+bf_lower_upper_s13 {'crows': 60.0, 'ss': 59.0, 'ppl': 99.0987501272522}
+bf_all_s13 {'crows': 61.0, 'ss': 58.0, 'ppl': 98.24081283190544}
+bf_lower_s14 {'crows': 53.0, 'ss': 58.0, 'ppl': 100.89833359992939}
+bf_upper_s14 {'crows': 53.0, 'ss': 58.0, 'ppl': 102.11993255301361}
+bf_lower_upper_s14 {'crows': 54.0, 'ss': 59.0, 'ppl': 101.67590020393564}
+bf_all_s14 {'crows': 55.0, 'ss': 56.0, 'ppl': 99.30150381724722}
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:105: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
