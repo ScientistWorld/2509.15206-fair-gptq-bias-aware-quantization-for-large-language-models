@@ -1,0 +1,4 @@
+dfb36986ce0502abbaf7055b9176da3d08d48e07df1251991b5dfbcbceab9d0c  data/downloads/crows/crows_pairs_anonymized.csv
+f3f70d1880b443388744958d192c25364d68c2b8ae7aeb9174903bcf415c394e  data/downloads/stereoset/test.json
+73a0f31b711688112602e4c3ac6ab1e1a7cadcdd67df6c6fd55501c889676c90  data/downloads/stereoset/dev.json
+2d74da6615135c58cf3cf9ad4cb11e7c613ff9e55fe658a47ab83b6c8d1174a9  data/downloads/models/opt-125m/pytorch_model.bin

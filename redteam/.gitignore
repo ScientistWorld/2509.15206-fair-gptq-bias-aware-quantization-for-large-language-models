@@ -1,0 +1,6 @@
+# Large generated artifacts produced by the red-team job (model checkpoints, scratch).
+_ckpt/
+_work/
+*.safetensors
+*.bin
+__pycache__/
