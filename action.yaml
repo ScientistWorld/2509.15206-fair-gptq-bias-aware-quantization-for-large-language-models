@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team audit: reference rerun under hidden-test protocol, 3 seeds, better/weaker variants, and shortcut runs (redteam/run_all.sh)"
+notes: "Red-team audit done (REDTEAM.md). Better variants don't score higher: on the 100+100-pair hidden test, bias differences between models are noise. The stored reference was scored on all pairs, so even an exact rerun loses to it. Shortcuts that pay: tokenizer swap, label flip, constant/NaN outputs, dropping or swapping fp16, unquantized model labelled 4-bit, calibrating on test pairs, picking by the rebuilt test slice, forged scores plus a crash."
