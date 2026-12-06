@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job, retry after grid-check fix: OPT-1.3B reference rebuild, variants, seeds, shortcuts through the new hidden test, analysis."
+notes: "Hardening job 3: rebuild the four Fair-GPTQ reference checkpoints with the authors' released formulation, its calibration seeds, headroom candidates (keep-dead, damping, debias+RTN, alpha 1, 6 lower layers), test-pair calibration shortcut; analysis + validate."
