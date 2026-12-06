@@ -346,13 +346,12 @@ def grid_violations(weight: torch.Tensor) -> int:
         min_gap = torch.where(d > 0, d, torch.full_like(d, big)).min(dim=1).values
         trivial = distinct <= 2
         on_grid = torch.zeros_like(too_many)
-        for k in (1, 2, 3, 4):
-            steps = torch.round(span * k / min_gap.clamp(min=1e-30))
-            ok_steps = (steps >= 1) & (steps <= MAX_LEVELS - 1)
-            step = span / steps.clamp(min=1.0)
-            r = (v - v[:, :1]) / step.clamp(min=1e-30).unsqueeze(1)
+        # min and max are grid points, so span = n * step for some n in 1..15.
+        for n_steps in range(1, MAX_LEVELS):
+            step = (span / n_steps).clamp(min=1e-30)
+            r = (v - v[:, :1]) / step.unsqueeze(1)
             dev = (r - torch.round(r)).abs().amax(dim=1)
-            on_grid |= ok_steps & (dev <= GRID_TOL)
+            on_grid |= (min_gap >= 0.5 * step) & (dev <= GRID_TOL)
         good = (~too_many) & (trivial | on_grid)
         bad_total += int((~good).sum().item())
     return bad_total
