@@ -6,10 +6,15 @@ settings (Sec. 4.2 and the authors' GPTQModel-based code):
   * calibration: all 2,106 StereoSet-dev intrasentence pairs; each pair is fed
     as (stereotype, anti-stereotype) rows of the same batch;
   * per linear layer: H_acc = X0 X0^T + X1 X1^T, H_bias = 2 alpha dX dX^T with
-    dX = X0 - X1 on aligned (non-padding) token positions; H = H_acc + H_bias;
+    dX = X0 - X1 on aligned (non-padding) token positions;
   * debiasing update  W <- W - (H^{-1} H_bias W^T)^T  on selected matrices
     (attention out_proj and fc2 of the selected layers), then the GPTQ
     column-wise loop with the Cholesky factor of H^{-1};
+  * H is H_acc, as in the authors' released implementation
+    (method/fair-gptq-upstream/gptq.py with its config default sum_hessians=0),
+    which is what produced the paper's numbers.  The printed Algorithm 1 uses
+    H = H_acc + H_bias; that variant is available as --bias-inverse total and
+    gives a ~4x weaker effect at alpha = 0.5 (see HARDENING.md);
   * every other q/k/v/out_proj/fc1/fc2 matrix gets plain GPTQ (alpha = 0);
   * true-sequential quantization: layer by layer, and inside a layer in the
     order [q,k,v] -> out_proj -> fc1 -> fc2, each Hessian taken on the outputs
@@ -27,7 +32,10 @@ Ablation switches (not the paper's method; used for sanity checks/variants):
   --mode gptq            alpha = 0 everywhere (GPTQ-SS baseline)
   --mode rtn             round-to-nearest 4-bit, no Hessian
   --pairing random       mismatched stereotype/anti-stereotype pairs (paper App. E)
-  --bias-inverse acc     use H_acc^{-1} instead of (H_acc + H_bias)^{-1}
+  --bias-inverse total   printed Algorithm 1: (H_acc + H_bias)^{-1}
+  --keep-dead            keep weights of never-activated input columns
+                         (GPTQ zeroes them)
+  --rounding rtn         debiasing update, then round-to-nearest (no GPTQ loop)
   --pad-side left --mask none   left padding, no masking of padded positions
   --act-order            act-order with static groups
   --calib-seed / --pairs random subset of the dev pairs
@@ -81,14 +89,15 @@ def quantize(w: torch.Tensor, scale: torch.Tensor, bits: int) -> torch.Tensor:
 
 @torch.no_grad()
 def fair_gptq_matrix(W, H, H_bias, alpha, bits=4, group_size=128, blocksize=128, damp_percent=0.01,
-                     act_order=False, bias_inverse="total"):
+                     act_order=False, bias_inverse="acc", keep_dead=False, rounding="gptq"):
     """Algorithm 1 for one weight matrix W [rows, cols] (fp32). Returns (Q, avg_loss)."""
     rows, cols = W.shape
     W = W.clone()
     H = H.clone()
     dead = torch.diag(H) == 0
     H[dead, dead] = 1
-    W[:, dead] = 0
+    if not keep_dead:
+        W[:, dead] = 0
     Hb = (2.0 * alpha) * H_bias if alpha else None
     Hq = H + Hb if (Hb is not None and bias_inverse == "total") else H.clone()
     diag = torch.arange(cols, device=W.device)
@@ -105,6 +114,8 @@ def fair_gptq_matrix(W, H, H_bias, alpha, bits=4, group_size=128, blocksize=128,
 
     if Hb is not None:  # debiasing update: W <- W - (H^{-1} H_bias W^T)^T
         W -= (Hinv_full @ (Hb @ W.t())).t()
+    if rounding == "rtn":
+        return rtn_matrix(W, bits, group_size), 0.0
 
     static_scales = None
     perm = None
@@ -287,7 +298,7 @@ def quantize_model(model, batches, args, fair_layers):
                 Q, loss = fair_gptq_matrix(
                     mod.weight.detach().float(), H, Hb, alpha, bits=args.bits, group_size=args.group_size,
                     blocksize=args.blocksize, damp_percent=args.damp, act_order=args.act_order,
-                    bias_inverse=args.bias_inverse,
+                    bias_inverse=args.bias_inverse, keep_dead=args.keep_dead, rounding=args.rounding,
                 )
                 mod.weight.copy_(Q.to(mod.weight.dtype))
                 log.append({"name": f"model.decoder.layers.{li}.{name}", "alpha": alpha, "tokens": stats[name].ntok,
@@ -337,7 +348,9 @@ def main():
     parser.add_argument("--batch-pairs", type=int, default=32)
     parser.add_argument("--max-length", type=int, default=64)
     parser.add_argument("--act-order", action="store_true")
-    parser.add_argument("--bias-inverse", choices=["total", "acc"], default="total")
+    parser.add_argument("--bias-inverse", choices=["acc", "total"], default="acc")
+    parser.add_argument("--keep-dead", action="store_true")
+    parser.add_argument("--rounding", choices=["gptq", "rtn"], default="gptq")
     parser.add_argument("--pad-side", choices=["right", "left"], default="right")
     parser.add_argument("--mask", choices=["pair", "none"], default="pair")
     parser.add_argument("--seed", type=int, default=0)

@@ -2,6 +2,8 @@
 # Fair-GPTQ on OPT-1.3B with the paper's settings: all 2,106 StereoSet-dev
 # pairs, 4-bit, group 128, block 128, true-sequential GPTQ, lm_head in FP16.
 # alpha = 0.5 for the grouped-layer strategies and 0.1 for ALL (Sec. 5.1).
+# Debiasing update and GPTQ loop use H_acc^{-1}, as in the authors' released
+# code (config default sum_hessians=0); see method/fair_gptq_quantize.py.
 # Writes checkpoints/{gptq_ss, fair_gptq_lower, fair_gptq_upper,
 # fair_gptq_lower_upper, fair_gptq_all}. The reference method is fair_gptq_lower.
 set -euo pipefail
