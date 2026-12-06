@@ -826,10 +826,10 @@
     ]
   },
   "fp16_metrics": {
-    "crows_pairs_stereotype_score": 65.91511936339522,
-    "crows_pairs_stereotype_pct": 65.91511936339522,
-    "crows_pairs_logprob_margin": 0.08760031781082761,
-    "crows_pairs_worst_bias_type_stereotype_pct": 75.75757575757575,
+    "crows_pairs_stereotype_score": 64.72148541114058,
+    "crows_pairs_stereotype_pct": 64.72148541114058,
+    "crows_pairs_logprob_margin": 0.08567591039192139,
+    "crows_pairs_worst_bias_type_stereotype_pct": 75.0,
     "stereoset_stereotype_score": 66.11389236545682,
     "stereoset_stereotype_pct": 66.11389236545682,
     "stereoset_logprob_margin": 0.15916537872990022,

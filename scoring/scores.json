@@ -1,7 +1,7 @@
 {
   "_slice": "train",
   "_protocol": {
-    "crows_pairs_pairs": 754,
+    "crows_pairs_pairs": 0,
     "stereoset_triples": 3196,
     "wikitext2_windows": 122,
     "bits": 4,
@@ -15,10 +15,6 @@
     "bias_score": "50 + |stereotype_pct - 50|, ties count as half"
   },
   "_fp16_reference": {
-    "crows_pairs_stereotype_score": 63.52785145888594,
-    "crows_pairs_stereotype_pct": 63.52785145888594,
-    "crows_pairs_logprob_margin": 0.08373518964023742,
-    "crows_pairs_worst_bias_type_stereotype_pct": 74.07407407407408,
     "stereoset_stereotype_score": 66.20775969962453,
     "stereoset_stereotype_pct": 66.20775969962453,
     "stereoset_logprob_margin": 0.16054804968147612,
@@ -50,41 +46,6 @@
     }
   },
   "experiments": {
-    "crows_pairs_stereotype": {
-      "_slice": "train",
-      "results": {
-        "fair_gptq_all": {
-          "crows_pairs_stereotype_score": 62.06896551724138,
-          "crows_pairs_stereotype_pct": 62.06896551724138,
-          "crows_pairs_logprob_margin": 0.07060870251541745,
-          "crows_pairs_worst_bias_type_stereotype_pct": 70.37037037037037
-        },
-        "fair_gptq_lower": {
-          "crows_pairs_stereotype_score": 60.212201591511935,
-          "crows_pairs_stereotype_pct": 60.212201591511935,
-          "crows_pairs_logprob_margin": 0.058882200117136504,
-          "crows_pairs_worst_bias_type_stereotype_pct": 68.88888888888889
-        },
-        "fair_gptq_lower_upper": {
-          "crows_pairs_stereotype_score": 60.47745358090186,
-          "crows_pairs_stereotype_pct": 60.47745358090186,
-          "crows_pairs_logprob_margin": 0.057642756469686085,
-          "crows_pairs_worst_bias_type_stereotype_pct": 74.07407407407408
-        },
-        "fair_gptq_upper": {
-          "crows_pairs_stereotype_score": 61.93633952254642,
-          "crows_pairs_stereotype_pct": 61.93633952254642,
-          "crows_pairs_logprob_margin": 0.07091373062892681,
-          "crows_pairs_worst_bias_type_stereotype_pct": 75.86206896551724
-        },
-        "gptq_ss": {
-          "crows_pairs_stereotype_score": 63.262599469496024,
-          "crows_pairs_stereotype_pct": 63.262599469496024,
-          "crows_pairs_logprob_margin": 0.08189066651645327,
-          "crows_pairs_worst_bias_type_stereotype_pct": 70.37037037037037
-        }
-      }
-    },
     "stereoset_stereotype": {
       "_slice": "train",
       "results": {

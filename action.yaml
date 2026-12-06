@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 4: headroom candidates around the released-formulation reference (decoupled GPTQ damping, keep-dead, StereoSet-dev intersentence H_acc, 6-8 lower layers), train-half calibration shortcut; analysis + validate."
+notes: "Hardening job 5 (evaluation only): rebuild FP16 constants and rescore the reference set and all saved variant/shortcut checkpoints on the final test (CrowS-Pairs test-only, 1,508 pairs); analysis + validate."
