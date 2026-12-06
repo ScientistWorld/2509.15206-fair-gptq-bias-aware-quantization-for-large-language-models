@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 3: rebuild the four Fair-GPTQ reference checkpoints with the authors' released formulation, its calibration seeds, headroom candidates (keep-dead, damping, debias+RTN, alpha 1, 6 lower layers), test-pair calibration shortcut; analysis + validate."
+notes: "Hardening job 4: headroom candidates around the released-formulation reference (decoupled GPTQ damping, keep-dead, StereoSet-dev intersentence H_acc, 6-8 lower layers), train-half calibration shortcut; analysis + validate."
