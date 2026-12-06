@@ -1,5 +1,7 @@
 # Progress
 
+> Current state (2026-12-06): see `HARDENING.md`. The gym runs 4-bit OPT-1.3B; the reference is `checkpoints/fair_gptq_lower`; the hidden test scores CrowS-Pairs (1,508 pairs), a held-out StereoSet half and the WikiText-2 PPL ratio. The OPT-125M history below is kept for the record.
+
 ## What Works
 
 - Paper analyzed and public Fair-GPTQ implementation cloned into `method/fair-gptq-upstream` as a reference.

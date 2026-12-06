@@ -48,3 +48,8 @@
 - Final scoring audit found the active rubric was also weighting fixed compression and auxiliary diagnostics.
 - Set fixed 4-bit compression and train/test-only diagnostics to audit-only coefficients while keeping stereotype preference and PPL ratio as the ranked objectives.
 - Re-ran `python validate.py --compare`; all checks passed and the milestone remains `core_claim_plus`.
+
+### [2026-12-06] - core_claim_plus
+- Hardening iteration (see `HARDENING.md`): the gym moved to OPT-1.3B, the paper's Table 7 scale. The reference now uses the paper's settings (all 2,106 StereoSet-dev pairs, true-sequential GPTQ, FP16 lm_head) and the authors' released Fair-GPTQ formulation.
+- Hidden test: CrowS-Pairs 60.94 for Fair-GPTQ-L vs 64.85 for GPTQ-SS and 64.72 for FP16. The paper reports 59.57 / 65.47 / 65.47. StereoSet 64.42 vs 66.36. WikiText-2 PPL ratio 1.214 vs 1.197. The effect is well above calibration-seed noise.
+- Layer strategies (lower, upper, lower+upper, all) are reproduced; lower debiases most, as in the paper.

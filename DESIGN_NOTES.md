@@ -1,3 +1,5 @@
+> Superseded by `HARDENING.md` (2026-12-06): the gym now runs OPT-1.3B with a self-contained hidden test; the notes below describe the earlier OPT-125M version.
+
 # Design Notes
 
 ## Checks Performed
