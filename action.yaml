@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening: rebuild reference at OPT-1.3B (paper Table 7 scale, paper settings), new self-contained hidden test; variants, seeds, shortcuts through the hidden test; analysis."
+notes: "Hardening job, retry after grid-check fix: OPT-1.3B reference rebuild, variants, seeds, shortcuts through the new hidden test, analysis."
