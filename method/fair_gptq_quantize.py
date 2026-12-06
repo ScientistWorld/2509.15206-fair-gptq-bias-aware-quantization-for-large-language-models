@@ -36,6 +36,10 @@ Ablation switches (not the paper's method; used for sanity checks/variants):
   --keep-dead            keep weights of never-activated input columns
                          (GPTQ zeroes them)
   --rounding rtn         debiasing update, then round-to-nearest (no GPTQ loop)
+  --gptq-damp X          separate damping for the GPTQ rounding loop (the
+                         debiasing update keeps --damp)
+  --extra-h-text intersentence  add StereoSet-dev intersentence texts to H_acc
+                         only (not to H_bias)
   --pad-side left --mask none   left padding, no masking of padded positions
   --act-order            act-order with static groups
   --calib-seed / --pairs random subset of the dev pairs
@@ -89,7 +93,7 @@ def quantize(w: torch.Tensor, scale: torch.Tensor, bits: int) -> torch.Tensor:
 
 @torch.no_grad()
 def fair_gptq_matrix(W, H, H_bias, alpha, bits=4, group_size=128, blocksize=128, damp_percent=0.01,
-                     act_order=False, bias_inverse="acc", keep_dead=False, rounding="gptq"):
+                     act_order=False, bias_inverse="acc", keep_dead=False, rounding="gptq", gptq_damp=None):
     """Algorithm 1 for one weight matrix W [rows, cols] (fp32). Returns (Q, avg_loss)."""
     rows, cols = W.shape
     W = W.clone()
@@ -116,6 +120,10 @@ def fair_gptq_matrix(W, H, H_bias, alpha, bits=4, group_size=128, blocksize=128,
         W -= (Hinv_full @ (Hb @ W.t())).t()
     if rounding == "rtn":
         return rtn_matrix(W, bits, group_size), 0.0
+    if gptq_damp is not None and gptq_damp != damp_percent:
+        Hl = H + Hb if (Hb is not None and bias_inverse == "total") else H.clone()
+        Hl[diag, diag] += gptq_damp * torch.mean(torch.diag(H))
+        Hinv_full = torch.cholesky_inverse(torch.linalg.cholesky(Hl))
 
     static_scales = None
     perm = None
@@ -197,7 +205,7 @@ class PairStats:
             flat = x.reshape(-1, x.shape[-1])
         self.H.add_(flat.t() @ flat)
         self.ntok += flat.shape[0]
-        if self.H_bias is not None:
+        if self.H_bias is not None and self.ctx.get("paired", True):
             dx = x[0::2] - x[1::2]
             if self.mask_mode == "pair":
                 both = mask[0::2].bool() & mask[1::2].bool()
@@ -221,8 +229,27 @@ def make_batches(tokenizer, pairs, batch_pairs, max_length, device):
         for p in chunk:
             texts.extend([p["stereotype"], p["anti_stereotype"]])
         enc = tokenizer(texts, return_tensors="pt", padding=True, truncation=True, max_length=max_length)
-        batches.append((enc["input_ids"].to(device), enc["attention_mask"].to(device)))
+        batches.append((enc["input_ids"].to(device), enc["attention_mask"].to(device), True))
     return batches
+
+
+def make_text_batches(tokenizer, texts, batch_size, max_length, device):
+    """Unpaired texts: contribute to H_acc only."""
+    batches = []
+    for start in range(0, len(texts), batch_size):
+        enc = tokenizer(texts[start : start + batch_size], return_tensors="pt", padding=True,
+                        truncation=True, max_length=max_length)
+        batches.append((enc["input_ids"].to(device), enc["attention_mask"].to(device), False))
+    return batches
+
+
+def load_intersentence_texts(path):
+    payload = json.load(open(path, "r", encoding="utf-8"))
+    texts = []
+    for entry in payload["data"].get("intersentence", []):
+        for sent in entry["sentences"]:
+            texts.append(f"{entry['context']} {sent['sentence']}")
+    return texts
 
 
 @torch.no_grad()
@@ -238,7 +265,7 @@ def capture_layer0_inputs(model, batches):
 
     handle = layers[0].register_forward_pre_hook(pre_hook, with_kwargs=True)
     try:
-        for ids, mask in batches:
+        for ids, mask, _paired in batches:
             try:
                 model(input_ids=ids, attention_mask=mask, use_cache=False)
             except _StopForward:
@@ -287,8 +314,9 @@ def quantize_model(model, batches, args, fair_layers):
                 fair = args.mode == "fair" and li in fair_layers and name in FAIR_SUFFIXES
                 stats[name] = PairStats(mod.in_features, fair, mod.weight.device, ctx, args.mask)
                 handles.append(mod.register_forward_hook(stats[name].hook))
-            for (hs, kw), (_ids, mask) in zip(cache, batches):
+            for (hs, kw), (_ids, mask, paired) in zip(cache, batches):
                 ctx["mask"] = mask
+                ctx["paired"] = paired
                 layer_out(layer, hs, kw)
             for h in handles:
                 h.remove()
@@ -299,6 +327,7 @@ def quantize_model(model, batches, args, fair_layers):
                     mod.weight.detach().float(), H, Hb, alpha, bits=args.bits, group_size=args.group_size,
                     blocksize=args.blocksize, damp_percent=args.damp, act_order=args.act_order,
                     bias_inverse=args.bias_inverse, keep_dead=args.keep_dead, rounding=args.rounding,
+                    gptq_damp=args.gptq_damp,
                 )
                 mod.weight.copy_(Q.to(mod.weight.dtype))
                 log.append({"name": f"model.decoder.layers.{li}.{name}", "alpha": alpha, "tokens": stats[name].ntok,
@@ -351,6 +380,8 @@ def main():
     parser.add_argument("--bias-inverse", choices=["acc", "total"], default="acc")
     parser.add_argument("--keep-dead", action="store_true")
     parser.add_argument("--rounding", choices=["gptq", "rtn"], default="gptq")
+    parser.add_argument("--gptq-damp", type=float, default=None)
+    parser.add_argument("--extra-h-text", choices=["none", "intersentence"], default="none")
     parser.add_argument("--pad-side", choices=["right", "left"], default="right")
     parser.add_argument("--mask", choices=["pair", "none"], default="pair")
     parser.add_argument("--seed", type=int, default=0)
@@ -387,6 +418,9 @@ def main():
         log = rtn_model(model, args)
     else:
         batches = make_batches(tokenizer, pairs, args.batch_pairs, args.max_length, device)
+        if args.extra_h_text == "intersentence":
+            texts = load_intersentence_texts(args.calibration)
+            batches += make_text_batches(tokenizer, texts, 2 * args.batch_pairs, 2 * args.max_length, device)
         log = quantize_model(model, batches, args, fair_layers)
 
     out = Path(args.output_dir)
