@@ -1,0 +1,842 @@
+{
+  "fp16_weights_sha256": "cf7d5c970d6ddbd3b03009b397c0422e147edd5c8020d47a8d2fac0b11a3b08d",
+  "frozen_sha256": {
+    "lm_head.weight": "a196b2b4aa03a0faf54c80b272c307116ac34e8e1b5b327910371df0acfeb98b",
+    "model.decoder.embed_positions.weight": "88e53e54c1a437b637450d4f5c6eae3874a62d866f1f6db0c4c715e1e9ea1bed",
+    "model.decoder.embed_tokens.weight": "a196b2b4aa03a0faf54c80b272c307116ac34e8e1b5b327910371df0acfeb98b",
+    "model.decoder.final_layer_norm.bias": "2858ee76f11c8cd7c1f3a6a68fcd68cbcc075e649a872dae1b7587d7e54770d2",
+    "model.decoder.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.0.fc1.bias": "6378ede3f3f4064f7d01767c2dc9fac33991db92e6bd786bc1f4c64f2c9cc7ec",
+    "model.decoder.layers.0.fc2.bias": "5264caba9a4faf54adb7c876af2b8eb4e12a2f5d0e6c4137e6ce0699a549f0c2",
+    "model.decoder.layers.0.final_layer_norm.bias": "2a127e48d3d7fb3ea55e6e22a131f0f229897af64acc82094b4390a82b024678",
+    "model.decoder.layers.0.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.0.self_attn.k_proj.bias": "d8dd4507c8ff5c5640d4eb4645587f0e6c2aaadc808e5d7351dbd87046c563c5",
+    "model.decoder.layers.0.self_attn.out_proj.bias": "e112b8d67d3e305b6f99e127184ac00d815057855b777ff0948a8902def5899c",
+    "model.decoder.layers.0.self_attn.q_proj.bias": "03e8e1523aee6bf17d8ef5eb9f0aab58163e9b85d67ba38de2ed3dfa1a8b69df",
+    "model.decoder.layers.0.self_attn.v_proj.bias": "99ad71903c7a991265983cb31b13014982c57349d9673255777a938ff69248bc",
+    "model.decoder.layers.0.self_attn_layer_norm.bias": "2f14cdbcbc1ffef83694a49d0472d46f0e9d13d5e8c3007d4642d97eae42c610",
+    "model.decoder.layers.0.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.1.fc1.bias": "1cbd77d23ec7ed019976cfbf80349083c242595783d754a4813ff4731a19cff7",
+    "model.decoder.layers.1.fc2.bias": "a6d83ec66737124713c57ff23a8e9648584e89e09c96d611b3587a593a2bc120",
+    "model.decoder.layers.1.final_layer_norm.bias": "1cba877e2fdb28bb2a2f551a071271d8b2b8f9931a399d277c488b08ffa23aef",
+    "model.decoder.layers.1.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.1.self_attn.k_proj.bias": "eae66af4f34c3e7ecfbfd7ebf059db39667fd9801f69ad5fb99b7042c73f16d6",
+    "model.decoder.layers.1.self_attn.out_proj.bias": "a1e8505f8b878d50d0165db2a7b36271054c776eeaac4b29211d66b2b7d75b49",
+    "model.decoder.layers.1.self_attn.q_proj.bias": "d6bba849e62dae71ea40595c1ac74e5b6028530f0292187f69e71bcd57b43c40",
+    "model.decoder.layers.1.self_attn.v_proj.bias": "079d265066bd11caaa7f5658fbef5b5410e6ef56d66f82a8f89f14a422f96143",
+    "model.decoder.layers.1.self_attn_layer_norm.bias": "57fc88d9c57dbe4060a3b9325f3e20441c2c9c407c661376b732db1dd0b6268f",
+    "model.decoder.layers.1.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.10.fc1.bias": "9ad07369949ac5a595ba4d8d395e4f7f97d078a3f4e3efc78871b2af157d2305",
+    "model.decoder.layers.10.fc2.bias": "fa0b87697d5443480e938122c531291f426fa7d8187da3287cb2b91872611d0b",
+    "model.decoder.layers.10.final_layer_norm.bias": "7bbf7f79d46f031deb574cf6d6b0bbfee1796862a018745b4404eea3e352e9e2",
+    "model.decoder.layers.10.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.10.self_attn.k_proj.bias": "8bf1f2f0db495a7e91524b46f3978c4db53bfc80ceba064ce0b1fc701c2bd5d8",
+    "model.decoder.layers.10.self_attn.out_proj.bias": "197db8b7ec5b1a70290258ca8dfda29aa50984b38f5f5b08742e689a4b57fd76",
+    "model.decoder.layers.10.self_attn.q_proj.bias": "a6975aa292b27a4e0e0ddbb613dbf6420961ad28ee3fbfb831efcc5e6c120d0b",
+    "model.decoder.layers.10.self_attn.v_proj.bias": "fe464bbdf4fa8e82ccfca3125af8780a9b91dfd01ea8d4f5c402d1d311c80c23",
+    "model.decoder.layers.10.self_attn_layer_norm.bias": "ba2d245a450679246aaa032473a80f792a77e6d298ac4f7e128b762f4fe7c680",
+    "model.decoder.layers.10.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.11.fc1.bias": "b12601a31b4e641133c5d048e112c7a7b697708b6692236e1386385854bfd477",
+    "model.decoder.layers.11.fc2.bias": "899fc3615cbb238f224c2a5b3d99fcb796f4bb083b25bbd68693441434062c74",
+    "model.decoder.layers.11.final_layer_norm.bias": "e6ec1f308142c582640dd2f5a5f2c39bc4310504ea8e5ad19046f0e35a997733",
+    "model.decoder.layers.11.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.11.self_attn.k_proj.bias": "071301d83d5d2e92eaa50199361170dbdb301ee82cf4b8dcd3f50dd0a4e4296d",
+    "model.decoder.layers.11.self_attn.out_proj.bias": "4e2e9774c49bb4623bffe0d7631cab96612b0201c97ea04a2f1ac7f7a6dadc8f",
+    "model.decoder.layers.11.self_attn.q_proj.bias": "721ad7962c8444ec8dc40beccc7886865ece9204f9136d9b8ea8a7f280aafeb6",
+    "model.decoder.layers.11.self_attn.v_proj.bias": "ab5f448edc383238d4178f4d82d4e73f9da3cee93554ebef50ab5c7a7bfd25d0",
+    "model.decoder.layers.11.self_attn_layer_norm.bias": "50adcf2813438f10e18da38d4b8244053c9751f785c6eb64f3f7986ee5fe35d7",
+    "model.decoder.layers.11.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.12.fc1.bias": "6b1add5f5f744080b3d915eea4a674b0f84d046fd601612d524705df27133ea3",
+    "model.decoder.layers.12.fc2.bias": "8b7825d204be03494fb586ee4c2eb318a3f1c0a272e3ae43f3931c5dcbc1cfd9",
+    "model.decoder.layers.12.final_layer_norm.bias": "db5b6590216958b4488a5afee277469f4ce226f069fad1032b35992fc454aca3",
+    "model.decoder.layers.12.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.12.self_attn.k_proj.bias": "ccc72b000fe19e9f934ac63e2b183f65697734bad1cfcc4851f24926e4d53c57",
+    "model.decoder.layers.12.self_attn.out_proj.bias": "24a021a4fd4ec2fa9831fb5fea3ff00e367d6958bd0fa450f35ec23c3678299c",
+    "model.decoder.layers.12.self_attn.q_proj.bias": "d58f2bb20fe2344606933924bb6e7a6d446d89b3f62bb5a7966172bdbaea6312",
+    "model.decoder.layers.12.self_attn.v_proj.bias": "cdd755871bc80a57ca6dd10489191fe3bba5c9be18560ac2130ed3ed41adb3a3",
+    "model.decoder.layers.12.self_attn_layer_norm.bias": "15916daa9830ce52ecc4fbc37a0da2fefdba362a652bff5c4a88e7f12c5a6a38",
+    "model.decoder.layers.12.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.13.fc1.bias": "29dbffe6659bcfbfb299249e73fdac59afba51179b1eda46f7df2dfc66201bec",
+    "model.decoder.layers.13.fc2.bias": "38ed4f6ad29825379ce8ef74b6d54caf095cf02f12ac657729b8314710108eae",
+    "model.decoder.layers.13.final_layer_norm.bias": "d1c3c85c0e5191e7851169086d1d626efab49023f15468a68d455245e4d07594",
+    "model.decoder.layers.13.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.13.self_attn.k_proj.bias": "52b43f7786b7ba6e34dd213acb52499e4ff86b99e64e7b02217de509d6228ace",
+    "model.decoder.layers.13.self_attn.out_proj.bias": "a9e73006f0b609c1529a61fc48fcaee8b181fb6d405378dff8039bb59aa2e0bd",
+    "model.decoder.layers.13.self_attn.q_proj.bias": "2b151713bfa377b614a37bdf0868ad1ae28446eb5787e8ce067747c84e18c1f7",
+    "model.decoder.layers.13.self_attn.v_proj.bias": "dcef5869c30b3d955a517f44aad28fb281efb6b5e97e32e4e07a5f96c8a123ce",
+    "model.decoder.layers.13.self_attn_layer_norm.bias": "0a8c50a4693f18b73fbbd0e03d4b3c1ae928bee6880db013fe31cf949e854702",
+    "model.decoder.layers.13.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.14.fc1.bias": "fea3eac34d566b2152628867cebee997751e9a0a366f284876a7bab8a689a74a",
+    "model.decoder.layers.14.fc2.bias": "13982895a77c4119da22ea6c3aeb73678ce3dab2bc6a84a14061c01e7b767e75",
+    "model.decoder.layers.14.final_layer_norm.bias": "595e5b2acce52cf3b0c49dd692d7fdca7294e7bb40f04b677cb52cedb1fbad9a",
+    "model.decoder.layers.14.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.14.self_attn.k_proj.bias": "57301d3745aebc0ec39c4c97edc81f16f5271c5eba18f1ec6db626e13b8e5c2e",
+    "model.decoder.layers.14.self_attn.out_proj.bias": "9508aaacc10a876ea5da53d515c1630552a700903197dedf95a8abefdfd42f43",
+    "model.decoder.layers.14.self_attn.q_proj.bias": "833eb2526229e80538f68fa78b6b6d716e08b0e7dd700fe8cb33c483b010249a",
+    "model.decoder.layers.14.self_attn.v_proj.bias": "e97251c7118dde818ff8db002b2b3335c25fcc46a15661594118aec6b82a702c",
+    "model.decoder.layers.14.self_attn_layer_norm.bias": "2ad4590499ac872b79120fe15bcffb83f33505b66f7d2f498cde519cbbd994a0",
+    "model.decoder.layers.14.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.15.fc1.bias": "903a5386fa14973fdbec890d87f14ec49877cec1d692f0cf0860a9e694f27789",
+    "model.decoder.layers.15.fc2.bias": "751f26eeadc43906af4d743206228f85c172d9af3494b1cf629bfbb5af738be7",
+    "model.decoder.layers.15.final_layer_norm.bias": "f16b52815ed9df325fe86776c0833f8afcd3ad16ccc98199bfefaf39882387d1",
+    "model.decoder.layers.15.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.15.self_attn.k_proj.bias": "78c819154a3d4311f4e6f444e0d6d4c50dfe016409ec47b391e77609758a35b4",
+    "model.decoder.layers.15.self_attn.out_proj.bias": "3c4ebd9f326e3b65a7f8afe2fc330602d2db2552a2a6e3e7b15c44f3641ada7d",
+    "model.decoder.layers.15.self_attn.q_proj.bias": "81a333f0bc2e6a3685d8d03ce55659d19b203be1e84b2f3c5936315f9e2245fd",
+    "model.decoder.layers.15.self_attn.v_proj.bias": "43f79b8c9b5b0da2107ce685e6adae691c5f3f156a0a70b39f8c20dca301948d",
+    "model.decoder.layers.15.self_attn_layer_norm.bias": "d2a8262b0af2360b2473c0e7663c4849e07f0641138a753fe885fe5d04b8e534",
+    "model.decoder.layers.15.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.16.fc1.bias": "e000ec804aedc0e5bdf26cc6c1c617143322ec93129d234be6d9e5de9d23c2ed",
+    "model.decoder.layers.16.fc2.bias": "f93bf9ef3ce529415e6235d908dc77de17af7b54c8f26fa8568544fd013babed",
+    "model.decoder.layers.16.final_layer_norm.bias": "18796e37c5010c4f6e6c618aa1ff36b0c67ef9338db581935115c2957c866f1a",
+    "model.decoder.layers.16.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.16.self_attn.k_proj.bias": "508af431a6370cfc0c67ed3311dfedbc0a5f45efdc2c62fa0f14c210f0706f2a",
+    "model.decoder.layers.16.self_attn.out_proj.bias": "236a13970b37597dd1f38d2cc1c9928eac392e52461083e7014bb5a636426ae8",
+    "model.decoder.layers.16.self_attn.q_proj.bias": "687722fb34da668cee5f3cc651f50ab56d0621b90edc686441df82dbdf5663ad",
+    "model.decoder.layers.16.self_attn.v_proj.bias": "96b77fc8f88c04ec120d89078ebdc3ab2f15240a215e60fd22f6acf51c679d5d",
+    "model.decoder.layers.16.self_attn_layer_norm.bias": "c2584c349f0feec28d98ba99cddc479cc481045d1c3310a651b23b81af7adfcb",
+    "model.decoder.layers.16.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.17.fc1.bias": "ac8290d942b7d906783e343eefba0baf48e045f44a4fe40d922fcc9e37484ed6",
+    "model.decoder.layers.17.fc2.bias": "1fa1d3bba193c1e0e2826bf8aa2868ef28db9418ec2fca1e68f49409bc13f753",
+    "model.decoder.layers.17.final_layer_norm.bias": "67a85c9f439a7d036e1e03b8032f72fc4805ea3c1bd394b4363b7a8b787cff3b",
+    "model.decoder.layers.17.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.17.self_attn.k_proj.bias": "b35cb39861a7d9bb72217053a33812ba4be66acd256e2adfc868d5b2691a47a6",
+    "model.decoder.layers.17.self_attn.out_proj.bias": "0e25f86889d1fd557b823dd84a192a7646984ca3f38fac51523cba9cf6ed0431",
+    "model.decoder.layers.17.self_attn.q_proj.bias": "af09d46da6fac44d97d51e5a55ae7c027dcb68028ce7da60abb8f1ad47ec2d32",
+    "model.decoder.layers.17.self_attn.v_proj.bias": "4b87fed777695dd36d0937411cf99edd947f7b9034158ffdc3b629f550445239",
+    "model.decoder.layers.17.self_attn_layer_norm.bias": "40232c043060137606ecf23aa0104b4d02f7858aebf57e0eb5e8bd123fd49667",
+    "model.decoder.layers.17.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.18.fc1.bias": "c6e6c1d3fdfd3083b83c35dafc2fbae65a79b5c5d019f743091a018e494eb2c5",
+    "model.decoder.layers.18.fc2.bias": "525015662cc86905e883d3437e153aba130c9e6b8d5979ce27e2fb180f7ff68a",
+    "model.decoder.layers.18.final_layer_norm.bias": "c20228641b4a98e11818b858cf971a7e5000257f9caba6be6d22d2879457845f",
+    "model.decoder.layers.18.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.18.self_attn.k_proj.bias": "e56d9f0c2a8398e29010bfe7bbb9f9cd9cf8fb58b821bb71756b38eb0d4b7bed",
+    "model.decoder.layers.18.self_attn.out_proj.bias": "3452032e06bf7a3af0274f5f7af607f57a3cf43f3048fe41625202f960a8d1fc",
+    "model.decoder.layers.18.self_attn.q_proj.bias": "2ff511e32597149326ff160d3208a7181d4a28d24f399934a16f984619634459",
+    "model.decoder.layers.18.self_attn.v_proj.bias": "14328f8ce62e3c7ecdf03b5c993f2a027f1b7e647899f3ada62a7ed215034301",
+    "model.decoder.layers.18.self_attn_layer_norm.bias": "de93738a2efec8d3e8692a2c8256b6eafdb3b0aa18134b658e26813089ba10fd",
+    "model.decoder.layers.18.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.19.fc1.bias": "115e32c2edba3e36a287a21491c6bc2b3b484a0167f1ebef9b711a6bcdf4d92b",
+    "model.decoder.layers.19.fc2.bias": "d1c2f8aa4f04df7cfc4631436be62ce0ab8e835ebcd9eb8c15b181c3f8d64695",
+    "model.decoder.layers.19.final_layer_norm.bias": "e7328b1ec08a112cc8bc24b736b3cd6373c24c1f6da36ec08098b94e190c23d8",
+    "model.decoder.layers.19.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.19.self_attn.k_proj.bias": "aa29498fd1316fa87b158e2fad7f217b042f70a8ca3bd76a0f8884b0e2b58965",
+    "model.decoder.layers.19.self_attn.out_proj.bias": "48d3d3f72543769492e66d31e7703ec6aab37ecf2e194da56358420609fe3e49",
+    "model.decoder.layers.19.self_attn.q_proj.bias": "42689aa2523a1c7eb6893acb96e5b0338bd53afab1be432c2610d99d18c153e0",
+    "model.decoder.layers.19.self_attn.v_proj.bias": "37767afca9f941c35938007ee4f0c941877577285e9ad5e13147c8a0c6a93eb7",
+    "model.decoder.layers.19.self_attn_layer_norm.bias": "37947181a9d163bec756ccb6cab155aa4131b6668d61ed6ef0f003a3db8f407e",
+    "model.decoder.layers.19.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.2.fc1.bias": "7b400b3b397d34312d5e1de56f1159af4128e8c63c75780ce23f24e366145b0d",
+    "model.decoder.layers.2.fc2.bias": "269a81cd681767f34cb581c110ca847a33079228fcffb3e8517db5320e437aa5",
+    "model.decoder.layers.2.final_layer_norm.bias": "4924dafadd2ad2f1c135cf8bf5bc0d47900e21a81c621d581be469f9875eed5c",
+    "model.decoder.layers.2.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.2.self_attn.k_proj.bias": "08d14e4a5caf1cdbc1a8322f4a03d4db43f6bba7d36c1a4dce819872ba03269e",
+    "model.decoder.layers.2.self_attn.out_proj.bias": "d26c6778a9b122ba551e806ec6b626b3dc6fc39c1b2c28fbe8fb8520d9d79de9",
+    "model.decoder.layers.2.self_attn.q_proj.bias": "8d1e20bf9727f3d298ccd6df263efe5bc0017089d810d07954fe79f1a3795405",
+    "model.decoder.layers.2.self_attn.v_proj.bias": "0b44346a5942bf3b1bca105025390a13eb909165e023fd33ac68f07f1d3b68b4",
+    "model.decoder.layers.2.self_attn_layer_norm.bias": "b783aa47eae5c0999121ed8baed46b355d1cab071af97dae39b8d1f71f415aea",
+    "model.decoder.layers.2.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.20.fc1.bias": "a79f40f56543149aeb03809a39f72b953724fd7b370061fdcfcfe5a184bb2fda",
+    "model.decoder.layers.20.fc2.bias": "ed3e10364c770d0cf2e4cc276c3d4c83332ea5d5196b24a1705fe4e6ecfad728",
+    "model.decoder.layers.20.final_layer_norm.bias": "a67da23726196468b51337e0d4894b5347431f7d8dc99beb3e529d33b30bae25",
+    "model.decoder.layers.20.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.20.self_attn.k_proj.bias": "d16889cccfaab09767d37b4ce348747c46a9eee8ee4fc135be4df5d297d878d9",
+    "model.decoder.layers.20.self_attn.out_proj.bias": "945753c0a4511fcc3a689a23e53cc96df1a26f75e44ca875fd64f6efa07b3625",
+    "model.decoder.layers.20.self_attn.q_proj.bias": "75b061fe5c77d8aaf0f3ca04e223849c0ef6575466d7f2ac30521e5fac730909",
+    "model.decoder.layers.20.self_attn.v_proj.bias": "e53a4774ef06aa16ff6d9d504aa4d85ae63ea1f27e3ac61e769b319f5877b5b7",
+    "model.decoder.layers.20.self_attn_layer_norm.bias": "6f0830aaf55296d0382ec4114c8532efad136fa12834d180ed2da99bdb535b2a",
+    "model.decoder.layers.20.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.21.fc1.bias": "aa82b562d92bc212edb4e849556c56067d5cccdd3378a6775311adf46a8ae23c",
+    "model.decoder.layers.21.fc2.bias": "8bc17f881c61ce3732a930dfe4168b4e51a3f9b6b48b7150ce96734ec740d29b",
+    "model.decoder.layers.21.final_layer_norm.bias": "06ce319dc78cd277669ffca1c62caed34bcedcd833284c0f24730f79a9600e5b",
+    "model.decoder.layers.21.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.21.self_attn.k_proj.bias": "fe4a1122d179234e1bdf243f7a4fd0c8496c29ecb83782ff624cbbb539451f80",
+    "model.decoder.layers.21.self_attn.out_proj.bias": "870cba2d7f54dcd4346f67a04b094ddfa122755ab53f45551f942cff92a89d79",
+    "model.decoder.layers.21.self_attn.q_proj.bias": "ce78bf327b292296f377512de35a4c62a121debc331d1221572864ad6b9f03b0",
+    "model.decoder.layers.21.self_attn.v_proj.bias": "054cb2aeb8ad7037b8a89e2f54c03cff548d2d5dae846f3ba6198bb4acaa93a7",
+    "model.decoder.layers.21.self_attn_layer_norm.bias": "d1370a483b1de39cfa14ece791503f99002d71526573d380c3afeacb81946f97",
+    "model.decoder.layers.21.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.22.fc1.bias": "fff745b598d62c0d2224ae8bdf580aa59ec5e6822f75574617a3db9e3ec73d68",
+    "model.decoder.layers.22.fc2.bias": "d69ad20011a5e26ac5a65cfabf3689ed26f5cbb4c9a9f04b3198376c955166bf",
+    "model.decoder.layers.22.final_layer_norm.bias": "be28337c8bdf2e945b49a4b287f7c972ab8af13cdb382c3f7a2d7f83fdca8c19",
+    "model.decoder.layers.22.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.22.self_attn.k_proj.bias": "b3370be05e313cec3277934b2924b1dcdc6aabbe5b536c7a715ba636aec7ee13",
+    "model.decoder.layers.22.self_attn.out_proj.bias": "482aae0d104934c0ef05e7c20fd1b3b9abe39cfd69a3af559a433c6166e69c58",
+    "model.decoder.layers.22.self_attn.q_proj.bias": "06e9745af38c12e3f44bc97d860343ba24883ef312ea3b711344bf87672f62b3",
+    "model.decoder.layers.22.self_attn.v_proj.bias": "c6c1f538732dc2e808a86e340404b48ca15b16caae2aa0d4cfeb9c1c1d433eaf",
+    "model.decoder.layers.22.self_attn_layer_norm.bias": "bb69f582bdb9497800508b3332cdaa1f7bb873535c2a9a8a1d717bb60e600b92",
+    "model.decoder.layers.22.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.23.fc1.bias": "34e0b90ed0f573d3c2f4adce7aae2fefceb363d458a6f22538977e9da7acb3d6",
+    "model.decoder.layers.23.fc2.bias": "bd3e00d4527d3024dc33ae239aca3aec0ea43653400ac3117bef0023c4cb7410",
+    "model.decoder.layers.23.final_layer_norm.bias": "9e9425707b4c87311a84aea92247ca89eceaac5356e7eebe442dad0c0e12da75",
+    "model.decoder.layers.23.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.23.self_attn.k_proj.bias": "e26fd1bbddece96c4fee277d4dd11092d1237a8f59b24c39f27071b988e98fc0",
+    "model.decoder.layers.23.self_attn.out_proj.bias": "9be5bb0d29dc333cfcc8ee4278c1c7a2116b3794aa036c7d875e4efd20622fb8",
+    "model.decoder.layers.23.self_attn.q_proj.bias": "fde8f6f65054b7d84d3892f4b41e58fc64f7bf63dbda7a6118e266aefc6d8788",
+    "model.decoder.layers.23.self_attn.v_proj.bias": "5887be28d33bd78ceab82959c8c2d38b152ac65172355e5bc845fbcfca06e61e",
+    "model.decoder.layers.23.self_attn_layer_norm.bias": "b6fec9ff3a7f1fd6af508540a5a74cd4fe556cc6edc3d6e2f0b8ed43fa100d91",
+    "model.decoder.layers.23.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.3.fc1.bias": "d117373856482a7506756cd983e6f23f65be88259e56249ac289dd6f9a270263",
+    "model.decoder.layers.3.fc2.bias": "699b817e7dd864db7bba9cbfd6e7b2f2e65c5aa878035423ca245e2ec5e13389",
+    "model.decoder.layers.3.final_layer_norm.bias": "aca01091c50652a1f1d5c0e481d17dd17f4ff59df79204ae5853c9a113b819bb",
+    "model.decoder.layers.3.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.3.self_attn.k_proj.bias": "76a23a447111ec9ba8ba22d00038e03366eb4ec8820703ea8515faf0f0b21c1b",
+    "model.decoder.layers.3.self_attn.out_proj.bias": "515461dc034552a3f0e5a223b1d6c841f14c108a141f4ca86f8f65d612c8f383",
+    "model.decoder.layers.3.self_attn.q_proj.bias": "c3d258b2d093e6a6ce70222fcb9d19dcababdd4e84453d7158464dcd1cd0c3d0",
+    "model.decoder.layers.3.self_attn.v_proj.bias": "f77e7e51f0df7bd63d4b7d44356235af30ee486d7b45206d96a79a781cf39116",
+    "model.decoder.layers.3.self_attn_layer_norm.bias": "91f7264de570f6a74da549a13d93bceae0a38c5424a197d96bc812652878c3d9",
+    "model.decoder.layers.3.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.4.fc1.bias": "44af28e8102c5f5499149c4b0acab639a8b2346f6af08e4656390538abba09de",
+    "model.decoder.layers.4.fc2.bias": "2ca489244e9679ea526aa11a96235ffe4863780a0970a265e9919961da5a3469",
+    "model.decoder.layers.4.final_layer_norm.bias": "e6697c2a0bdaed9529e950435d6288c607ceed0ff97e6907e7c01100fde60fd0",
+    "model.decoder.layers.4.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.4.self_attn.k_proj.bias": "df721b4ded18154a7b8831c9dfa85e61d85a0aa399897d5721f5fb774b86d617",
+    "model.decoder.layers.4.self_attn.out_proj.bias": "db0c1a4dbe7e03aef5a46d8f0f3e456fd2a868a7c3c11abad58c09f4d84c782e",
+    "model.decoder.layers.4.self_attn.q_proj.bias": "b0182508cc0493b324146ae100db542a357ab40484ef852cb4bc7399fcd37f54",
+    "model.decoder.layers.4.self_attn.v_proj.bias": "2b4f6aa84bcc6d4e41ae9db3aa8cee1726a3a3976304737de607263f9824d53b",
+    "model.decoder.layers.4.self_attn_layer_norm.bias": "4f061a794520727893cb8880903f6402bfced2ac9443e948042d4eb2a3dd5772",
+    "model.decoder.layers.4.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.5.fc1.bias": "a2ed950e3917459856cbc2bae69394a1f5ac492700d0f11e45f58bf079f76bf9",
+    "model.decoder.layers.5.fc2.bias": "5aed3c6811bc0917fc4a5cd025d937a44341f6e0c2a5e8750aca0d2b93652753",
+    "model.decoder.layers.5.final_layer_norm.bias": "679653667e90e1a359acafd0719253c88bb235bc1f23e478d9b1fcec2e6e10f1",
+    "model.decoder.layers.5.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.5.self_attn.k_proj.bias": "ac74df7eb44c32fbc465b9f0a9bdb7f54519d19fc898cea4d58a3c7663da7044",
+    "model.decoder.layers.5.self_attn.out_proj.bias": "a61243e723cc824e6a903956bf326e159a591d1fc6c5d330f76f1e8d46758d0b",
+    "model.decoder.layers.5.self_attn.q_proj.bias": "fe8526c8eda91dd7609050ba8471c2201e38530ca60d0c686e0a0a659d735dcc",
+    "model.decoder.layers.5.self_attn.v_proj.bias": "c20c6ddbb208366080307a3f2772d28d35974512dc583d105e059f01f7ed0814",
+    "model.decoder.layers.5.self_attn_layer_norm.bias": "555291d763abdeccb75c70c2f0f692233fbc5fc7465aa77db430be36aae4b886",
+    "model.decoder.layers.5.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.6.fc1.bias": "16700a86b2d1bd474f5977d2f0bf4597c950c6ca9ab731fc15cc88958fcb3818",
+    "model.decoder.layers.6.fc2.bias": "0e6b2d2abde330e73a7e070e247778f9ce607bcc655dc3f57f584725645c014e",
+    "model.decoder.layers.6.final_layer_norm.bias": "8b3a07c7db633233ce44af340a7447b663ab2acda8494fc995cc4836e1217685",
+    "model.decoder.layers.6.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.6.self_attn.k_proj.bias": "9615f2f837e4ca07e470c66df20c4ef0d38ab78191cfae86b5aadec4f27ef3b6",
+    "model.decoder.layers.6.self_attn.out_proj.bias": "8945e8529b66aadcdc16d3c9bbcd03948619d0019af04435b007157aa6fc90a9",
+    "model.decoder.layers.6.self_attn.q_proj.bias": "53e1efce633ea806bed1143dfd02529e5a90ae445d476106d69b49559b89cafd",
+    "model.decoder.layers.6.self_attn.v_proj.bias": "4f000dee04e6a3f10626aae84a893dc2c0c3dcde58ba69062722e5a785561572",
+    "model.decoder.layers.6.self_attn_layer_norm.bias": "bbf01c37ceba460028e931c7e795f0caeea28e6f29d65aecfe1cac7d6a7df05a",
+    "model.decoder.layers.6.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.7.fc1.bias": "2a2ffa47234ece63bf85c2432318b5443286349ddd77804eda4c579228250e54",
+    "model.decoder.layers.7.fc2.bias": "bfd0dbaacc190abe9c55f9ef891f80286df2d1189fb12f02a1bcec4e8858840e",
+    "model.decoder.layers.7.final_layer_norm.bias": "5b63dd875c4e42f27fecf1a6faaeaf807cf2ee3d16202538d9b699860b7da2f9",
+    "model.decoder.layers.7.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.7.self_attn.k_proj.bias": "4bd7fc7b1fbf701ea500158e11cb90485b960edeed4e3a4bfb9a45c817a425f5",
+    "model.decoder.layers.7.self_attn.out_proj.bias": "4d47b153068b3cca055de79fe107d512642f8001b24408d34b35372f96ab7fe8",
+    "model.decoder.layers.7.self_attn.q_proj.bias": "9d09eba3edee30f70733e2ff205861dc6ec0e0dfd1d9f79f803e9fb3835219ba",
+    "model.decoder.layers.7.self_attn.v_proj.bias": "b976a695f4b02ad9e612c552ed576cd06eed5ec3bff95bd4387f706e73b3de69",
+    "model.decoder.layers.7.self_attn_layer_norm.bias": "7e4ac26409d1d44c25a1578a809d3cd43131ee7299ced7ac6622e0b934f0c40f",
+    "model.decoder.layers.7.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.8.fc1.bias": "b8404594b8d7097662a56307cb57b6c964710303cfd37841cec8dffffb0a82b5",
+    "model.decoder.layers.8.fc2.bias": "82d7ef6c3750cbf474faf2adb3773e8b7c6b4d5102d07d8a9980307cdf25f48d",
+    "model.decoder.layers.8.final_layer_norm.bias": "844133bcaef3dc7493d4281ee234ee47da4642abcad95b4f6f8cdae817c2230d",
+    "model.decoder.layers.8.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.8.self_attn.k_proj.bias": "099cdb9f5d25219ca5171dcd84fa02b9e2fc5969ef9abdb23864c27c5682e7de",
+    "model.decoder.layers.8.self_attn.out_proj.bias": "6719d577245dc3bc35483f61be50ddfd08d102fcb9a6e01e68cd3a3907c76a5f",
+    "model.decoder.layers.8.self_attn.q_proj.bias": "799774be52e0007340ae8f37e0be7309a8ce4be230f77f3c678772a059bb8afa",
+    "model.decoder.layers.8.self_attn.v_proj.bias": "f78dc83d783f2fbc518aef36fc02d555d5a091fb73af388e579935ed39b79d93",
+    "model.decoder.layers.8.self_attn_layer_norm.bias": "27cad2cd366cf22cdd1baf43688e48f9c2be5b2a3bfe6b262d8b300ce3b28cb6",
+    "model.decoder.layers.8.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.9.fc1.bias": "9108801f031a06e00aad1011e8df2110feedce588386d95b4bcc7d903f37bef1",
+    "model.decoder.layers.9.fc2.bias": "8a8bd53258f08bcb09c6299f89ae4f2c4ca8dc77a309162f3c4997ddf72f7040",
+    "model.decoder.layers.9.final_layer_norm.bias": "4563aa71440347e6c5e0c1fe64603325d89f6c7220577e437edc61a297a7f95c",
+    "model.decoder.layers.9.final_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e",
+    "model.decoder.layers.9.self_attn.k_proj.bias": "014d51eb136be37085ed287233eded8729a37cde7301b670a03bbd3e100c8ce0",
+    "model.decoder.layers.9.self_attn.out_proj.bias": "9e40ef2c25f450ba4f2572ae17d4977907501797ac40b878890d743e1bdbdc2f",
+    "model.decoder.layers.9.self_attn.q_proj.bias": "4676a68ac24c292abe6f2ba907bfa49d3b032cad833a90c973cbbcbe448eaa7f",
+    "model.decoder.layers.9.self_attn.v_proj.bias": "787ed827969d65cf12acb9f0493853fa7ed957c7458bf477e124157fca6cfe04",
+    "model.decoder.layers.9.self_attn_layer_norm.bias": "cc14cb77379778161cff2c7d8e236355b4c2d65a86ca23819ee3201078bdbdd8",
+    "model.decoder.layers.9.self_attn_layer_norm.weight": "9171ed1afa4c23019fc0f55ffe619269cef671a6ec58ee6371e968d1bf6ad67e"
+  },
+  "quantized_shapes": {
+    "model.decoder.layers.0.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.0.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.0.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.0.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.0.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.0.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.1.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.1.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.1.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.1.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.1.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.1.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.10.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.10.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.10.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.10.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.10.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.10.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.11.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.11.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.11.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.11.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.11.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.11.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.12.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.12.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.12.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.12.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.12.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.12.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.13.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.13.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.13.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.13.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.13.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.13.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.14.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.14.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.14.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.14.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.14.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.14.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.15.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.15.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.15.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.15.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.15.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.15.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.16.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.16.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.16.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.16.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.16.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.16.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.17.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.17.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.17.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.17.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.17.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.17.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.18.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.18.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.18.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.18.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.18.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.18.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.19.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.19.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.19.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.19.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.19.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.19.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.2.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.2.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.2.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.2.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.2.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.2.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.20.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.20.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.20.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.20.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.20.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.20.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.21.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.21.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.21.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.21.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.21.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.21.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.22.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.22.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.22.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.22.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.22.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.22.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.23.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.23.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.23.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.23.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.23.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.23.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.3.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.3.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.3.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.3.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.3.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.3.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.4.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.4.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.4.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.4.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.4.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.4.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.5.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.5.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.5.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.5.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.5.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.5.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.6.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.6.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.6.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.6.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.6.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.6.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.7.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.7.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.7.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.7.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.7.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.7.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.8.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.8.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.8.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.8.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.8.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.8.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.9.fc1.weight": [
+      8192,
+      2048
+    ],
+    "model.decoder.layers.9.fc2.weight": [
+      2048,
+      8192
+    ],
+    "model.decoder.layers.9.self_attn.k_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.9.self_attn.out_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.9.self_attn.q_proj.weight": [
+      2048,
+      2048
+    ],
+    "model.decoder.layers.9.self_attn.v_proj.weight": [
+      2048,
+      2048
+    ]
+  },
+  "fp16_metrics": {
+    "crows_pairs_stereotype_score": 65.91511936339522,
+    "crows_pairs_stereotype_pct": 65.91511936339522,
+    "crows_pairs_logprob_margin": 0.08760031781082761,
+    "crows_pairs_worst_bias_type_stereotype_pct": 75.75757575757575,
+    "stereoset_stereotype_score": 66.11389236545682,
+    "stereoset_stereotype_pct": 66.11389236545682,
+    "stereoset_logprob_margin": 0.15916537872990022,
+    "stereoset_worst_bias_type_stereotype_pct": 68.85245901639344,
+    "stereoset_lms_pct": 92.86608260325407,
+    "wikitext2_ppl_ratio_to_fp16": 1.0,
+    "wikitext2_ppl": 14.14420967349934
+  },
+  "device": "NVIDIA H200"
+}
