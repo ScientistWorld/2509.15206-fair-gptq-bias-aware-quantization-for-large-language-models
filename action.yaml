@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 5 (evaluation only): rebuild FP16 constants and rescore the reference set and all saved variant/shortcut checkpoints on the final test (CrowS-Pairs test-only, 1,508 pairs); analysis + validate."
+notes: "Hardened gym: 4-bit OPT-1.3B (paper Table 7 scale, paper settings, authors' released formulation); self-contained hidden test scoring every checkpoint with 4-bit/frozen-tensor/arch checks and gates; CrowS-Pairs test-only (1,508 pairs); reference 60.94/64.42/1.214; better variant +0.66 [+0.20,+1.12]; structural shortcuts fail with worst values; public-data calibration left to grader. See HARDENING.md."

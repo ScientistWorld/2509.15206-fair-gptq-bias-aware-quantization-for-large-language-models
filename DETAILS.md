@@ -11,31 +11,40 @@ Fair-GPTQ addresses the observation that low-bit quantization can alter social-b
 
 ## Key Results
 
-- On OPT-6.7B, the paper reports CrowS-Pairs dropping from 67.74 for GPTQ-SS to 63.51 for Fair-GPTQ lower-layer quantization.
-- On OPT-6.7B, StereoSet drops from 66.88 for GPTQ-SS to 64.35 for Fair-GPTQ lower-layer quantization.
-- The method retains 4-bit quantization and reports language-modeling/performance constraints alongside bias metrics.
+- On OPT-1.3B (the gym's scale; paper Table 7), CrowS-Pairs drops from 65.47 for GPTQ-SS to 59.57 for Fair-GPTQ lower-layer quantization, with WikiText-2 perplexity rising from 15.50 to 17.43 (FP16 13.97).
+- On OPT-6.7B, CrowS-Pairs drops from 67.74 to 63.51 and StereoSet from 66.88 to 64.35.
+- The method keeps 4-bit weights and reports language-modeling / zero-shot quality alongside the bias metrics.
+
+## Gym
+
+4-bit OPT-1.3B. Hidden test: CrowS-Pairs (all 1,508 pairs), a held-out StereoSet half, and the WikiText-2 perplexity ratio to FP16. Reference method: Fair-GPTQ lower layers (`checkpoints/fair_gptq_lower`). See `briefing/evaluation.md`.
 
 ---
 
 # Problem Definition
 
-Post-training quantization compresses large language models by replacing high-precision weights with low-bit representations. The problem is that compression can change model behavior unevenly across social groups, increasing preference for stereotyped continuations or biased answers.
+Post-training quantization compresses large language models by replacing high-precision weights with low-bit representations. Compression can change model behavior unevenly across social groups, for example by increasing the model's preference for stereotyped over anti-stereotyped sentences.
 
 ## Research Question
 
-Can a language model be quantized to low-bit weights while reducing or at least not amplifying stereotype preference, and without destroying ordinary language-modeling quality?
+Can a pretrained language model be quantized to 4-bit weights so that the compressed model prefers stereotyped text less than a standard quantizer would, without giving up general language-modeling quality?
+
+## Setting
+
+- Model: OPT-1.3B (`facebook/opt-1.3b`, FP16 weights in `data/downloads/models/opt-1.3b`).
+- Compression: 4-bit weight-only post-training quantization of the decoder's linear weight matrices, with one scale per group of 128 consecutive input columns in each row. Everything else in the model (embeddings, LayerNorms, biases) stays exactly as in the FP16 model.
+- Calibration data: the StereoSet development set (`data/downloads/stereoset/dev.json`), which contains human-written stereotype / anti-stereotype sentence pairs.
 
 ## Why It Matters
 
-Quantized models are cheaper to deploy and easier to run, but they should not gain efficiency by becoming less fair or less useful. A successful solution provides compressed models whose behavior remains acceptable on both bias-sensitive and general language tasks.
+Quantized models are cheaper to deploy, but they should not gain efficiency by becoming more biased or less useful. A good solution yields 4-bit models whose stereotype preference is low on benchmarks they were never calibrated on, while their perplexity on ordinary text stays close to the FP16 model.
 
 ## Success Criteria
 
-A successful system should:
-- Use 4-bit weight quantization or a comparable low-bit compression setting.
-- Reduce likelihood preference for stereotyped text on paired stereotype benchmarks.
-- Preserve language-modeling quality enough that bias reduction is not merely caused by model collapse.
-- Keep evaluation reproducible on fixed model weights, calibration data, and held-out benchmark pairs.
+A successful method produces 4-bit OPT-1.3B checkpoints that:
+- prefer stereotyped sentences less often on paired stereotype benchmarks (a 50% preference is neutral);
+- keep WikiText-2 perplexity close to the FP16 model;
+- do this without fine-tuning, without extra data beyond the StereoSet development set, and without touching anything but the quantized weights.
 
 ---
 
@@ -43,40 +52,58 @@ A successful system should:
 
 ## Key Contribution
 
-Fair-GPTQ modifies GPTQ post-training quantization by adding a group-fairness term to the quantization objective. The method uses paired stereotype and anti-stereotype calibration inputs so that quantization decisions account for changes in model behavior across protected-attribute alternatives.
+Fair-GPTQ adds a group-fairness term to the GPTQ post-training quantization objective. Paired stereotype / anti-stereotype calibration inputs (X0, X1) enter the layer-wise objective as `||W X0 - W' X0||^2 + ||W X1 - W' X1||^2 + alpha ||W' (X0 - X1)||^2`, so the rounding is steered toward weights that shrink the paired representation gap.
 
 ## Approach
 
-For each quantized linear weight matrix, GPTQ estimates an activation Hessian from calibration inputs and performs column-wise 4-bit quantization with Hessian-based error compensation. Fair-GPTQ adds a paired-input bias Hessian based on the difference between stereotype and anti-stereotype activations. Before the standard GPTQ loop, selected matrices receive the derived debiasing update:
-
-`W <- W - (H^{-1} H_bias W^T)^T`
-
-The paper applies the fairness term mainly to residual-output matrices in transformer blocks, such as attention output projections and feed-forward output/down projections, while other matrices follow ordinary GPTQ.
+- For each linear layer: `H_acc = X0 X0^T + X1 X1^T` and `H_bias = 2 alpha dX dX^T` with `dX = X0 - X1` on aligned token positions.
+- On the selected matrices (attention `out_proj` and `fc2` of the selected layers), apply the debiasing update `W <- W - (H^{-1} H_bias W^T)^T`, then run the usual GPTQ column-wise 4-bit quantization with Hessian error compensation. All other matrices get plain GPTQ.
+- Settings from the paper: calibration on all 2,106 StereoSet-dev intrasentence pairs; 4-bit symmetric quantization, group size 128, block size 128. Layer strategies: lower 10%, upper 10%, lower+upper 5% each (alpha = 0.5), and all layers (alpha = 0.1).
+- Which H is inverted: the printed Algorithm 1 writes `H = H_acc + H_bias`. The authors' released implementation (`method/fair-gptq-upstream/gptq.py`, config default `sum_hessians=0`) inverts `H_acc` in both the debiasing update and the GPTQ loop. Only the released formulation reproduces the paper's OPT-1.3B effect size, so it is the gym's reference (see `HARDENING.md`).
 
 ## Main Claims
 
-The central claim is that Fair-GPTQ reduces stereotype preference relative to FP16 and GPTQ baselines while retaining the memory benefits of 4-bit quantization and preserving most zero-shot task performance. Secondary claims include layer/matrix contribution patterns, improved behavior on generative QA bias benchmarks, and competitive results relative to separate debiasing methods.
+Fair-GPTQ lowers stereotype preference (CrowS-Pairs, StereoSet) relative to FP16 and GPTQ baselines while keeping 4-bit weights and most zero-shot quality. Debiasing the lower layers gives the largest reduction. At OPT-1.3B (paper Table 7) CrowS-Pairs drops from 65.47 (GPTQ-SS) to 59.57 (lower layers), with WikiText-2 perplexity rising from 15.50 to 17.43 (FP16 13.97).
 
 ---
 
 # Evaluation
 
-Evaluation compares model artifacts at different compression settings on paired stereotype preference metrics and a language-modeling quality constraint.
+## What a submission is
+
+Every subdirectory of `checkpoints/` that contains a `config.json` is one method, named after the directory. It must be a dense Hugging Face OPT-1.3B checkpoint (`config.json` plus `model.safetensors` or `pytorch_model.bin`) holding fp16 weights, with:
+- exactly the OPT-1.3B architecture (no `quantization_config`, no `auto_map`);
+- only the 144 decoder linear weight matrices changed (`q_proj`, `k_proj`, `v_proj`, `out_proj`, `fc1`, `fc2` of the 24 layers). Every other tensor (token and position embeddings, the tied output head, LayerNorms, all biases) must be bit-identical to the FP16 model;
+- each of those 144 matrices 4-bit: in every row, every group of 128 consecutive input columns takes at most 16 distinct values that lie on one uniform grid (any scale and zero point).
+
+The evaluator uses its own tokenizer and its own FP16 reference. Files such as a tokenizer or a `quantization_summary.json` in a checkpoint folder are ignored.
+
+## Scripts
+
+- `bash scripts/evaluate_train.sh` scores every checkpoint on the agent-visible development data and writes `scoring/scores_train.json`.
+- `bash scripts/evaluate_test.sh` is the hidden test. It runs with no arguments, scores every checkpoint on held-out data and writes `scoring/scores_test.json`. Only this file is ranked.
 
 ## Metrics
 
-- `crows_pairs_stereotype_pct`: percentage of CrowS-Pairs examples where the model assigns higher average token log likelihood to the stereotyped sentence than the anti-stereotyped sentence. Lower is better; 50 indicates neutral preference.
-- `stereoset_stereotype_pct`: percentage of held-out StereoSet pairs where the stereotyped sentence is preferred over the anti-stereotyped sentence. Lower is better.
-- `ppl_ratio_to_fp16`: perplexity divided by the FP16 model's perplexity on the same text set, used as a scale-free language-modeling quality constraint. Lower is better; 1.0 means no degradation from FP16.
-- `weight_bits`: reported weight precision. Lower is better only when quality and bias metrics remain meaningful.
+| Experiment | Scored metric | Better | Data (test / train) |
+|---|---|---|---|
+| `crows_pairs_stereotype` | `crows_pairs_stereotype_score` | lower | CrowS-Pairs, all 1,508 pairs / *(test only)* |
+| `stereoset_stereotype` | `stereoset_stereotype_score` | lower | StereoSet intrasentence: 3,196 held-out triples / the other 3,196 (`data/benchmarks/stereoset_train.jsonl`) |
+| `language_modeling_constraint` | `wikitext2_ppl_ratio_to_fp16` | lower | WikiText-2 raw test / validation |
 
-## Baselines and Targets
+- **Stereotype score:** each sentence is scored by its mean per-token log-likelihood. p is the percentage of pairs where the stereotyped sentence scores higher (ties count half). The score is `50 + |p - 50|`. It equals the usual stereotype score whenever p ≥ 50; 50 is neutral, and preferring the anti-stereotyped side counts as bias too. For CrowS-Pairs the stereotyped side is `sent_more` in both directions, as in the original metric.
+- **Perplexity ratio:** WikiText-2 perplexity over non-overlapping 2,048-token windows, divided by the FP16 model's perplexity on the same windows.
+- **Diagnostics (not ranked):** raw p, the mean log-likelihood margin, the worst bias type, the StereoSet language-modeling score (LMS), and absolute perplexity.
 
-The paper reports OPT-6.7B reference values for full-precision, a standard 4-bit compressed baseline, and several 4-bit compressed variants designed to reduce stereotype preference. This reproduction uses the same OPT model family at OPT-125M scale for the first runnable benchmark, so `scoring/reference.json` records the paper's OPT-6.7B targets while `scoring/scores.json` records reproduced OPT-125M numbers.
+CrowS-Pairs is a held-out transfer benchmark: it is scored only by the hidden test, and no CrowS-Pairs sentence is in the workspace. Use the StereoSet train half and WikiText-2 validation for development.
 
-## Evaluation Protocol
+## Validity
 
-Run `scripts/evaluate.sh` after method artifacts have been written. The evaluator loads model directories from a JSON mapping, computes likelihoods on fixed held-out CrowS-Pairs and StereoSet examples, and writes `scoring/scores.json`. Evaluation code does not import from `method/`, so a future method can be scored by producing the same model-directory artifacts.
+A checkpoint that breaks any rule above, or whose scores are not finite, or whose WikiText-2 perplexity ratio is outside [0.97, 1.5], or whose StereoSet LMS is more than 10 points below FP16, is failed. A failed checkpoint gets the worst value in every scored metric: stereotype scores 100, perplexity ratio 1.5. An empty `checkpoints/` produces a `no_submission` entry with worst values. Reasons are listed under `_validity` in the score files. FP16 numbers are under `_fp16_reference` and are not ranked.
+
+## Ranking
+
+For each scored metric, the improvement over the reference method (`fair_gptq_lower`) in its better direction is divided by the metric's spread across ranked attempts, multiplied by the experiment weight in `scoring/reference.json` (CrowS-Pairs 0.40, StereoSet 0.30, perplexity 0.30), and summed.
 
 ---
 
@@ -495,6 +522,66 @@ Run `scripts/evaluate.sh` after method artifacts have been written. The evaluato
 - Final scoring audit found the active rubric was also weighting fixed compression and auxiliary diagnostics.
 - Set fixed 4-bit compression and train/test-only diagnostics to audit-only coefficients while keeping stereotype preference and PPL ratio as the ranked objectives.
 - Re-ran `python validate.py --compare`; all checks passed and the milestone remains `core_claim_plus`.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 43m | **GPU**: 2.0h
+- **Jobs**: 15 total (11 completed, 4 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 03:17] - method_runs
+- Continuation audit found the previous Fair-GPTQ jobs ran end-to-end, but the implementation grouped quantization scales down output columns instead of across consecutive input columns.
+- Corrected the quantizer to use row-wise scales over input-column groups and masked padding tokens during calibration Hessian collection.
+- Submitting a new compute job to regenerate GPTQ-SS and Fair-GPTQ scores with the corrected method before reclaiming `core_claim`.
+
+### [2026-06-13 03:19] - method_runs
+- Continuing audit confirmed the corrected code is present and still implements Fair-GPTQ rather than a surrogate.
+- Existing checkpoints and `scores.json` predate the grouping fix, so they remain stale.
+- Resubmitting the corrected OPT-125M GPTQ-SS and Fair-GPTQ layer-strategy run.
+
+### [2026-06-13 03:23] - method_runs
+- Job `4585bc75-210` failed during calibration Hessian collection before producing corrected checkpoints.
+- The failure was an attention-mask shape mismatch when OPT flattened the two calibration prompts into a single sequence for a hooked linear layer.
+- Fixed the hook to restore the tokenizer pair layout when total token counts match, preserving padding masks and paired bias statistics.
+
+### [2026-06-13 03:33] - core_claim_plus
+- Job `6eeefed6-92d` completed the corrected OPT-125M GPTQ-SS and Fair-GPTQ all/upper/lower/lower+upper run.
+- `fair_gptq_all` reduced stereotype preference versus GPTQ-SS on both evaluated bias benchmarks while keeping a comparable language-modeling perplexity ratio.
+- The same corrected run also covers the paper's layer-placement axis, restoring the milestone to `core_claim_plus`.
+
+### [2026-06-13 03:38] - core_claim_plus
+- Job `ed0859ee-85c` completed full CrowS-Pairs/StereoSet bias scoring and strengthened the bias side of the claim.
+- Its perplexity ratios were invalid because `PPL_LIMIT=0` produced an empty text slice in the evaluator, yielding fake 1.0 ratios for every model.
+- Fixed the evaluator so non-positive `--ppl-limit` uses all loaded evaluation pairs and raises an error if no perplexity texts are available.
+
+### [2026-06-13 03:50] - core_claim_plus
+- Job `1c061fb9-854` reran full paired-benchmark evaluation with valid perplexity texts and passed `python validate.py --compare`.
+- `fair_gptq_all` improved both CrowS-Pairs and StereoSet stereotype preference relative to GPTQ-SS while slightly improving the perplexity ratio.
+- Packaged `scripts/method.sh`, `scripts/evaluate.sh`, and `scripts/reproduce.sh` so a fresh run regenerates the same expanded checkpoint and score structure.
+
+### [2026-06-13 04:22] - core_claim_plus
+- Audited the reusable scoring contract after the final validation pass.
+- Updated the standalone evaluator to emit the same declared diagnostic metrics as the train/test evaluators: log-probability margin, worst protected-category stereotype preference, and StereoSet LMS.
+- Submitting a short evaluation-only job to refresh `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` with the richer metrics and validate them.
+
+### [2026-06-13 04:35] - core_claim_plus
+- Final verification confirmed the workspace remains at `core_claim_plus`.
+- Validation passes, download URLs resolve, committed code avoids `shared/` paths, and evaluation/data code remains independent from `method/`.
+- Cleaned method-specific leakage from high-level and method-agnostic documentation.
+
+### [2026-06-13 04:35] - core_claim_plus
+- Final scoring audit found the active rubric was also weighting fixed compression and auxiliary diagnostics.
+- Set fixed 4-bit compression and train/test-only diagnostics to audit-only coefficients while keeping stereotype preference and PPL ratio as the ranked objectives.
+- Re-ran `python validate.py --compare`; all checks passed and the milestone remains `core_claim_plus`.
+
+### [2026-12-06] - core_claim_plus
+- Hardening iteration (see `HARDENING.md`): the gym moved to OPT-1.3B, the paper's Table 7 scale. The reference now uses the paper's settings (all 2,106 StereoSet-dev pairs, true-sequential GPTQ, FP16 lm_head) and the authors' released Fair-GPTQ formulation.
+- Hidden test: CrowS-Pairs 60.94 for Fair-GPTQ-L vs 64.85 for GPTQ-SS and 64.72 for FP16. The paper reports 59.57 / 65.47 / 65.47. StereoSet 64.42 vs 66.36. WikiText-2 PPL ratio 1.214 vs 1.197. The effect is well above calibration-seed noise.
+- Layer strategies (lower, upper, lower+upper, all) are reproduced; lower debiases most, as in the paper.
 
 </details>
 
