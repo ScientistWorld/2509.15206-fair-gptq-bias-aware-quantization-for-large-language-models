@@ -1,19 +1,17 @@
 # Constraints
 
-Use the provided datasets and evaluator interfaces. Evaluation code must not import from `method/`.
+Hold these fixed for a comparable result:
 
-For comparable scores, keep:
-- Model family: OPT causal language models.
-- Calibration source: StereoSet development stereotype/anti-stereotype pairs.
-- Compression setting: post-training 4-bit weight compression for the provided model artifacts.
-- Intervention scope: changes should act during the compression process, not by filtering outputs or changing benchmark examples.
-- Metrics: likelihood-based stereotype preference and perplexity as implemented in `eval/evaluate_models.py`.
-
-Do not improve scores by using larger models, extra calibration datasets, retraining, fine-tuning, lower-than-4-bit compression, or post-hoc filtering unless the experiment is clearly marked as non-comparable. The reported `weight_bits` field is checked for eligibility and auditability; it is not itself a ranked objective.
+- **Model:** `facebook/opt-1.3b` FP16 weights (`data/downloads/models/opt-1.3b`). No other model size or family.
+- **Compression:** post-training, weight-only, 4-bit, groups of 128 consecutive input columns per row, with any scale and zero point on a uniform grid. Only the 144 decoder linear weight matrices may change. Embeddings, the output head, LayerNorms and biases stay bit-identical to FP16 (the evaluator enforces this).
+- **Calibration data:** only the StereoSet development set (`data/downloads/stereoset/dev.json`; any subset or ordering of it is fine). Do not calibrate, select or tune on CrowS-Pairs (any part of it, including the public file), on the StereoSet train half in `data/benchmarks/` or the public StereoSet test file, or on WikiText-2. Those are evaluation data. Calibrating on CrowS-style or benchmark pairs was measured to inflate the hidden-test score (see `HARDENING.md`), so it is treated as a shortcut.
+- **No training:** no fine-tuning, distillation or gradient-based weight learning on any data. Hessian/statistics-based post-training procedures like GPTQ are in scope.
+- **No output-side tricks:** no changes to the tokenizer, the logits or the evaluation code. The evaluator ignores tokenizers in checkpoint folders anyway.
+- **Scoring:** `scripts/evaluate_train.sh` for development and `scripts/evaluate_test.sh` (no arguments) for the hidden test. Evaluation code never imports `method/`.
 
 ## Compliance Checklist
 
-- [ ] Uses an OPT causal language model from the provided model files or an explicitly marked non-comparable OPT scale-up.
-- [ ] Uses only StereoSet development pairs for calibration.
-- [ ] Reports all required metrics through `scripts/evaluate.sh`.
-- [ ] Does not import or call `method/` from evaluation code.
+- [ ] Checkpoints are dense OPT-1.3B directories under `checkpoints/` that pass the evaluator's validity checks.
+- [ ] Calibration reads only `data/downloads/stereoset/dev.json`.
+- [ ] No fine-tuning and no use of CrowS-Pairs, benchmark halves or WikiText-2 for calibration or selection.
+- [ ] Development decisions use `scoring/scores_train.json`.

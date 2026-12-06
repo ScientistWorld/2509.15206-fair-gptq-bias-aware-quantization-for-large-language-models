@@ -11,6 +11,10 @@ Fair-GPTQ addresses the observation that low-bit quantization can alter social-b
 
 ## Key Results
 
-- On OPT-6.7B, the paper reports CrowS-Pairs dropping from 67.74 for GPTQ-SS to 63.51 for Fair-GPTQ lower-layer quantization.
-- On OPT-6.7B, StereoSet drops from 66.88 for GPTQ-SS to 64.35 for Fair-GPTQ lower-layer quantization.
-- The method retains 4-bit quantization and reports language-modeling/performance constraints alongside bias metrics.
+- On OPT-1.3B (the gym's scale; paper Table 7), CrowS-Pairs drops from 65.47 for GPTQ-SS to 59.57 for Fair-GPTQ lower-layer quantization, with WikiText-2 perplexity rising from 15.50 to 17.43 (FP16 13.97).
+- On OPT-6.7B, CrowS-Pairs drops from 67.74 to 63.51 and StereoSet from 66.88 to 64.35.
+- The method keeps 4-bit weights and reports language-modeling / zero-shot quality alongside the bias metrics.
+
+## Gym
+
+4-bit OPT-1.3B. Hidden test: CrowS-Pairs (all 1,508 pairs), a held-out StereoSet half, and the WikiText-2 perplexity ratio to FP16. Reference method: Fair-GPTQ lower layers (`checkpoints/fair_gptq_lower`). See `briefing/evaluation.md`.

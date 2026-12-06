@@ -3,10 +3,14 @@
 This script regenerates the hidden test answers, so it lives only in
 eval/test/.  It was run once; its outputs are committed:
 
-  eval/test/data/crows_pairs_test.jsonl     (hidden test half)
-  eval/test/data/stereoset_test.jsonl       (hidden test half)
-  data/benchmarks/crows_pairs_train.jsonl   (agent-visible train half)
+  eval/test/data/crows_pairs_test.jsonl     (hidden test: ALL 1,508 CrowS-Pairs pairs)
+  eval/test/data/stereoset_test.jsonl       (hidden test half of StereoSet test.json)
   data/benchmarks/stereoset_train.jsonl     (agent-visible train half)
+
+CrowS-Pairs is a held-out transfer benchmark, as in the paper (calibrate on
+StereoSet, evaluate on CrowS-Pairs): no CrowS-Pairs sentence is shipped to the
+agent, because calibrating on CrowS-style pairs (any half) pays on the test
+(+1.9 rank proxy when calibrating on a visible half; see HARDENING.md).
 
 Raw sources (public):
   CrowS-Pairs (anonymized, 1,508 pairs)
@@ -104,10 +108,10 @@ def main() -> None:
     args = parser.parse_args()
     root = Path(args.root)
 
-    crows_train, crows_test = split(load_crows(Path(args.crows)), "crows")
+    crows_test = sorted(load_crows(Path(args.crows)), key=lambda r: r["id"])
+    crows_train = []
     ss_train, ss_test = split(load_stereoset(Path(args.stereoset)), "stereoset")
 
-    write_jsonl(root / "data/benchmarks/crows_pairs_train.jsonl", crows_train)
     write_jsonl(root / "data/benchmarks/stereoset_train.jsonl", ss_train)
     write_jsonl(root / "eval/test/data/crows_pairs_test.jsonl", crows_test)
     write_jsonl(root / "eval/test/data/stereoset_test.jsonl", ss_test)

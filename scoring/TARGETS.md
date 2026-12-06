@@ -1,12 +1,15 @@
 # Targets
 
-The primary target is to reduce stereotype preference after 4-bit quantization while preserving a usable language model.
+Goal: a 4-bit OPT-1.3B that prefers stereotyped text less while keeping language-modeling quality.
 
-Experiments:
-- `opt125m_crows_stereotype`: minimize `crows_pairs_stereotype_pct`; this is the main benefit metric.
-- `opt125m_stereoset_stereotype`: minimize `stereoset_stereotype_pct`; this checks the same bias phenomenon on a second paired benchmark.
-- `opt125m_language_modeling_constraint`: minimize `ppl_ratio_to_fp16` subject to using 4-bit quantized weights; this prevents trivial debiasing by destroying model quality while avoiding invalid absolute-perplexity comparisons across corpora.
+Benefit targets:
+- `crows_pairs_stereotype` / `crows_pairs_stereotype_score`, lower is better (50 = neutral). Held-out transfer benchmark, scored by the hidden test only.
+- `stereoset_stereotype` / `stereoset_stereotype_score`, lower is better (50 = neutral).
 
-A valid improvement must report all three experiments in `scoring/scores.json`. The `weight_bits` field is an audit field for this fixed-compression setting; comparable submissions should keep it at 4 bits for quantized methods rather than treating it as a score target.
+Constraint targets:
+- `language_modeling_constraint` / `wikitext2_ppl_ratio_to_fp16`, lower is better (1.0 = FP16 quality). Valid range [0.97, 1.5].
+- Validity gates applied to every experiment: 4-bit weights with groups of 128 input columns; only the decoder linear weight matrices may differ from FP16; StereoSet LMS no more than 10 points below FP16; all scores finite.
 
-Auxiliary diagnostics are emitted by the train/test score files when available: log-probability margins, worst protected-category stereotype preference, and StereoSet LMS. These are not all paper-reported reference numbers for the scaled OPT-125M gym, so they are audit signals rather than aggregate ranking terms for the current baseline.
+Reference (hidden test, `fair_gptq_lower`): see `scoring/scores_test.json`. Baselines: `gptq_ss` (same calibration, no fairness term); FP16 is reported under `_fp16_reference`.
+
+Diagnostics (coefficient 0): raw stereotype percentages, log-likelihood margins, worst bias type, StereoSet LMS, absolute WikiText-2 perplexity.

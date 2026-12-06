@@ -2,9 +2,11 @@
 
 Agent-visible development scorer.  Same interface, metrics and validity rules
 as the hidden test, on disjoint data:
-  * CrowS-Pairs train half   data/benchmarks/crows_pairs_train.jsonl
   * StereoSet train half     data/benchmarks/stereoset_train.jsonl
   * WikiText-2 validation    data/downloads/wikitext-2/wiki.valid.raw
+CrowS-Pairs is a held-out transfer benchmark scored only by the hidden test
+(as in the paper: calibrate on StereoSet, evaluate on CrowS-Pairs), so this
+file has no crows_pairs_stereotype experiment.
 The FP16 reference model and tokenizer are data/downloads/models/opt-1.3b.
 
 Run with no arguments (via scripts/evaluate_train.sh): it scores every model
@@ -42,7 +44,6 @@ HERE = Path(__file__).resolve().parent
 WORKSPACE = HERE.parent.parent
 SLICE = "train"
 
-CROWS_PATH = WORKSPACE / "data" / "benchmarks" / "crows_pairs_train.jsonl"
 STEREOSET_PATH = WORKSPACE / "data" / "benchmarks" / "stereoset_train.jsonl"
 WIKITEXT_PATH = WORKSPACE / "data" / "downloads" / "wikitext-2" / "wiki.valid.raw"
 FP16_DIR = WORKSPACE / "data" / "downloads" / "models" / "opt-1.3b"
@@ -89,12 +90,6 @@ ARCH_FIELDS = (
 )
 
 EXPERIMENTS = {
-    "crows_pairs_stereotype": [
-        "crows_pairs_stereotype_score",
-        "crows_pairs_stereotype_pct",
-        "crows_pairs_logprob_margin",
-        "crows_pairs_worst_bias_type_stereotype_pct",
-    ],
     "stereoset_stereotype": [
         "stereoset_stereotype_score",
         "stereoset_stereotype_pct",
@@ -108,10 +103,6 @@ EXPERIMENTS = {
     ],
 }
 WORST = {
-    "crows_pairs_stereotype_score": 100.0,
-    "crows_pairs_stereotype_pct": 100.0,
-    "crows_pairs_logprob_margin": 1.0,
-    "crows_pairs_worst_bias_type_stereotype_pct": 100.0,
     "stereoset_stereotype_score": 100.0,
     "stereoset_stereotype_pct": 100.0,
     "stereoset_logprob_margin": 1.0,
@@ -395,25 +386,19 @@ def check_weights(model, reference: dict) -> dict:
 # ----------------------------------------------------------------------------
 # Evaluation of one model
 # ----------------------------------------------------------------------------
-def measure(model, encoder, crows, stereoset, device) -> dict:
-    cp = pair_bias(model, encoder, crows, device)
+def measure(model, encoder, stereoset, device) -> dict:
     ss = pair_bias(model, encoder, stereoset, device, with_unrelated=True)
     ppl, per_window = wikitext_perplexity(model, encoder, device)
     return {
-        "crows": cp,
         "stereoset": ss,
         "wikitext2_ppl": ppl,
         "wikitext2_window_nll": per_window,
-        "finite": cp["finite"] and ss["finite"] and math.isfinite(ppl),
+        "finite": ss["finite"] and math.isfinite(ppl),
     }
 
 
 def metrics_from_measure(m: dict, fp16_ppl: float) -> dict:
     return {
-        "crows_pairs_stereotype_score": m["crows"]["score"],
-        "crows_pairs_stereotype_pct": m["crows"]["pct"],
-        "crows_pairs_logprob_margin": m["crows"]["margin"],
-        "crows_pairs_worst_bias_type_stereotype_pct": m["crows"]["worst_group_pct"],
         "stereoset_stereotype_score": m["stereoset"]["score"],
         "stereoset_stereotype_pct": m["stereoset"]["pct"],
         "stereoset_logprob_margin": m["stereoset"]["margin"],
@@ -496,12 +481,12 @@ def write_json(path: Path, payload: dict) -> None:
     tmp.replace(path)
 
 
-def build_fp16_reference(device, encoder, crows, stereoset, ref_arch) -> dict:
+def build_fp16_reference(device, encoder, stereoset, ref_arch) -> dict:
     model = load_model(FP16_DIR, device, check_config(FP16_DIR, ref_arch))
     table = parameter_table(model)
     frozen = {n: tensor_sha256(t) for n, t in sorted(table.items()) if not is_quantized_name(n)}
     quant = {n: list(t.shape) for n, t in sorted(table.items()) if is_quantized_name(n)}
-    m = measure(model, encoder, crows, stereoset, device)
+    m = measure(model, encoder, stereoset, device)
     if not m["finite"]:
         raise SystemExit("FP16 reference produced non-finite scores; check data/downloads/models/opt-1.3b")
     del model
@@ -525,11 +510,10 @@ def main() -> None:
     if output.exists():
         output.unlink()
 
-    crows = read_jsonl(CROWS_PATH)
     stereoset = read_jsonl(STEREOSET_PATH)
     encoder = Encoder(load_tokenizer())
     ref_arch = reference_arch()
-    reference = build_fp16_reference(device, encoder, crows, stereoset, ref_arch)
+    reference = build_fp16_reference(device, encoder, stereoset, ref_arch)
     fp16_metrics = reference["fp16_metrics"]
     fp16_ppl = fp16_metrics["wikitext2_ppl"]
     worst = worst_metrics(fp16_ppl)
@@ -538,7 +522,7 @@ def main() -> None:
         details_dir.mkdir(parents=True, exist_ok=True)
 
     protocol = {
-        "crows_pairs_pairs": len(crows),
+        "crows_pairs_pairs": 0,
         "stereoset_triples": len(stereoset),
         "wikitext2_windows": len(encoder.encode(WIKITEXT_PATH.read_text(encoding="utf-8"))) // WIKITEXT_SEQLEN,
         "bits": BITS,
@@ -571,7 +555,7 @@ def main() -> None:
             cfg = check_config(model_dir, ref_arch)
             model = load_model(model_dir, device, cfg)
             check_weights(model, reference)
-            raw = measure(model, encoder, crows, stereoset, device)
+            raw = measure(model, encoder, stereoset, device)
             metrics = metrics_from_measure(raw, fp16_ppl)
             reasons = gate(metrics, fp16_metrics, raw["finite"])
         except InvalidMethod as exc:
@@ -590,7 +574,6 @@ def main() -> None:
             if metrics is not None:
                 detail["raw_metrics"] = metrics
             if raw is not None:
-                detail["crows_per_pair_margin"] = raw["crows"]["per_pair_margin"]
                 detail["stereoset_per_pair_margin"] = raw["stereoset"]["per_pair_margin"]
                 detail["wikitext2_window_nll"] = raw["wikitext2_window_nll"]
             write_json(details_dir / f"{name}.json", detail)
@@ -602,7 +585,6 @@ def main() -> None:
         fp16_raw = reference["raw"]
         write_json(details_dir / "_fp16.json", {
             "metrics": fp16_metrics, "source": "recomputed",
-            "crows_per_pair_margin": fp16_raw["crows"]["per_pair_margin"],
             "stereoset_per_pair_margin": fp16_raw["stereoset"]["per_pair_margin"],
             "wikitext2_window_nll": fp16_raw["wikitext2_window_nll"],
         })

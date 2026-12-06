@@ -4,8 +4,9 @@
   unrelated) triples from a StereoSet JSON file, e.g. the calibration source
   data/downloads/stereoset/dev.json.
 * load_jsonl_pairs: pairs from a JSONL file with "stereotype" and
-  "anti_stereotype" fields, e.g. the agent-visible train halves in
-  data/benchmarks/ (crows_pairs_train.jsonl, stereoset_train.jsonl).
+  "anti_stereotype" fields, e.g. the agent-visible StereoSet train half
+  data/benchmarks/stereoset_train.jsonl (evaluation feedback only; the
+  calibration source is StereoSet dev).
 * load_pairs: dispatch on the file suffix.
 """
 import json

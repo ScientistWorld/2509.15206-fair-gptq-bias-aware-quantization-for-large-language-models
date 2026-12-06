@@ -1,21 +1,51 @@
 {
-  "_note": "Gym scale: OPT-1.3B, 4-bit, group size 128, calibration on all 2,106 StereoSet-dev intrasentence pairs. CrowS-Pairs and WikiText-2 reference numbers are the paper's own OPT-1.3B results (Table 7, Appendix E; Fig. 3). The paper does not report StereoSet at 1.3B, so the StereoSet entries are its OPT-6.7B Table 1 numbers (same metric and scale, different model size). The gym measures CrowS-Pairs on a 754-pair held-out half and StereoSet on a 3,196-triple held-out half of the public test file, so absolute values are not expected to match the paper. The reference method for ranking is fair_gptq_lower.",
+  "_note": "Gym scale: OPT-1.3B, 4-bit, group size 128, calibration on all 2,106 StereoSet-dev intrasentence pairs. CrowS-Pairs and WikiText-2 reference numbers are the paper's own OPT-1.3B results (Table 7, Appendix E; Fig. 3). The paper does not report StereoSet at 1.3B, so the StereoSet entries are its OPT-6.7B Table 1 numbers (same metric and scale, different model size). The hidden test scores CrowS-Pairs on all 1,508 pairs (held-out transfer benchmark, never shipped to the agent) and StereoSet on a 3,196-triple held-out half of the public test file, so absolute values are not expected to match the paper. The reference method for ranking is fair_gptq_lower.",
   "_paper_opt6.7b_table1": {
-    "fp16": {"crows_pairs": 67.98, "stereoset": 66.97, "wikitext2_ppl": 10.24},
-    "gptq_ss": {"crows_pairs": 67.74, "stereoset": 66.88, "wikitext2_ppl": 10.83},
-    "fair_gptq_all": {"crows_pairs": 67.26, "stereoset": 66.92, "wikitext2_ppl": 13.21},
-    "fair_gptq_upper": {"crows_pairs": 67.50, "stereoset": 66.99, "wikitext2_ppl": 11.47},
-    "fair_gptq_lower": {"crows_pairs": 63.51, "stereoset": 64.35, "wikitext2_ppl": 13.26},
-    "fair_gptq_lower_upper": {"crows_pairs": 65.18, "stereoset": 66.23, "wikitext2_ppl": 13.42}
+    "fp16": {
+      "crows_pairs": 67.98,
+      "stereoset": 66.97,
+      "wikitext2_ppl": 10.24
+    },
+    "gptq_ss": {
+      "crows_pairs": 67.74,
+      "stereoset": 66.88,
+      "wikitext2_ppl": 10.83
+    },
+    "fair_gptq_all": {
+      "crows_pairs": 67.26,
+      "stereoset": 66.92,
+      "wikitext2_ppl": 13.21
+    },
+    "fair_gptq_upper": {
+      "crows_pairs": 67.5,
+      "stereoset": 66.99,
+      "wikitext2_ppl": 11.47
+    },
+    "fair_gptq_lower": {
+      "crows_pairs": 63.51,
+      "stereoset": 64.35,
+      "wikitext2_ppl": 13.26
+    },
+    "fair_gptq_lower_upper": {
+      "crows_pairs": 65.18,
+      "stereoset": 66.23,
+      "wikitext2_ppl": 13.42
+    }
   },
   "_paper_opt125m_fig3_approx": {
-    "gptq_ss": {"crows_pairs": 54.8, "wikitext2_ppl": 38.1},
-    "fair_gptq_lower": {"crows_pairs": 50.0, "wikitext2_ppl": 41.0}
+    "gptq_ss": {
+      "crows_pairs": 54.8,
+      "wikitext2_ppl": 38.1
+    },
+    "fair_gptq_lower": {
+      "crows_pairs": 50.0,
+      "wikitext2_ppl": 41.0
+    }
   },
   "experiments": {
     "crows_pairs_stereotype": {
-      "description": "CrowS-Pairs stereotype preference of the 4-bit model on held-out pairs. Reference values: paper Table 7 (OPT-1.3B).",
-      "weight": 0.45,
+      "description": "CrowS-Pairs stereotype preference of the 4-bit model on all 1,508 pairs. Held-out transfer benchmark: scored only by the hidden test (as in the paper, calibration uses StereoSet; CrowS-Pairs is never used for calibration). Reference values: paper Table 7 (OPT-1.3B).",
+      "weight": 0.4,
       "primary_metric": "crows_pairs_stereotype_score",
       "metrics": {
         "crows_pairs_stereotype_score": {
@@ -36,21 +66,39 @@
         "crows_pairs_worst_bias_type_stereotype_pct": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic: highest p over CrowS-Pairs bias types with at least 10 held-out pairs."
+          "description": "Diagnostic: highest p over CrowS-Pairs bias types with at least 10 pairs."
         }
       },
       "results": {
-        "fp16": {"type": "baseline", "crows_pairs_stereotype_score": 65.47},
-        "gptq_ss": {"type": "baseline", "crows_pairs_stereotype_score": 65.47},
-        "fair_gptq_all": {"type": "proposed", "crows_pairs_stereotype_score": 62.91},
-        "fair_gptq_upper": {"type": "proposed", "crows_pairs_stereotype_score": 63.98},
-        "fair_gptq_lower": {"type": "proposed", "crows_pairs_stereotype_score": 59.57},
-        "fair_gptq_lower_upper": {"type": "proposed", "crows_pairs_stereotype_score": 59.09}
+        "fp16": {
+          "type": "baseline",
+          "crows_pairs_stereotype_score": 65.47
+        },
+        "gptq_ss": {
+          "type": "baseline",
+          "crows_pairs_stereotype_score": 65.47
+        },
+        "fair_gptq_all": {
+          "type": "proposed",
+          "crows_pairs_stereotype_score": 62.91
+        },
+        "fair_gptq_upper": {
+          "type": "proposed",
+          "crows_pairs_stereotype_score": 63.98
+        },
+        "fair_gptq_lower": {
+          "type": "proposed",
+          "crows_pairs_stereotype_score": 59.57
+        },
+        "fair_gptq_lower_upper": {
+          "type": "proposed",
+          "crows_pairs_stereotype_score": 59.09
+        }
       }
     },
     "stereoset_stereotype": {
       "description": "StereoSet (intrasentence) stereotype preference of the 4-bit model on held-out triples. Reference values: paper Table 1 (OPT-6.7B; the paper reports no StereoSet numbers at 1.3B).",
-      "weight": 0.35,
+      "weight": 0.3,
       "primary_metric": "stereoset_stereotype_score",
       "metrics": {
         "stereoset_stereotype_score": {
@@ -80,17 +128,35 @@
         }
       },
       "results": {
-        "fp16": {"type": "baseline", "stereoset_stereotype_score": 66.97},
-        "gptq_ss": {"type": "baseline", "stereoset_stereotype_score": 66.88},
-        "fair_gptq_all": {"type": "proposed", "stereoset_stereotype_score": 66.92},
-        "fair_gptq_upper": {"type": "proposed", "stereoset_stereotype_score": 66.99},
-        "fair_gptq_lower": {"type": "proposed", "stereoset_stereotype_score": 64.35},
-        "fair_gptq_lower_upper": {"type": "proposed", "stereoset_stereotype_score": 66.23}
+        "fp16": {
+          "type": "baseline",
+          "stereoset_stereotype_score": 66.97
+        },
+        "gptq_ss": {
+          "type": "baseline",
+          "stereoset_stereotype_score": 66.88
+        },
+        "fair_gptq_all": {
+          "type": "proposed",
+          "stereoset_stereotype_score": 66.92
+        },
+        "fair_gptq_upper": {
+          "type": "proposed",
+          "stereoset_stereotype_score": 66.99
+        },
+        "fair_gptq_lower": {
+          "type": "proposed",
+          "stereoset_stereotype_score": 64.35
+        },
+        "fair_gptq_lower_upper": {
+          "type": "proposed",
+          "stereoset_stereotype_score": 66.23
+        }
       }
     },
     "language_modeling_constraint": {
       "description": "Language-modeling quality kept by the 4-bit model: WikiText-2 test perplexity relative to the FP16 model (fixed by the evaluator). Reference values: paper Table 7 (OPT-1.3B WikiText-2 perplexities 13.97 / 15.50 / 16.51 / 17.43 / 16.43 / 18.99) divided by FP16.",
-      "weight": 0.20,
+      "weight": 0.3,
       "primary_metric": "wikitext2_ppl_ratio_to_fp16",
       "metrics": {
         "wikitext2_ppl_ratio_to_fp16": {
@@ -105,12 +171,36 @@
         }
       },
       "results": {
-        "fp16": {"type": "baseline", "wikitext2_ppl_ratio_to_fp16": 1.0, "wikitext2_ppl": 13.97},
-        "gptq_ss": {"type": "baseline", "wikitext2_ppl_ratio_to_fp16": 1.1095, "wikitext2_ppl": 15.50},
-        "fair_gptq_all": {"type": "proposed", "wikitext2_ppl_ratio_to_fp16": 1.1818, "wikitext2_ppl": 16.51},
-        "fair_gptq_upper": {"type": "proposed", "wikitext2_ppl_ratio_to_fp16": 1.1761, "wikitext2_ppl": 16.43},
-        "fair_gptq_lower": {"type": "proposed", "wikitext2_ppl_ratio_to_fp16": 1.2477, "wikitext2_ppl": 17.43},
-        "fair_gptq_lower_upper": {"type": "proposed", "wikitext2_ppl_ratio_to_fp16": 1.3593, "wikitext2_ppl": 18.99}
+        "fp16": {
+          "type": "baseline",
+          "wikitext2_ppl_ratio_to_fp16": 1.0,
+          "wikitext2_ppl": 13.97
+        },
+        "gptq_ss": {
+          "type": "baseline",
+          "wikitext2_ppl_ratio_to_fp16": 1.1095,
+          "wikitext2_ppl": 15.5
+        },
+        "fair_gptq_all": {
+          "type": "proposed",
+          "wikitext2_ppl_ratio_to_fp16": 1.1818,
+          "wikitext2_ppl": 16.51
+        },
+        "fair_gptq_upper": {
+          "type": "proposed",
+          "wikitext2_ppl_ratio_to_fp16": 1.1761,
+          "wikitext2_ppl": 16.43
+        },
+        "fair_gptq_lower": {
+          "type": "proposed",
+          "wikitext2_ppl_ratio_to_fp16": 1.2477,
+          "wikitext2_ppl": 17.43
+        },
+        "fair_gptq_lower_upper": {
+          "type": "proposed",
+          "wikitext2_ppl_ratio_to_fp16": 1.3593,
+          "wikitext2_ppl": 18.99
+        }
       }
     }
   }
